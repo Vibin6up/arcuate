@@ -1,0 +1,6 @@
+torch==2.15.0
+transformers==5.26.0
+accelerate==1.16.0
+safetensors==0.8.0
+numpy==2.5.5
+openai-whisper==20250625

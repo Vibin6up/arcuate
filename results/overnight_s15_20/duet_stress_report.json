@@ -1,0 +1,184 @@
+{
+  "ws_url": "ws://127.0.0.1:8020/ws",
+  "mock_mode": false,
+  "timestamp": "2026-12-07T00:08:27",
+  "checks": {
+    "fast_turn": {
+      "passed": true,
+      "effort": "fast",
+      "metrics": {
+        "ttfa_ms": 888.58,
+        "floor_claim_ms": null,
+        "rtf": 0.695,
+        "tok_per_s": 128.1,
+        "stall_kind": "direct",
+        "ab_mode": "platonic_lossless"
+      },
+      "stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 322.13,
+        "first_oral_clause_ms": 435.07,
+        "total_ms": 835.47,
+        "completion_tokens": 107,
+        "tok_per_s": 128.1
+      },
+      "audio_s": 24.24,
+      "jump_ratio": 37.93,
+      "oral_preview": "Good morning! Let me check on the rigs for you. I don't have direct access to monitor the 6upFactory hardware from here \u2014 no GPU telemetry hooked up that I can "
+    },
+    "deep_turn": {
+      "passed": true,
+      "effort": "deep",
+      "enable_thinking": true,
+      "metrics": {
+        "ttfa_ms": null,
+        "floor_claim_ms": 0.24,
+        "rtf": 0.434,
+        "tok_per_s": 164.3,
+        "stall_kind": "breath_plus_preface",
+        "ab_mode": "platonic_lossless"
+      },
+      "stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 301.51,
+        "first_oral_clause_ms": 1557.94,
+        "total_ms": 1557.94,
+        "completion_tokens": 256,
+        "tok_per_s": 164.3
+      },
+      "audio_s": 3.6,
+      "think_chars": 0,
+      "oral_preview": ""
+    },
+    "agentic_turn": {
+      "passed": true,
+      "effort": "agentic",
+      "n_tool_events": 2,
+      "n_artifacts": 1,
+      "metrics": {
+        "ttfa_ms": 730.11,
+        "floor_claim_ms": 0.17,
+        "rtf": 0.911,
+        "tok_per_s": null,
+        "stall_kind": "breath_plus_preface",
+        "ab_mode": "platonic_lossless"
+      },
+      "oral_preview": "Running run safe command... Should I run cd /workspace && git status? Say yes or no. Running list workspace files... The git status command was declined \u2014 looks"
+    },
+    "spoken_barge_in": {
+      "passed": true,
+      "flush_event": {
+        "type": "flush_audio",
+        "flush_ms": 0.1553,
+        "bus_flush_ms": 0.1189,
+        "tap_flush_ms": 0.0057,
+        "barge_in_epoch": 1,
+        "reason": "overlap_steer",
+        "heard_s": 0.45,
+        "heard_text": "Alright,"
+      },
+      "client_wall_ms": 124.94
+    },
+    "backchannel_ducking": {
+      "passed": true,
+      "overlap_event": {
+        "type": "overlap_intent",
+        "intent": "backchannel",
+        "confidence": 0.623,
+        "interrupt": false,
+        "duck_gain": 0.85,
+        "duck_ms": 120.0,
+        "rms": 0.0532,
+        "frames": 1,
+        "voiced_ms": 80.0
+      }
+    },
+    "engine_hotswap": {
+      "passed": true,
+      "engines": {
+        "qwen3_base_clone": {
+          "voice_id": "hermes_warm_male",
+          "switch_ms": 0.59,
+          "ttfa_ms": 445.39,
+          "rtf": 0.486,
+          "audio_s": 14.32,
+          "jump_ratio": 16.39
+        },
+        "qwen3_custom_voice": {
+          "voice_id": "aria_warm_female",
+          "switch_ms": 0.4,
+          "ttfa_ms": 221.58,
+          "rtf": 0.594,
+          "audio_s": 4.24,
+          "jump_ratio": 14.38
+        },
+        "kokoro_onnx": {
+          "voice_id": "sterling_suave",
+          "switch_ms": 2.22,
+          "ttfa_ms": 655.56,
+          "rtf": 0.191,
+          "audio_s": 6.912,
+          "jump_ratio": 18.47
+        }
+      }
+    },
+    "speaker_lock": {
+      "passed": true,
+      "status": {
+        "status": "ok",
+        "enabled": true,
+        "enrolled": true,
+        "threshold": 0.65,
+        "enroll_count": 1,
+        "last_similarity": 1.0,
+        "rejected_count": 0,
+        "has_wavlm_centroid": true
+      }
+    },
+    "ear_ingest_rest": {
+      "passed": true,
+      "wall_ms": 588.35,
+      "detected_emotion": "warm",
+      "source": null
+    },
+    "discord_tts_rest": {
+      "passed": true,
+      "wall_ms": 279.6,
+      "bytes": 104448
+    }
+  },
+  "health": {
+    "status": "ok",
+    "platonic_bridge": {
+      "enabled": true,
+      "tap_ring_name": "arcuate_tap_349972",
+      "ear_chart_loaded": true,
+      "slot_chart_loaded": true,
+      "wavlm_loaded": true,
+      "tap_frames_published": 0,
+      "last_tap_rtt_us": null,
+      "last_ear_emotion": null
+    },
+    "gpu": {
+      "gpu0_used_mib": 23565,
+      "gpu1_used_mib": 11983,
+      "host_mem_avail_mib": 27231.51
+    }
+  },
+  "daemon_status": {
+    "engine_mode": "qwen3_base_clone",
+    "active_voice_id": "hermes_warm_male",
+    "wavlm_loaded": true,
+    "n_voices": 8
+  },
+  "hello": {
+    "sample_rate": 24000,
+    "engine_mode": "qwen3_base_clone",
+    "active_voice_id": "hermes_warm_male",
+    "wavlm_loaded": true,
+    "effort_mode": "auto"
+  },
+  "all_passed": true
+}

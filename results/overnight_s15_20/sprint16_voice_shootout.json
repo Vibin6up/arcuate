@@ -1,0 +1,393 @@
+{
+  "prompts": [
+    {
+      "id": "p01_greeting",
+      "tone": "warm",
+      "text": "Hey! Everything is online on both graphics cards and running super smoothly."
+    },
+    {
+      "id": "p02_technical",
+      "tone": "neutral",
+      "text": "I checked the benchmark logs on port eight zero two zero and all latency targets passed cleanly."
+    },
+    {
+      "id": "p03_reasoning",
+      "tone": "thoughtful",
+      "text": "Notice how widening the first packet and blending boundaries removes the metallic buzz completely."
+    },
+    {
+      "id": "p04_excited",
+      "tone": "excited",
+      "text": "Wait until you hear the cloned human voice running alongside real time barge in."
+    },
+    {
+      "id": "p05_calm",
+      "tone": "calm",
+      "text": "Take your time, just say what you want built and I will handle the rest quietly."
+    },
+    {
+      "id": "p06_tool_summary",
+      "tone": "warm",
+      "text": "The whole test suite finished with zero failures, and I dropped the diff into your tray."
+    }
+  ],
+  "arms": {
+    "A_legacy_custom_voice": {
+      "ttfa_ms_mean": 53.83,
+      "ttfa_ms_median": 53.52,
+      "rtf_mean": 0.546,
+      "wer_mean": 0.063,
+      "jump_ratio_mean": 14.09,
+      "buzz_band_ratio_mean": 0.00161,
+      "f0_iqr_hz_mean": 46.48,
+      "per_prompt": [
+        {
+          "id": "p01_greeting",
+          "ttfa_ms": 53.05,
+          "elapsed_ms": 4086.19,
+          "duration_s": 5.2,
+          "rtf": 0.786,
+          "wer": 0.0,
+          "asr_hyp": "Hey, everything is online on both graphics cards and running super smoothly.",
+          "f0_iqr_hz": 90.43,
+          "buzz_band_ratio": 0.00176,
+          "max_boundary_jump": 0.05408,
+          "jump_ratio": 12.65
+        },
+        {
+          "id": "p02_technical",
+          "ttfa_ms": 53.61,
+          "elapsed_ms": 4713.44,
+          "duration_s": 9.28,
+          "rtf": 0.508,
+          "wer": 0.2353,
+          "asr_hyp": "I checked the benchmark logs on port 8.020 and all latency targets passed cleanly.",
+          "f0_iqr_hz": 41.48,
+          "buzz_band_ratio": 0.00223,
+          "max_boundary_jump": 0.03516,
+          "jump_ratio": 14.39
+        },
+        {
+          "id": "p03_reasoning",
+          "ttfa_ms": 55.49,
+          "elapsed_ms": 3212.47,
+          "duration_s": 6.08,
+          "rtf": 0.528,
+          "wer": 0.0,
+          "asr_hyp": "Notice how widening the first packet and blending boundaries removes the metallic buzz completely.",
+          "f0_iqr_hz": 26.13,
+          "buzz_band_ratio": 0.00056,
+          "max_boundary_jump": 0.03198,
+          "jump_ratio": 8.19
+        },
+        {
+          "id": "p04_excited",
+          "ttfa_ms": 53.44,
+          "elapsed_ms": 2040.9,
+          "duration_s": 4.4,
+          "rtf": 0.464,
+          "wer": 0.1429,
+          "asr_hyp": "Wait until you hear the cloned human voice running alongside real-time bargin'",
+          "f0_iqr_hz": 28.52,
+          "buzz_band_ratio": 0.00191,
+          "max_boundary_jump": 0.07642,
+          "jump_ratio": 10.43
+        },
+        {
+          "id": "p05_calm",
+          "ttfa_ms": 54.75,
+          "elapsed_ms": 2557.84,
+          "duration_s": 5.52,
+          "rtf": 0.463,
+          "wer": 0.0,
+          "asr_hyp": "Take your time. Just say what you want built, and I will handle the rest quietly.",
+          "f0_iqr_hz": 46.98,
+          "buzz_band_ratio": 0.00122,
+          "max_boundary_jump": 0.05464,
+          "jump_ratio": 26.13
+        },
+        {
+          "id": "p06_tool_summary",
+          "ttfa_ms": 52.63,
+          "elapsed_ms": 3259.65,
+          "duration_s": 6.16,
+          "rtf": 0.529,
+          "wer": 0.0,
+          "asr_hyp": "The whole test suite finished with zero failures, and I dropped the diff into your tray.",
+          "f0_iqr_hz": 45.33,
+          "buzz_band_ratio": 0.00196,
+          "max_boundary_jump": 0.04968,
+          "jump_ratio": 12.72
+        }
+      ]
+    },
+    "B_upgraded_custom_voice": {
+      "ttfa_ms_mean": 89.69,
+      "ttfa_ms_median": 88.65,
+      "rtf_mean": 0.461,
+      "wer_mean": 0.063,
+      "jump_ratio_mean": 7.43,
+      "buzz_band_ratio_mean": 0.00124,
+      "f0_iqr_hz_mean": 68.0,
+      "per_prompt": [
+        {
+          "id": "p01_greeting",
+          "ttfa_ms": 95.46,
+          "elapsed_ms": 2334.79,
+          "duration_s": 5.04,
+          "rtf": 0.463,
+          "wer": 0.0,
+          "asr_hyp": "Hey, everything is online on both graphics cards and running super smoothly.",
+          "f0_iqr_hz": 67.67,
+          "buzz_band_ratio": 0.00124,
+          "max_boundary_jump": 0.02395,
+          "jump_ratio": 5.41
+        },
+        {
+          "id": "p02_technical",
+          "ttfa_ms": 88.79,
+          "elapsed_ms": 2688.46,
+          "duration_s": 5.84,
+          "rtf": 0.46,
+          "wer": 0.2353,
+          "asr_hyp": "I checked the benchmark logs on port 8.020 and all latency targets passed cleanly.",
+          "f0_iqr_hz": 71.13,
+          "buzz_band_ratio": 0.00077,
+          "max_boundary_jump": 0.04455,
+          "jump_ratio": 7.94
+        },
+        {
+          "id": "p03_reasoning",
+          "ttfa_ms": 88.53,
+          "elapsed_ms": 2952.88,
+          "duration_s": 6.4,
+          "rtf": 0.461,
+          "wer": 0.0,
+          "asr_hyp": "Notice how widening the first packet and blending boundaries removes the metallic buzz completely.",
+          "f0_iqr_hz": 49.94,
+          "buzz_band_ratio": 0.00043,
+          "max_boundary_jump": 0.05873,
+          "jump_ratio": 15.0
+        },
+        {
+          "id": "p04_excited",
+          "ttfa_ms": 88.34,
+          "elapsed_ms": 2574.98,
+          "duration_s": 5.6,
+          "rtf": 0.46,
+          "wer": 0.1429,
+          "asr_hyp": "Wait until you hear the cloned human voice running alongside real-time bargin.",
+          "f0_iqr_hz": 69.23,
+          "buzz_band_ratio": 0.00203,
+          "max_boundary_jump": 0.04408,
+          "jump_ratio": 6.18
+        },
+        {
+          "id": "p05_calm",
+          "ttfa_ms": 88.26,
+          "elapsed_ms": 2425.36,
+          "duration_s": 5.28,
+          "rtf": 0.459,
+          "wer": 0.0,
+          "asr_hyp": "Take your time. Just say what you want built and I will handle the rest quietly.",
+          "f0_iqr_hz": 86.71,
+          "buzz_band_ratio": 0.0013,
+          "max_boundary_jump": 0.02682,
+          "jump_ratio": 5.45
+        },
+        {
+          "id": "p06_tool_summary",
+          "ttfa_ms": 88.77,
+          "elapsed_ms": 2485.86,
+          "duration_s": 5.36,
+          "rtf": 0.464,
+          "wer": 0.0,
+          "asr_hyp": "The whole test suite finished with zero failures, and I dropped the diff into your tray.",
+          "f0_iqr_hz": 63.32,
+          "buzz_band_ratio": 0.00166,
+          "max_boundary_jump": 0.02958,
+          "jump_ratio": 4.62
+        }
+      ]
+    },
+    "C_qwen3_base_human_clone": {
+      "ttfa_ms_mean": 88.51,
+      "ttfa_ms_median": 88.51,
+      "rtf_mean": 0.471,
+      "wer_mean": 0.0511,
+      "jump_ratio_mean": 10.84,
+      "buzz_band_ratio_mean": 0.00402,
+      "f0_iqr_hz_mean": 17.26,
+      "per_prompt": [
+        {
+          "id": "p01_greeting",
+          "ttfa_ms": 88.73,
+          "elapsed_ms": 2384.76,
+          "duration_s": 5.2,
+          "rtf": 0.459,
+          "wer": 0.0,
+          "asr_hyp": "Hey, everything is online on both graphics cards and running super smoothly.",
+          "f0_iqr_hz": 16.71,
+          "buzz_band_ratio": 0.00515,
+          "max_boundary_jump": 0.10153,
+          "jump_ratio": 20.13
+        },
+        {
+          "id": "p02_technical",
+          "ttfa_ms": 88.29,
+          "elapsed_ms": 3511.8,
+          "duration_s": 6.72,
+          "rtf": 0.523,
+          "wer": 0.2353,
+          "asr_hyp": "I checked the benchmark logs on port 88020 and all latency targets passed cleanly.",
+          "f0_iqr_hz": 16.98,
+          "buzz_band_ratio": 0.00546,
+          "max_boundary_jump": 0.02187,
+          "jump_ratio": 4.87
+        },
+        {
+          "id": "p03_reasoning",
+          "ttfa_ms": 88.89,
+          "elapsed_ms": 2981.4,
+          "duration_s": 6.48,
+          "rtf": 0.46,
+          "wer": 0.0,
+          "asr_hyp": "Notice how widening the first packet and blending boundaries removes the metallic buzz completely.",
+          "f0_iqr_hz": 20.3,
+          "buzz_band_ratio": 0.00329,
+          "max_boundary_jump": 0.08001,
+          "jump_ratio": 19.36
+        },
+        {
+          "id": "p04_excited",
+          "ttfa_ms": 88.96,
+          "elapsed_ms": 2129.92,
+          "duration_s": 4.64,
+          "rtf": 0.459,
+          "wer": 0.0714,
+          "asr_hyp": "Wait until you hear the clone human voice running alongside real-time barge in.",
+          "f0_iqr_hz": 10.38,
+          "buzz_band_ratio": 0.0027,
+          "max_boundary_jump": 0.01319,
+          "jump_ratio": 3.13
+        },
+        {
+          "id": "p05_calm",
+          "ttfa_ms": 88.25,
+          "elapsed_ms": 2629.85,
+          "duration_s": 5.68,
+          "rtf": 0.463,
+          "wer": 0.0,
+          "asr_hyp": "Take your time, just say what you want built, and I will handle the rest quietly.",
+          "f0_iqr_hz": 20.66,
+          "buzz_band_ratio": 0.00324,
+          "max_boundary_jump": 0.02467,
+          "jump_ratio": 8.17
+        },
+        {
+          "id": "p06_tool_summary",
+          "ttfa_ms": 87.94,
+          "elapsed_ms": 2278.2,
+          "duration_s": 4.96,
+          "rtf": 0.459,
+          "wer": 0.0,
+          "asr_hyp": "The whole test suite finished with zero failures, and I dropped the diff into your tray.",
+          "f0_iqr_hz": 18.53,
+          "buzz_band_ratio": 0.00428,
+          "max_boundary_jump": 0.05456,
+          "jump_ratio": 9.37
+        }
+      ]
+    },
+    "D_kokoro_studio_onnx": {
+      "ttfa_ms_mean": 460.86,
+      "ttfa_ms_median": 475.22,
+      "rtf_mean": 0.124,
+      "wer_mean": 0.063,
+      "jump_ratio_mean": 0.0,
+      "buzz_band_ratio_mean": 0.03234,
+      "f0_iqr_hz_mean": 35.1,
+      "per_prompt": [
+        {
+          "id": "p01_greeting",
+          "ttfa_ms": 131.98,
+          "elapsed_ms": 753.2,
+          "duration_s": 5.483,
+          "rtf": 0.137,
+          "wer": 0.0,
+          "asr_hyp": "Hey, everything is online on both graphics cards and running super smoothly.",
+          "f0_iqr_hz": 36.1,
+          "buzz_band_ratio": 0.02834,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        },
+        {
+          "id": "p02_technical",
+          "ttfa_ms": 739.41,
+          "elapsed_ms": 739.41,
+          "duration_s": 6.613,
+          "rtf": 0.112,
+          "wer": 0.2353,
+          "asr_hyp": "I checked the benchmark logs on port 8.020 and all latency targets passed cleanly.",
+          "f0_iqr_hz": 34.61,
+          "buzz_band_ratio": 0.03818,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        },
+        {
+          "id": "p03_reasoning",
+          "ttfa_ms": 758.31,
+          "elapsed_ms": 758.31,
+          "duration_s": 6.464,
+          "rtf": 0.117,
+          "wer": 0.0,
+          "asr_hyp": "Notice how widening the first packet and blending boundaries removes the metallic buzz completely.",
+          "f0_iqr_hz": 32.13,
+          "buzz_band_ratio": 0.03927,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        },
+        {
+          "id": "p04_excited",
+          "ttfa_ms": 625.45,
+          "elapsed_ms": 625.46,
+          "duration_s": 5.419,
+          "rtf": 0.115,
+          "wer": 0.1429,
+          "asr_hyp": "Wait until you hear the cloned human voice, running alongside real-time bar gin.",
+          "f0_iqr_hz": 32.46,
+          "buzz_band_ratio": 0.03203,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        },
+        {
+          "id": "p05_calm",
+          "ttfa_ms": 185.03,
+          "elapsed_ms": 625.3,
+          "duration_s": 5.376,
+          "rtf": 0.116,
+          "wer": 0.0,
+          "asr_hyp": "Take your time, just say what you want built, and I will handle the rest quietly.",
+          "f0_iqr_hz": 35.5,
+          "buzz_band_ratio": 0.03672,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        },
+        {
+          "id": "p06_tool_summary",
+          "ttfa_ms": 324.98,
+          "elapsed_ms": 753.83,
+          "duration_s": 5.013,
+          "rtf": 0.15,
+          "wer": 0.0,
+          "asr_hyp": "The whole test suite finished with zero failures, and I dropped the diff into your tray.",
+          "f0_iqr_hz": 39.78,
+          "buzz_band_ratio": 0.01951,
+          "max_boundary_jump": 0.0,
+          "jump_ratio": 0.0
+        }
+      ]
+    }
+  },
+  "gpu1_peak_vram_mib": 8567.4
+}

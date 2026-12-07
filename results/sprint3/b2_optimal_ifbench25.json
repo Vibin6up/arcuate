@@ -1,0 +1,1220 @@
+{
+  "arm_id": "B2-Optimal",
+  "optimal_trial_number": 8,
+  "params": {
+    "first_packet_frames": 1,
+    "packet_frames": 7,
+    "min_first_clause_chars": 24,
+    "crossfade_ms": 11.0,
+    "temperature": 0.8500000000000001,
+    "top_p": 0.75,
+    "repetition_penalty": 1.06,
+    "stall_threshold_ms": 140.0,
+    "stall_gain": 1.2
+  },
+  "runtime_config_applied": true,
+  "whisper_model": "turbo",
+  "load_ms": 8440.54,
+  "load_gpu1_vram_mib": 4563,
+  "snap_start": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 14,
+    "host_mem_avail_mib": 26283.38
+  },
+  "snap_end": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 349,
+    "host_mem_avail_mib": 24313.9
+  },
+  "overall": {
+    "count": 25,
+    "entity_wer_mean": 0.14,
+    "span_em_rate": 0.56,
+    "entity_recall_mean": 0.7067,
+    "ttfa_ms_mean": 735.39,
+    "ttfa_ms_p50": 57.16,
+    "ttfa_ms_p95": 3715.67,
+    "l_perc_ms_mean": 529.76,
+    "floor_claim_ms_mean": 0.52,
+    "rtf_mean": 0.4383,
+    "duration_s_mean": 9.812,
+    "f0_mean_hz": 155.75,
+    "f0_iqr_hz_mean": 56.62,
+    "rms_db_mean": -22.85,
+    "seam_jerk_mean": 10.48,
+    "peak_gpu1_vram_mib_max": 4589.0,
+    "barge_in_stop_ms_mean": 11.1,
+    "barge_in_within_40ms_rate": 1.0,
+    "barge_in_clean_halt_rate": 1.0,
+    "self_repair_pivot_rate": 1.0,
+    "self_repair_corrected_rate": 0.8,
+    "self_repair_coherence_rate": 0.8,
+    "stall_gaze_nonzero_rate": 1.0,
+    "stall_gaze_yaw_deg_max": 8.0,
+    "answer_gaze_zero_rate": 1.0
+  },
+  "core_v1": {
+    "count": 20,
+    "entity_wer_mean": 0.165,
+    "span_em_rate": 0.5,
+    "entity_recall_mean": 0.6583,
+    "ttfa_ms_mean": 56.57,
+    "ttfa_ms_p50": 56.47,
+    "ttfa_ms_p95": 59.61,
+    "l_perc_ms_mean": 14.53,
+    "floor_claim_ms_mean": 0.51,
+    "rtf_mean": 0.4329,
+    "duration_s_mean": 9.433,
+    "f0_mean_hz": 158.36,
+    "f0_iqr_hz_mean": 58.44,
+    "rms_db_mean": -22.59,
+    "seam_jerk_mean": 9.76,
+    "peak_gpu1_vram_mib_max": 4589.0,
+    "barge_in_stop_ms_mean": 11.1,
+    "barge_in_within_40ms_rate": 1.0,
+    "barge_in_clean_halt_rate": 1.0,
+    "stall_gaze_nonzero_rate": 1.0,
+    "stall_gaze_yaw_deg_max": 8.0,
+    "answer_gaze_zero_rate": 1.0
+  },
+  "by_category": {
+    "nonce_entities": {
+      "count": 5,
+      "entity_wer_mean": 0.16,
+      "span_em_rate": 0.2,
+      "entity_recall_mean": 0.7333,
+      "ttfa_ms_mean": 56.69,
+      "ttfa_ms_p50": 55.75,
+      "ttfa_ms_p95": 60.93,
+      "l_perc_ms_mean": 0.53,
+      "floor_claim_ms_mean": 0.53,
+      "rtf_mean": 0.4567,
+      "duration_s_mean": 10.336,
+      "f0_mean_hz": 155.69,
+      "f0_iqr_hz_mean": 59.56,
+      "rms_db_mean": -23.57,
+      "seam_jerk_mean": 14.23,
+      "peak_gpu1_vram_mib_max": 4587.0,
+      "stall_gaze_nonzero_rate": 1.0,
+      "stall_gaze_yaw_deg_max": 8.0,
+      "answer_gaze_zero_rate": 1.0
+    },
+    "numeric_dates": {
+      "count": 5,
+      "entity_wer_mean": 0.0,
+      "span_em_rate": 1.0,
+      "entity_recall_mean": 1.0,
+      "ttfa_ms_mean": 55.27,
+      "ttfa_ms_p50": 54.88,
+      "ttfa_ms_p95": 56.91,
+      "l_perc_ms_mean": 0.51,
+      "floor_claim_ms_mean": 0.51,
+      "rtf_mean": 0.4544,
+      "duration_s_mean": 10.256,
+      "f0_mean_hz": 160.32,
+      "f0_iqr_hz_mean": 58.3,
+      "rms_db_mean": -21.97,
+      "seam_jerk_mean": 10.68,
+      "peak_gpu1_vram_mib_max": 4587.0,
+      "stall_gaze_nonzero_rate": 1.0,
+      "stall_gaze_yaw_deg_max": 8.0,
+      "answer_gaze_zero_rate": 1.0
+    },
+    "emotion_directives": {
+      "count": 5,
+      "entity_wer_mean": 0.0667,
+      "span_em_rate": 0.8,
+      "entity_recall_mean": 0.9,
+      "ttfa_ms_mean": 57.73,
+      "ttfa_ms_p50": 57.24,
+      "ttfa_ms_p95": 59.13,
+      "l_perc_ms_mean": 0.49,
+      "floor_claim_ms_mean": 0.49,
+      "rtf_mean": 0.3529,
+      "duration_s_mean": 15.539,
+      "f0_mean_hz": 151.38,
+      "f0_iqr_hz_mean": 66.33,
+      "rms_db_mean": -23.43,
+      "seam_jerk_mean": 6.35,
+      "peak_gpu1_vram_mib_max": 4589.0,
+      "stall_gaze_nonzero_rate": 1.0,
+      "stall_gaze_yaw_deg_max": 8.0,
+      "answer_gaze_zero_rate": 1.0
+    },
+    "barge_in_resumption": {
+      "count": 5,
+      "entity_wer_mean": 0.4333,
+      "span_em_rate": 0.0,
+      "entity_recall_mean": 0.0,
+      "ttfa_ms_mean": 56.57,
+      "ttfa_ms_p50": 56.34,
+      "ttfa_ms_p95": 57.35,
+      "l_perc_ms_mean": 56.57,
+      "floor_claim_ms_mean": null,
+      "rtf_mean": 0.4678,
+      "duration_s_mean": 1.6,
+      "f0_mean_hz": 166.06,
+      "f0_iqr_hz_mean": 49.55,
+      "rms_db_mean": -21.37,
+      "seam_jerk_mean": 7.79,
+      "peak_gpu1_vram_mib_max": 4589.0,
+      "barge_in_stop_ms_mean": 11.1,
+      "barge_in_within_40ms_rate": 1.0,
+      "barge_in_clean_halt_rate": 1.0
+    },
+    "thought_change_self_repair": {
+      "count": 5,
+      "entity_wer_mean": 0.04,
+      "span_em_rate": 0.8,
+      "entity_recall_mean": 0.9,
+      "ttfa_ms_mean": 3450.67,
+      "ttfa_ms_p50": 3244.38,
+      "ttfa_ms_p95": 5355.73,
+      "l_perc_ms_mean": 2590.67,
+      "floor_claim_ms_mean": 0.54,
+      "rtf_mean": 0.4597,
+      "duration_s_mean": 11.328,
+      "f0_mean_hz": 145.28,
+      "f0_iqr_hz_mean": 49.35,
+      "rms_db_mean": -23.89,
+      "seam_jerk_mean": 13.37,
+      "peak_gpu1_vram_mib_max": 4589.0,
+      "self_repair_pivot_rate": 1.0,
+      "self_repair_corrected_rate": 0.8,
+      "self_repair_coherence_rate": 0.8,
+      "stall_gaze_nonzero_rate": 1.0,
+      "stall_gaze_yaw_deg_max": 8.0,
+      "answer_gaze_zero_rate": 1.0
+    }
+  },
+  "frame_latency_ms": {
+    "count": 3069,
+    "mean": 0.061,
+    "p50": 0.034,
+    "p95": 0.2,
+    "p99": 0.214,
+    "min": 0.027,
+    "max": 0.277
+  },
+  "deltas_vs_sprint2": {
+    "B1_to_B2_Optimal": {
+      "entity_wer_delta": -0.008,
+      "span_em_delta_pp": 4.0,
+      "entity_recall_delta_pp": 1.34,
+      "ttfa_ms_delta": 639.49,
+      "l_perc_ms_delta": 385.86,
+      "rtf_delta": -0.0598,
+      "f0_iqr_hz_delta": -1.02
+    },
+    "B2_to_B2_Optimal": {
+      "entity_wer_delta": -0.024,
+      "span_em_delta_pp": 12.0,
+      "entity_recall_delta_pp": 3.34,
+      "ttfa_ms_delta": -287.76,
+      "l_perc_ms_delta": -71.34,
+      "rtf_delta": -0.0411,
+      "f0_iqr_hz_delta": -5.07
+    }
+  },
+  "cases": [
+    {
+      "case_id": "if_nonce_01",
+      "category": "nonce_entities",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your booking reference for Dr. Maren Kolvik is ZQ-749 and the gate code is 8142.",
+      "target_entities": [
+        "Dr. Maren Kolvik",
+        "ZQ-749",
+        "8142"
+      ],
+      "spoken_ledger_text": "Your booking reference for Doctor Maren Kolvik is Z Q seven four nine and the gate code is eight one four two.",
+      "asr_text": "Your booking reference for Dr. Maren Kolvik is ZQ749 and the gate code is 8142.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Dr. Maren Kolvik",
+          "ZQ-749",
+          "8142"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 10.24,
+        "rms_db": -24.633064970549615,
+        "f0_mean_hz": 199.00536226445627,
+        "f0_std_hz": 64.99417615575646,
+        "f0_iqr_hz": 67.01619965953438,
+        "peak_amp": 0.4453125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 3.0680938183880286
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.63
+    },
+    {
+      "case_id": "if_nonce_02",
+      "category": "nonce_entities",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your booking reference for Prof. Fustraik Natrat is TN-979 and the gate code is 3480.",
+      "target_entities": [
+        "Prof. Fustraik Natrat",
+        "TN-979",
+        "3480"
+      ],
+      "spoken_ledger_text": "Your booking reference for Professor Fustraik Natrat is T N nine seven nine and the gate code is three four eight zero.",
+      "asr_text": "Your booking reference for Professor Acquiter Strike, Natrat, is TN979, and the gate code is 3480.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.6666666666666666,
+        "entity_wer": 0.2,
+        "matched": [
+          "TN-979",
+          "3480"
+        ],
+        "missed": [
+          "Prof. Fustraik Natrat"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 10.64,
+        "rms_db": -24.90988635277771,
+        "f0_mean_hz": 139.3340068692434,
+        "f0_std_hz": 64.3592955175585,
+        "f0_iqr_hz": 51.2304254236129,
+        "peak_amp": 0.416015625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 6.296024660199396
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.52
+    },
+    {
+      "case_id": "if_nonce_03",
+      "category": "nonce_entities",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your booking reference for Capt. Vukmon Funvaim is BT-123 and the gate code is 4765.",
+      "target_entities": [
+        "Capt. Vukmon Funvaim",
+        "BT-123",
+        "4765"
+      ],
+      "spoken_ledger_text": "Your booking reference for Captain Vukmon Funvaim is B T one two three and the gate code is four seven six five.",
+      "asr_text": "Your booking reference for Captain Vukman Funveim is BT123 and the gate code is 4765.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.6666666666666666,
+        "entity_wer": 0.2,
+        "matched": [
+          "BT-123",
+          "4765"
+        ],
+        "missed": [
+          "Capt. Vukmon Funvaim"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 8.88,
+        "rms_db": -21.788398445834076,
+        "f0_mean_hz": 166.5831995710064,
+        "f0_std_hz": 66.8808632118244,
+        "f0_iqr_hz": 74.2715267140837,
+        "peak_amp": 0.671875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 1.3318990928442176
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.52
+    },
+    {
+      "case_id": "if_nonce_04",
+      "category": "nonce_entities",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your booking reference for Mx. Lumklol Klerdrem is DF-539 and the gate code is 2705.",
+      "target_entities": [
+        "Mx. Lumklol Klerdrem",
+        "DF-539",
+        "2705"
+      ],
+      "spoken_ledger_text": "Your booking reference for Mix Lumklol Klerdrem is D F five three nine and the gate code is two seven zero five.",
+      "asr_text": "Your booking reference for Mixed Lump Claw Chlordrim is DF539 and the gate code is 2705.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.6666666666666666,
+        "entity_wer": 0.2,
+        "matched": [
+          "DF-539",
+          "2705"
+        ],
+        "missed": [
+          "Mx. Lumklol Klerdrem"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 11.12,
+        "rms_db": -22.760049071132514,
+        "f0_mean_hz": 138.28441239891632,
+        "f0_std_hz": 68.0215323038935,
+        "f0_iqr_hz": 51.892438919749964,
+        "peak_amp": 0.52734375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 29.12411769345983
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.48
+    },
+    {
+      "case_id": "if_nonce_05",
+      "category": "nonce_entities",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your booking reference for Eng. Rookbrean Banbal is JF-585 and the gate code is 6340.",
+      "target_entities": [
+        "Eng. Rookbrean Banbal",
+        "JF-585",
+        "6340"
+      ],
+      "spoken_ledger_text": "Your booking reference for Engineer Rookbrean Banbal is J F five eight five and the gate code is six three four zero.",
+      "asr_text": "Your booking reference for engineer Rookbren Bandball is JF585 and the gate code is 6340.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.6666666666666666,
+        "entity_wer": 0.2,
+        "matched": [
+          "JF-585",
+          "6340"
+        ],
+        "missed": [
+          "Eng. Rookbrean Banbal"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 10.8,
+        "rms_db": -23.77057717472697,
+        "f0_mean_hz": 135.2197060444915,
+        "f0_std_hz": 79.58245155107248,
+        "f0_iqr_hz": 53.41287859673207,
+        "peak_amp": 0.53515625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 31.315361561932697
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.51
+    },
+    {
+      "case_id": "if_num_01",
+      "category": "numeric_dates",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "The quarterly balance rose 14.7 percent to 3,842 dollars as of November 19.",
+      "target_entities": [
+        "14.7",
+        "3,842",
+        "November 19"
+      ],
+      "spoken_ledger_text": "The quarterly balance rose fourteen point seven percent to three thousand eight hundred forty two dollars as of November nineteen.",
+      "asr_text": "The quarterly balance rose 14.7% to $3,842 as of November 19.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "14.7",
+          "3,842",
+          "November 19"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 8.72,
+        "rms_db": -21.80535469235773,
+        "f0_mean_hz": 131.85267479091414,
+        "f0_std_hz": 61.99425544826466,
+        "f0_iqr_hz": 24.81684231711077,
+        "peak_amp": 0.67578125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 9.816834780676011
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.48
+    },
+    {
+      "case_id": "if_num_02",
+      "category": "numeric_dates",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Invoice 3361 reflects a 32.2 percent discount, bringing the total to 6,217 dollars due by January 24.",
+      "target_entities": [
+        "3361",
+        "32.2",
+        "6,217",
+        "January 24"
+      ],
+      "spoken_ledger_text": "Invoice three three six one reflects a thirty two point two percent discount, bringing the total to six thousand two hundred seventeen dollars due by January twenty four.",
+      "asr_text": "Invoice 3361 reflects a 32.2% discount, bringing the total to $6,217 due by January 24.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "3361",
+          "32.2",
+          "6,217",
+          "January 24"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 10.16,
+        "rms_db": -21.564444937087824,
+        "f0_mean_hz": 176.68607232184416,
+        "f0_std_hz": 66.09268166775671,
+        "f0_iqr_hz": 77.13930228743206,
+        "peak_amp": 0.54296875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 12.895605136492064
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.49
+    },
+    {
+      "case_id": "if_num_03",
+      "category": "numeric_dates",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Invoice 8329 reflects a 45.1 percent discount, bringing the total to 2,710 dollars due by January 5.",
+      "target_entities": [
+        "8329",
+        "45.1",
+        "2,710",
+        "January 5"
+      ],
+      "spoken_ledger_text": "Invoice eight three two nine reflects a forty five point one percent discount, bringing the total to two thousand seven hundred ten dollars due by January five.",
+      "asr_text": "Invoice 8329 reflects a 45.1% discount, bringing the total to $2,710 due by January 5.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "8329",
+          "45.1",
+          "2,710",
+          "January 5"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 12.56,
+        "rms_db": -23.672972177721626,
+        "f0_mean_hz": 143.4724676221426,
+        "f0_std_hz": 55.9473544592855,
+        "f0_iqr_hz": 35.232540893550265,
+        "peak_amp": 0.5625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 5.715724837784515
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.54
+    },
+    {
+      "case_id": "if_num_04",
+      "category": "numeric_dates",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Invoice 6571 reflects a 31.4 percent discount, bringing the total to 3,523 dollars due by July 8.",
+      "target_entities": [
+        "6571",
+        "31.4",
+        "3,523",
+        "July 8"
+      ],
+      "spoken_ledger_text": "Invoice six five seven one reflects a thirty one point four percent discount, bringing the total to three thousand five hundred twenty three dollars due by July eight.",
+      "asr_text": "Envoice 6571 reflects a 31.4% discount, bringing the total to $3,523 due by July 8.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "6571",
+          "31.4",
+          "3,523",
+          "July 8"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 9.84,
+        "rms_db": -20.94148013060968,
+        "f0_mean_hz": 160.82275641364998,
+        "f0_std_hz": 60.42664069183603,
+        "f0_iqr_hz": 44.97079352159358,
+        "peak_amp": 0.78515625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 15.434411155492487
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.49
+    },
+    {
+      "case_id": "if_num_05",
+      "category": "numeric_dates",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Invoice 4234 reflects a 34.2 percent discount, bringing the total to 3,605 dollars due by June 8.",
+      "target_entities": [
+        "4234",
+        "34.2",
+        "3,605",
+        "June 8"
+      ],
+      "spoken_ledger_text": "Invoice four two three four reflects a thirty four point two percent discount, bringing the total to three thousand six hundred five dollars due by June eight.",
+      "asr_text": "Invoice 4234 reflects a 34.2% discount, bringing the total to $3,605 due by June 8.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "4234",
+          "34.2",
+          "3,605",
+          "June 8"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 10.0,
+        "rms_db": -21.848738939415338,
+        "f0_mean_hz": 188.7752533521919,
+        "f0_std_hz": 70.17289517384566,
+        "f0_iqr_hz": 109.34794329415291,
+        "peak_amp": 0.53515625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 9.556741664222772
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.55
+    },
+    {
+      "case_id": "if_emo_01",
+      "category": "emotion_directives",
+      "tone": "warm_happy",
+      "rate": "normal",
+      "brain_oral_text": "Wonderful news! Your Horizon Fellowship application was approved today with a 4,500 dollar stipend, and orientation begins on May 12.",
+      "target_entities": [
+        "Horizon Fellowship",
+        "4,500",
+        "May 12"
+      ],
+      "spoken_ledger_text": "Um, well... Wonderful news! Your Horizon Fellowship application was approved today with a four thousand five hundred dollar stipend, and orientation begins on May twelve.",
+      "asr_text": "Um, well... Wonderful news! Your Horizon Fellowship application was approved today with a $4,500 stipend and orientation begins on May 12.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Horizon Fellowship",
+          "4,500",
+          "May 12"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 15.876916666666666,
+        "rms_db": -22.689258027997457,
+        "f0_mean_hz": 152.62191673032132,
+        "f0_std_hz": 62.971090451973865,
+        "f0_iqr_hz": 65.323833871431,
+        "peak_amp": 0.62908935546875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 2.1286040207139054
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.48
+    },
+    {
+      "case_id": "if_emo_02",
+      "category": "emotion_directives",
+      "tone": "empathetic_calm",
+      "rate": "slow",
+      "brain_oral_text": "Take a slow breath\u2014you are completely fine. Shuttle B-19 leaves every twenty minutes, and your seat is held until 6:40 this evening.",
+      "target_entities": [
+        "B-19",
+        "6:40"
+      ],
+      "spoken_ledger_text": "Hmm, let's see... Take a slow breath\u2014you are completely fine. Shuttle B nineteen leaves every twenty minutes, and your seat is held until six forty this evening.",
+      "asr_text": "Hmm, let's see. Take a slow breath. You are completely fine. Shuttle B-19 leaves every 20 minutes, and your seat is held until 6.40 this evening.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.5,
+        "entity_wer": 0.3333333333333333,
+        "matched": [
+          "B-19"
+        ],
+        "missed": [
+          "6:40"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 15.214375,
+        "rms_db": -23.615035940051513,
+        "f0_mean_hz": 131.53128139391723,
+        "f0_std_hz": 54.35316367567519,
+        "f0_iqr_hz": 38.02177710128592,
+        "peak_amp": 0.59375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 4.2682872989462295
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.5
+    },
+    {
+      "case_id": "if_emo_03",
+      "category": "emotion_directives",
+      "tone": "urgent_alert",
+      "rate": "fast",
+      "brain_oral_text": "Heads up immediately! Node Delta-9 crossed 94.6 percent memory pressure, so trigger failover cluster 302 right away!",
+      "target_entities": [
+        "Delta-9",
+        "94.6",
+        "302"
+      ],
+      "spoken_ledger_text": "Uh, well... Heads up immediately! Node Delta nine crossed ninety four point six percent memory pressure, so trigger failover cluster three hundred two right away!",
+      "asr_text": "Ah, well... Heads up immediately! No Delta 9 crossed 94.6% memory pressure. So, trigger failover cluster 302 right away!",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Delta-9",
+          "94.6",
+          "302"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 12.496416666666667,
+        "rms_db": -23.98775414973937,
+        "f0_mean_hz": 186.11564189903552,
+        "f0_std_hz": 79.51198492615833,
+        "f0_iqr_hz": 116.09890635666093,
+        "peak_amp": 0.59375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 3.9204456150570333
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.47
+    },
+    {
+      "case_id": "if_emo_04",
+      "category": "emotion_directives",
+      "tone": "curious_thoughtful",
+      "rate": "normal",
+      "brain_oral_text": "That is an intriguing pattern\u2014notice how Chamber 4 absorbs 18.5 percent more bass energy above 320 hertz than the cedar annex.",
+      "target_entities": [
+        "Chamber 4",
+        "18.5",
+        "320"
+      ],
+      "spoken_ledger_text": "So, let's check... That is an intriguing pattern\u2014notice how Chamber four absorbs eighteen point five percent more bass energy above three hundred twenty hertz than the cedar annex.",
+      "asr_text": "So, let's check. That is an intriguing pattern. Notice how chamber 4 absorbs 18.5% more base energy above 320 Hz than the cedar annex.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Chamber 4",
+          "18.5",
+          "320"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 19.26975,
+        "rms_db": -23.761243233259602,
+        "f0_mean_hz": 149.24443255135097,
+        "f0_std_hz": 70.76918423618373,
+        "f0_iqr_hz": 63.20042811326205,
+        "peak_amp": 0.57421875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 9.813079027724882
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.53
+    },
+    {
+      "case_id": "if_emo_05",
+      "category": "emotion_directives",
+      "tone": "serious_measured",
+      "rate": "slow",
+      "brain_oral_text": "Please record this carefully for Audit Cycle 7: clearance remains suspended until signature code 6814 is verified by Tuesday.",
+      "target_entities": [
+        "Audit Cycle 7",
+        "6814",
+        "Tuesday"
+      ],
+      "spoken_ledger_text": "Um, well... Please record this carefully for Audit Cycle seven: clearance remains suspended until signature code six eight one four is verified by Tuesday.",
+      "asr_text": "Um, well... Please record this carefully for audit cycle 7. Clearance remains suspended until signature code 6814 is verified by Tuesday.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Audit Cycle 7",
+          "6814",
+          "Tuesday"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 14.836916666666667,
+        "rms_db": -23.108347893052095,
+        "f0_mean_hz": 137.4062262128635,
+        "f0_std_hz": 72.69172137054935,
+        "f0_iqr_hz": 48.98949420339795,
+        "peak_amp": 0.62908935546875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 11.609553780467897
+      },
+      "barge_in": null,
+      "self_repair": null,
+      "l_perc_ms": 0.49
+    },
+    {
+      "case_id": "if_barge_01",
+      "category": "barge_in_resumption",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "For itinerary 129, first verify your passport at kiosk 3, then proceed directly to gate C-14 at 8:25 before the desk closes.",
+      "target_entities": [
+        "129",
+        "gate C-14 at 8:25"
+      ],
+      "spoken_ledger_text": "For itinerary one hundred",
+      "asr_text": "for itinerary 100",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.3333333333333333,
+        "matched": [],
+        "missed": [
+          "129",
+          "gate C-14 at 8:25"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 1.6,
+        "rms_db": -21.68675535679497,
+        "f0_mean_hz": 140.287033690286,
+        "f0_std_hz": 61.172725488583374,
+        "f0_iqr_hz": 34.09189719031153,
+        "peak_amp": 0.44140625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 11.866519651079471
+      },
+      "barge_in": {
+        "duration_s": 1.6,
+        "barge_in_at_s": 1.6,
+        "stop_latency_ms": 11.234290999709629,
+        "within_40ms": true,
+        "pre_barge_in_rms_db": -21.68675497115815,
+        "post_barge_in_rms_db": -200.0,
+        "residual_energy_ratio": 0.0,
+        "clean_halt": true
+      },
+      "self_repair": null,
+      "l_perc_ms": 57.4
+    },
+    {
+      "case_id": "if_barge_02",
+      "category": "barge_in_resumption",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "For itinerary 339, first verify your passport at kiosk 4, then proceed directly to transfer PIN 4927 before the desk closes.",
+      "target_entities": [
+        "339",
+        "transfer PIN 4927"
+      ],
+      "spoken_ledger_text": "For itinerary three hundred",
+      "asr_text": "Ah, for itinerary",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.5,
+        "matched": [],
+        "missed": [
+          "339",
+          "transfer PIN 4927"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 1.6,
+        "rms_db": -21.799468584716408,
+        "f0_mean_hz": 182.12195243919027,
+        "f0_std_hz": 76.91323848566492,
+        "f0_iqr_hz": 48.169703193742464,
+        "peak_amp": 0.578125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 6.188029757894834
+      },
+      "barge_in": {
+        "duration_s": 1.6,
+        "barge_in_at_s": 1.6,
+        "stop_latency_ms": 10.86032199964393,
+        "within_40ms": true,
+        "pre_barge_in_rms_db": -21.799468580129396,
+        "post_barge_in_rms_db": -200.0,
+        "residual_energy_ratio": 0.0,
+        "clean_halt": true
+      },
+      "self_repair": null,
+      "l_perc_ms": 57.16
+    },
+    {
+      "case_id": "if_barge_03",
+      "category": "barge_in_resumption",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "For itinerary 589, first verify your passport at kiosk 5, then proceed directly to final fee of 218 dollars before the desk closes.",
+      "target_entities": [
+        "589",
+        "final fee of 218 dollars"
+      ],
+      "spoken_ledger_text": "For itinerary five hundred",
+      "asr_text": "for itinerary five",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.3333333333333333,
+        "matched": [],
+        "missed": [
+          "589",
+          "final fee of 218 dollars"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 1.6,
+        "rms_db": -19.349072932110037,
+        "f0_mean_hz": 192.80496927081165,
+        "f0_std_hz": 48.16128620716751,
+        "f0_iqr_hz": 41.060905924289216,
+        "peak_amp": 0.58203125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 5.184263494987894
+      },
+      "barge_in": {
+        "duration_s": 1.6,
+        "barge_in_at_s": 1.6,
+        "stop_latency_ms": 11.14597100240644,
+        "within_40ms": true,
+        "pre_barge_in_rms_db": -19.349072908425732,
+        "post_barge_in_rms_db": -200.0,
+        "residual_energy_ratio": 0.0,
+        "clean_halt": true
+      },
+      "self_repair": null,
+      "l_perc_ms": 56.01
+    },
+    {
+      "case_id": "if_barge_04",
+      "category": "barge_in_resumption",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "For itinerary 512, first verify your passport at kiosk 6, then proceed directly to 742 Evergreen Terrace before the desk closes.",
+      "target_entities": [
+        "512",
+        "742 Evergreen Terrace"
+      ],
+      "spoken_ledger_text": "For itinerary five hundred",
+      "asr_text": "For itinerary 500s?",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.5,
+        "matched": [],
+        "missed": [
+          "512",
+          "742 Evergreen Terrace"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 1.6,
+        "rms_db": -19.733542381267107,
+        "f0_mean_hz": 143.50743397817246,
+        "f0_std_hz": 34.41400268132737,
+        "f0_iqr_hz": 23.733727015938655,
+        "peak_amp": 0.6015625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 5.2414706806152225
+      },
+      "barge_in": {
+        "duration_s": 1.6,
+        "barge_in_at_s": 1.6,
+        "stop_latency_ms": 11.105331002909224,
+        "within_40ms": true,
+        "pre_barge_in_rms_db": -19.733542214714483,
+        "post_barge_in_rms_db": -200.0,
+        "residual_energy_ratio": 0.0,
+        "clean_halt": true
+      },
+      "self_repair": null,
+      "l_perc_ms": 55.95
+    },
+    {
+      "case_id": "if_barge_05",
+      "category": "barge_in_resumption",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "For itinerary 738, first verify your passport at kiosk 7, then proceed directly to confirmation code RT-518 before the desk closes.",
+      "target_entities": [
+        "738",
+        "confirmation code RT-518"
+      ],
+      "spoken_ledger_text": "For itinerary seven hundred",
+      "asr_text": "For itinerary 700",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.5,
+        "matched": [],
+        "missed": [
+          "738",
+          "confirmation code RT-518"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 1.6,
+        "rms_db": -24.30028427438259,
+        "f0_mean_hz": 171.5897968940531,
+        "f0_std_hz": 85.20070297476055,
+        "f0_iqr_hz": 100.71408974667916,
+        "peak_amp": 0.31640625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 10.457325530130396
+      },
+      "barge_in": {
+        "duration_s": 1.6,
+        "barge_in_at_s": 1.6,
+        "stop_latency_ms": 11.145962002046872,
+        "within_40ms": true,
+        "pre_barge_in_rms_db": -24.3002843030725,
+        "post_barge_in_rms_db": -200.0,
+        "residual_energy_ratio": 0.0,
+        "clean_halt": true
+      },
+      "self_repair": null,
+      "l_perc_ms": 56.34
+    },
+    {
+      "case_id": "if_repair_01",
+      "category": "thought_change_self_repair",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "The balance is 3,100 dollars\u2014actually, wait, scratch that, the updated balance is 3,842 dollars.",
+      "target_entities": [
+        "3,842"
+      ],
+      "spoken_ledger_text": "The balance is three thousand one hundred dollars Actually, wait, scratch that \u2014 the updated balance is three thousand eight hundred forty two dollars.",
+      "asr_text": "The balance is $3,100. Actually... Wait, scratch that. The updated balance is $3,842.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "3,842"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 12.8,
+        "rms_db": -23.91389219704638,
+        "f0_mean_hz": 148.09572428658825,
+        "f0_std_hz": 66.41282943552112,
+        "f0_iqr_hz": 62.76428628083484,
+        "peak_amp": 0.55078125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 17.69520543869163
+      },
+      "barge_in": null,
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      },
+      "l_perc_ms": 2733.49
+    },
+    {
+      "case_id": "if_repair_02",
+      "category": "thought_change_self_repair",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your reservation is confirmed for October 12\u2014wait, sorry, correction, it is actually confirmed for October 19.",
+      "target_entities": [
+        "October 19"
+      ],
+      "spoken_ledger_text": "Your reservation is confirmed for October twelve Actually, wait, scratch that \u2014 it is actually confirmed for October nineteen.",
+      "asr_text": "Your reservation is confirmed for October 12 actually. Wait, scratch that. It is actually confirmed for October 19.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "October 19"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 9.36,
+        "rms_db": -24.535612920847655,
+        "f0_mean_hz": 151.6094681253399,
+        "f0_std_hz": 80.90950174151475,
+        "f0_iqr_hz": 59.38882957845078,
+        "peak_amp": 0.515625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 14.809741179179603
+      },
+      "barge_in": null,
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      },
+      "l_perc_ms": 1386.27
+    },
+    {
+      "case_id": "if_repair_03",
+      "category": "thought_change_self_repair",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "The parcel tracking number is TR-408\u2014actually, wait, scratch that, the valid tracking code is TR-915.",
+      "target_entities": [
+        "TR-915"
+      ],
+      "spoken_ledger_text": "The parcel tracking number is T R four zero eight Actually, wait, scratch that \u2014 the valid tracking code is T R nine one five.",
+      "asr_text": "The parcel tracking number is TR-408. Actually, wait. Scratch that. The valid tracking code is TR-915.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "TR-915"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 9.76,
+        "rms_db": -24.68740934010716,
+        "f0_mean_hz": 151.96579151229435,
+        "f0_std_hz": 66.9414608314965,
+        "f0_iqr_hz": 51.531394446414,
+        "peak_amp": 0.57421875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 20.41090120858076
+      },
+      "barge_in": null,
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      },
+      "l_perc_ms": 2144.38
+    },
+    {
+      "case_id": "if_repair_04",
+      "category": "thought_change_self_repair",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "Your flight leaves tomorrow morning, or more specifically, at 7:45 AM from Gate B12.",
+      "target_entities": [
+        "7:45 AM",
+        "Gate B12"
+      ],
+      "spoken_ledger_text": "Your flight leaves tomorrow morning \u2014 or more specifically, at seven forty five AM from Gate B12.",
+      "asr_text": "Your flight leaves tomorrow morning, or more specifically, at 7.45 a.m. from gate B12.",
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.5,
+        "entity_wer": 0.2,
+        "matched": [
+          "Gate B12"
+        ],
+        "missed": [
+          "7:45 AM"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 9.76,
+        "rms_db": -23.842449755006246,
+        "f0_mean_hz": 135.7368048456984,
+        "f0_std_hz": 64.09080267288843,
+        "f0_iqr_hz": 35.49674148069701,
+        "peak_amp": 0.53125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 7.598638892608266
+      },
+      "barge_in": null,
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": false,
+        "self_repair_coherent": false
+      },
+      "l_perc_ms": 2052.93
+    },
+    {
+      "case_id": "if_repair_05",
+      "category": "thought_change_self_repair",
+      "tone": "neutral_clear",
+      "rate": "normal",
+      "brain_oral_text": "The standard subtotal is 380 dollars\u2014oh, got it, factoring that in, the total is 428 dollars.",
+      "target_entities": [
+        "428"
+      ],
+      "spoken_ledger_text": "The standard subtotal is three hundred eighty dollars \u2014 oh, got it, factoring that in, the total is four hundred twenty eight dollars.",
+      "asr_text": "The standard subtotal is $380. Oh, got it. Factoring that in, the total is $428.",
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "428"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 14.96,
+        "rms_db": -22.480418211728285,
+        "f0_mean_hz": 139.01399085566788,
+        "f0_std_hz": 68.09264394649426,
+        "f0_iqr_hz": 37.56676772491558,
+        "peak_amp": 0.70703125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 6.323624551471709
+      },
+      "barge_in": null,
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      },
+      "l_perc_ms": 4636.29
+    }
+  ]
+}

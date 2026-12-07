@@ -1,0 +1,414 @@
+{
+  "tex_path": "paper/main.tex",
+  "n_claims_checked": 45,
+  "n_passed": 45,
+  "n_failed": 0,
+  "all_passed": true,
+  "claims": [
+    {
+      "name": "B2-Optimal TTFA p50 (ms)",
+      "passed": true,
+      "tex_value": 57.2,
+      "json_value": 57.16,
+      "abs_diff": 0.04,
+      "tol": 0.05,
+      "source": "results/sprint3/b2_optimal_ifbench25.json::overall.ttfa_ms_p50"
+    },
+    {
+      "name": "B2-Optimal Entity-WER",
+      "passed": true,
+      "tex_value": 0.14,
+      "json_value": 0.14,
+      "abs_diff": 0.0,
+      "tol": 0.002,
+      "source": "results/sprint3/b2_optimal_ifbench25.json::overall.entity_wer_mean"
+    },
+    {
+      "name": "B2-Optimal Span-EM (%)",
+      "passed": true,
+      "tex_value": 56.0,
+      "json_value": 56.0,
+      "abs_diff": 0.0,
+      "tol": 0.2,
+      "source": "results/sprint3/b2_optimal_ifbench25.json::overall.span_em_rate"
+    },
+    {
+      "name": "B2-Optimal RTF",
+      "passed": true,
+      "tex_value": 0.438,
+      "json_value": 0.438202,
+      "abs_diff": 0.000202,
+      "tol": 0.002,
+      "source": "results/sprint3/optimal_b2_config.json::metrics.rtf"
+    },
+    {
+      "name": "Woodbury L28 solve (ms)",
+      "passed": true,
+      "tex_value": 68.11,
+      "json_value": 68.109897,
+      "abs_diff": 0.000103,
+      "tol": 0.05,
+      "source": "results/sprint4_platonic/platonic_probe_metrics.json::woodbury_layer28.woodbury_lam10.solve_ms"
+    },
+    {
+      "name": "Woodbury L28 drift ratio",
+      "passed": true,
+      "tex_value": 3.92,
+      "json_value": 3.918287,
+      "abs_diff": 0.001713,
+      "tol": 0.05,
+      "source": "results/sprint4_platonic/platonic_probe_metrics.json::woodbury_layer28.woodbury_lam10.bg_drift_ratio"
+    },
+    {
+      "name": "3-way Shm RTT (us)",
+      "passed": true,
+      "tex_value": 8.76,
+      "json_value": 8.763,
+      "abs_diff": 0.003,
+      "tol": 0.02,
+      "source": "results/sprint5_platonic/hub_3way_metrics.json::shm_platonic_key_bench.rtt_us.mean"
+    },
+    {
+      "name": "35B Layer 24 Linear CKA",
+      "passed": true,
+      "tex_value": 0.6947,
+      "json_value": 0.694687,
+      "abs_diff": 1.3e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/layer_sweep_35b.json::per_layer_metrics.24.linear_cka"
+    },
+    {
+      "name": "35B Layer 24 Pred CKA",
+      "passed": true,
+      "tex_value": 0.6759,
+      "json_value": 0.675908,
+      "abs_diff": 8e-06,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/layer_sweep_35b.json::per_layer_metrics.24.pred_cka"
+    },
+    {
+      "name": "35B Layer 24 Centroid Top-1 (%)",
+      "passed": true,
+      "tex_value": 84.58,
+      "json_value": 84.583333,
+      "abs_diff": 0.003333,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/layer_sweep_35b.json::per_layer_metrics.24.centroid_top1"
+    },
+    {
+      "name": "35B Layer 24 Top-5 (%)",
+      "passed": true,
+      "tex_value": 93.33,
+      "json_value": 93.333333,
+      "abs_diff": 0.003333,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/layer_sweep_35b.json::per_layer_metrics.24.top5"
+    },
+    {
+      "name": "35B Layer 24 Mean Cos",
+      "passed": true,
+      "tex_value": 0.9426,
+      "json_value": 0.942569,
+      "abs_diff": 3.1e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/layer_sweep_35b.json::per_layer_metrics.24.mean_cosine"
+    },
+    {
+      "name": "Strata Tap RTT (us)",
+      "passed": true,
+      "tex_value": 4.12,
+      "json_value": 4.118487,
+      "abs_diff": 0.001513,
+      "tol": 0.02,
+      "source": "results/sprint10_13/sprint10_metrics.json::shm_tap_validation.mean_read_rtt_us"
+    },
+    {
+      "name": "Strata Tap p95 RTT (us)",
+      "passed": true,
+      "tex_value": 4.94,
+      "json_value": 4.9405,
+      "abs_diff": 0.0005,
+      "tol": 0.02,
+      "source": "results/sprint10_13/sprint10_metrics.json::shm_tap_validation.p95_read_rtt_us"
+    },
+    {
+      "name": "Strata Tap Chunks/s",
+      "passed": true,
+      "tex_value": 146.2,
+      "json_value": 146.201574,
+      "abs_diff": 0.001574,
+      "tol": 0.1,
+      "source": "results/sprint10_13/sprint10_metrics.json::shm_tap_validation.mean_stream_chunks_per_s"
+    },
+    {
+      "name": "S14 neutral WER",
+      "passed": true,
+      "tex_value": 0.0511,
+      "json_value": 0.051055,
+      "abs_diff": 4.5e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.neutral_no_key.mean_wer"
+    },
+    {
+      "name": "S14 shuffled WER",
+      "passed": true,
+      "tex_value": 0.0366,
+      "json_value": 0.036628,
+      "abs_diff": 2.8e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.shuffled_control.mean_wer"
+    },
+    {
+      "name": "S14 shuffled Z-cos",
+      "passed": true,
+      "tex_value": 0.3457,
+      "json_value": 0.34573,
+      "abs_diff": 3e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.shuffled_control.zscored_prosody_cosine"
+    },
+    {
+      "name": "S14 token1 WER",
+      "passed": true,
+      "tex_value": 0.0547,
+      "json_value": 0.054675,
+      "abs_diff": 2.5e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.single_token_raw_key.mean_wer"
+    },
+    {
+      "name": "S14 token1 Z-cos",
+      "passed": true,
+      "tex_value": 0.3253,
+      "json_value": 0.32526,
+      "abs_diff": 4e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.single_token_raw_key.zscored_prosody_cosine"
+    },
+    {
+      "name": "S14 pooled WER",
+      "passed": true,
+      "tex_value": 0.0419,
+      "json_value": 0.041883,
+      "abs_diff": 1.7e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.pooled_turn_locked_key.mean_wer"
+    },
+    {
+      "name": "S14 pooled Z-cos",
+      "passed": true,
+      "tex_value": 0.3985,
+      "json_value": 0.398466,
+      "abs_diff": 3.4e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/sprint14_35b_metrics.json::arms.pooled_turn_locked_key.zscored_prosody_cosine"
+    },
+    {
+      "name": "S14 token jitter mean cos",
+      "passed": true,
+      "tex_value": 0.6223,
+      "json_value": 0.622319,
+      "abs_diff": 1.9e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/token_jitter_curve.json::summary.mean_single_token_cos"
+    },
+    {
+      "name": "S14 token adj cos",
+      "passed": true,
+      "tex_value": 0.7017,
+      "json_value": 0.701678,
+      "abs_diff": 2.2e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/token_jitter_curve.json::summary.mean_adjacent_token_cos"
+    },
+    {
+      "name": "S14 cum cos pos5",
+      "passed": true,
+      "tex_value": 0.7947,
+      "json_value": 0.794677,
+      "abs_diff": 2.3e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/token_jitter_curve.json::summary.cum_mean_cos_at_pos5"
+    },
+    {
+      "name": "S14 cum cos pos10",
+      "passed": true,
+      "tex_value": 0.8077,
+      "json_value": 0.80774,
+      "abs_diff": 4e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/token_jitter_curve.json::summary.cum_mean_cos_at_pos10"
+    },
+    {
+      "name": "S14 cum cos pos20",
+      "passed": true,
+      "tex_value": 0.8939,
+      "json_value": 0.893894,
+      "abs_diff": 6e-06,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/token_jitter_curve.json::summary.cum_mean_cos_at_pos20"
+    },
+    {
+      "name": "WavLM ZS Top-1 (%)",
+      "passed": true,
+      "tex_value": 77.31,
+      "json_value": 77.314815,
+      "abs_diff": 0.004815,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::zero_shot.top1_accuracy"
+    },
+    {
+      "name": "WavLM ZS Neutral Spec (%)",
+      "passed": true,
+      "tex_value": 95.83,
+      "json_value": 95.833333,
+      "abs_diff": 0.003333,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::zero_shot.neutral_recall_specificity"
+    },
+    {
+      "name": "WavLM ZS False Sad (%)",
+      "passed": true,
+      "tex_value": 4.17,
+      "json_value": 4.166667,
+      "abs_diff": 0.003333,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::zero_shot.neutral_false_sad_rate"
+    },
+    {
+      "name": "WavLM 3-shot Top-1 (%)",
+      "passed": true,
+      "tex_value": 83.33,
+      "json_value": 83.333333,
+      "abs_diff": 0.003333,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::personal_3shot.top1_accuracy"
+    },
+    {
+      "name": "WavLM 3-shot Macro F1",
+      "passed": true,
+      "tex_value": 0.8275,
+      "json_value": 0.827468,
+      "abs_diff": 3.2e-05,
+      "tol": 0.001,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::personal_3shot.macro_f1"
+    },
+    {
+      "name": "WavLM Mean Ear Lat (ms)",
+      "passed": true,
+      "tex_value": 14.41,
+      "json_value": 14.410525,
+      "abs_diff": 0.000525,
+      "tol": 0.05,
+      "source": "results/sprint14_paper/wavlm_ear_metrics.json::mean_total_ear_ms"
+    },
+    {
+      "name": "S16 Legacy TTFA",
+      "passed": true,
+      "tex_value": 53.83,
+      "json_value": 53.83,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Upgraded TTFA",
+      "passed": true,
+      "tex_value": 89.69,
+      "json_value": 89.69,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Upgraded Jump Ratio",
+      "passed": true,
+      "tex_value": 7.43,
+      "json_value": 7.43,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Base Clone WER",
+      "passed": true,
+      "tex_value": 0.0511,
+      "json_value": 0.0511,
+      "abs_diff": 0.0,
+      "tol": 0.002,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Base Clone Jump Ratio",
+      "passed": true,
+      "tex_value": 10.84,
+      "json_value": 10.84,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Base Clone F0 IQR",
+      "passed": true,
+      "tex_value": 17.26,
+      "json_value": 17.26,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Kokoro RTF",
+      "passed": true,
+      "tex_value": 0.124,
+      "json_value": 0.124,
+      "abs_diff": 0.0,
+      "tol": 0.005,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "S16 Kokoro F0 IQR",
+      "passed": true,
+      "tex_value": 35.1,
+      "json_value": 35.1,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/sprint16_voice_shootout.json"
+    },
+    {
+      "name": "DFlash-2 Fast tok/s",
+      "passed": true,
+      "tex_value": 140.4,
+      "json_value": 140.4,
+      "abs_diff": 0.0,
+      "tol": 0.5,
+      "source": "results/overnight_s15_20/dflash2_brain_bench.json"
+    },
+    {
+      "name": "DFlash-2 Deep tok/s",
+      "passed": true,
+      "tex_value": 174.9,
+      "json_value": 174.9,
+      "abs_diff": 0.0,
+      "tol": 0.5,
+      "source": "results/overnight_s15_20/dflash2_brain_bench.json"
+    },
+    {
+      "name": "Live DFlash-2 Deep Floor Claim",
+      "passed": true,
+      "tex_value": 0.24,
+      "json_value": 0.24,
+      "abs_diff": 0.0,
+      "tol": 0.05,
+      "source": "results/overnight_s15_20/duet_stress_report.json"
+    },
+    {
+      "name": "Live DFlash-2 Barge Flush",
+      "passed": true,
+      "tex_value": 0.1553,
+      "json_value": 0.1553,
+      "abs_diff": 0.0,
+      "tol": 0.01,
+      "source": "results/overnight_s15_20/duet_stress_report.json"
+    }
+  ]
+}

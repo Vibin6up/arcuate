@@ -1,0 +1,503 @@
+{
+  "beta": [
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_fast_01",
+      "mode": "fast_preignite",
+      "asr_text": "pack layers and a good waterproof rain jacket because Seattle in November is all about steady drizzle rather than big storms. Bring comfortable shoes you don't mind getting a little damp. You'll be doing a lot of walking.",
+      "target_entities": [
+        "Seattle",
+        "November"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Seattle",
+          "November"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 13.76,
+        "rms_db": -22.73165310053352,
+        "f0_mean_hz": 165.42183718424232,
+        "f0_std_hz": 60.6379683426451,
+        "f0_iqr_hz": 78.42132635899506,
+        "peak_amp": 0.6015625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 10.8056649442178
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_fast_02",
+      "mode": "fast_preignite",
+      "asr_text": "Got it! Gate B14 boards at 7. 45 AM! You're all set! Don't forget your photo ID. They'll need it to scan you through.",
+      "target_entities": [
+        "B-14",
+        "7:45"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "B-14",
+          "7:45"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 7.36,
+        "rms_db": -21.73996159733829,
+        "f0_mean_hz": 161.9730549036557,
+        "f0_std_hz": 63.64538312066687,
+        "f0_iqr_hz": 65.23471514634079,
+        "peak_amp": 0.640625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 17.707706114403432
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_fast_03",
+      "mode": "fast_preignite",
+      "asr_text": "Sound travels faster in water because water molecules are packed much more closely together than in air. So, vibrations pass from one molecule to the next more quickly. Even though water is denser, its greater elasticity more than compensates, giving sound roughly four times the speed underwater compared to in air.",
+      "target_entities": [
+        "water",
+        "air"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "water",
+          "air"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 22.88,
+        "rms_db": -23.37045174591545,
+        "f0_mean_hz": 156.3018342740953,
+        "f0_std_hz": 76.55484242089075,
+        "f0_iqr_hz": 71.6385406184113,
+        "peak_amp": 0.61328125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 18.413614594897695
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_think_01",
+      "mode": "deep_think",
+      "asr_text": "Working out the end time, 95 minutes breaks down to 1 hour and 35 minutes. So, starting at 2.15, your meeting wraps up at 3.50 in the afternoon.",
+      "target_entities": [
+        "3:50"
+      ],
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.5,
+        "matched": [],
+        "missed": [
+          "3:50"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 10.8,
+        "rms_db": -23.74748974298374,
+        "f0_mean_hz": 132.62897362207718,
+        "f0_std_hz": 59.67665808783561,
+        "f0_iqr_hz": 43.89305480826742,
+        "peak_amp": 0.546875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 29.01540902363034
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_think_02",
+      "mode": "deep_think",
+      "asr_text": "Comparing two percentage calculations, 15% of 240 is 36, while 12% of 320 is 38.4. So the second one is larger by 2.4.",
+      "target_entities": [
+        "36",
+        "38.4"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "36",
+          "38.4"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 13.36,
+        "rms_db": -24.062349796452082,
+        "f0_mean_hz": 155.88245960453267,
+        "f0_std_hz": 70.50811966894902,
+        "f0_iqr_hz": 72.96204912416974,
+        "peak_amp": 0.515625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 21.83043491551588
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_think_03",
+      "mode": "deep_think",
+      "asr_text": "Working out train average speed, you divide the distance by the time. So that's 180 miles over 2.5 hours. That gives an average speed of 72 miles per hour.",
+      "target_entities": [
+        "72"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "72"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 11.68,
+        "rms_db": -23.019278716997242,
+        "f0_mean_hz": 160.16758571391713,
+        "f0_std_hz": 61.997212028999165,
+        "f0_iqr_hz": 84.33929221636583,
+        "peak_amp": 0.65234375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 9.53918043851213
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_repair_01",
+      "mode": "live_repair",
+      "asr_text": "The total looks like $300. Or more specifically, 20% of $300 is $60. So the final total comes to exactly $360.",
+      "target_entities": [
+        "360"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "360"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 13.08,
+        "rms_db": -26.77009633318502,
+        "f0_mean_hz": 163.4756858601639,
+        "f0_std_hz": 69.8494307272592,
+        "f0_iqr_hz": 50.89974302368594,
+        "peak_amp": 0.390625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 3.394674309225205
+      },
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      }
+    },
+    {
+      "arm_id": "B2",
+      "turn_id": "e2e_repair_02",
+      "mode": "live_repair",
+      "asr_text": "The standard ticket subtotal is $180. Oh, got it. Factoring that in, the updated total is $215.",
+      "target_entities": [
+        "215"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "215"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 9.98,
+        "rms_db": -23.153515774276276,
+        "f0_mean_hz": 185.66336509767623,
+        "f0_std_hz": 79.11623465586263,
+        "f0_iqr_hz": 87.27445300927678,
+        "peak_amp": 0.46484375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 7.228152355585504
+      },
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      }
+    }
+  ],
+  "alpha": [
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_01",
+      "mode": "fast_preignite",
+      "asr_text": "have black layers and a good waterproof rain jacket because Seattle in November is all about steady drizzle rather than downpours. Leave the umbrella at home though. Locals will tell you a hooded rain show works way better when it's a little windy.",
+      "target_entities": [
+        "Seattle",
+        "November"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "Seattle",
+          "November"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 17.68,
+        "rms_db": -19.555942747415386,
+        "f0_mean_hz": 131.90371412211553,
+        "f0_std_hz": 64.44237555082996,
+        "f0_iqr_hz": 16.512560251867825,
+        "peak_amp": 0.65069580078125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 27.396479046776584
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_02",
+      "mode": "fast_preignite",
+      "asr_text": "Let gate B14 is confirmed for boarding at 7.45 am. Don't forget to bring your photo ID.",
+      "target_entities": [
+        "B-14",
+        "7:45"
+      ],
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.5,
+        "entity_wer": 0.3333333333333333,
+        "matched": [
+          "B-14"
+        ],
+        "missed": [
+          "7:45"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 9.6,
+        "rms_db": -19.013869043617255,
+        "f0_mean_hz": 124.78056564790973,
+        "f0_std_hz": 48.587808556419155,
+        "f0_iqr_hz": 11.96439077122183,
+        "peak_amp": 0.704803466796875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 8.810617108196677
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_03",
+      "mode": "fast_preignite",
+      "asr_text": "Let me sound travels faster in water because water molecules are packed much more closely together than in air. Therefore vibrations pass from one to the next more efficiently. Even though water is denser, its stronger molecular bonds actually hunt phi sound into air.",
+      "target_entities": [
+        "water",
+        "air"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "water",
+          "air"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 20.96,
+        "rms_db": -22.300112642461556,
+        "f0_mean_hz": 111.15171916845553,
+        "f0_std_hz": 38.28359227038754,
+        "f0_iqr_hz": 11.167874813812944,
+        "peak_amp": 0.7642822265625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 5.056982333561823
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_01",
+      "mode": "deep_think",
+      "asr_text": "Let me see. Calculating the end time is 95 minutes is one hour and 35 minutes. So you add that to 2.15. The meeting ends at 3.50 p.m.",
+      "target_entities": [
+        "3:50"
+      ],
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 0.5,
+        "matched": [],
+        "missed": [
+          "3:50"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 14.4,
+        "rms_db": -28.649854357420793,
+        "f0_mean_hz": 118.29464578842497,
+        "f0_std_hz": 51.35961580368916,
+        "f0_iqr_hz": 14.897633774281303,
+        "peak_amp": 0.456390380859375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 3.048571874776199
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_02",
+      "mode": "deep_think",
+      "asr_text": "Let me see, let me see. 15% of 240 works out to 36. But 12% of 320 comes to 38.4, so that second one is bigger, by 2.4.",
+      "target_entities": [
+        "36",
+        "38.4"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "36",
+          "38.4"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 14.4,
+        "rms_db": -21.443216271797073,
+        "f0_mean_hz": 128.82255793167795,
+        "f0_std_hz": 44.86144176401165,
+        "f0_iqr_hz": 26.06611166382592,
+        "peak_amp": 0.669189453125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 66.42277610684238
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_03",
+      "mode": "deep_think",
+      "asr_text": "Let me see. Train speed. The train speed, the f of average, you know, the d's average t. 72. That means the train's average speed is 72 miles per hour.",
+      "target_entities": [
+        "72"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "72"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 16.08,
+        "rms_db": -22.638674873528515,
+        "f0_mean_hz": 124.54082087640417,
+        "f0_std_hz": 30.47549466247031,
+        "f0_iqr_hz": 25.950896874079618,
+        "peak_amp": 0.597991943359375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 41.79034256572185
+      },
+      "self_repair": null
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_repair_01",
+      "mode": "live_repair",
+      "asr_text": "Let me, total looks like $300 or more specifically 300 plus assisti and except to exactly $360.",
+      "target_entities": [
+        "360"
+      ],
+      "fidelity": {
+        "span_em": 1.0,
+        "entity_recall": 1.0,
+        "entity_wer": 0.0,
+        "matched": [
+          "360"
+        ],
+        "missed": []
+      },
+      "acoustics": {
+        "duration_s": 11.24,
+        "rms_db": -23.13710932135686,
+        "f0_mean_hz": 103.82255052613347,
+        "f0_std_hz": 34.51191370023444,
+        "f0_iqr_hz": 14.964402405785677,
+        "peak_amp": 0.60894775390625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 28.21641928092466
+      },
+      "self_repair": {
+        "pivot_present": true,
+        "corrected_present": true,
+        "self_repair_coherent": true
+      }
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_repair_02",
+      "mode": "live_repair",
+      "asr_text": "Let the standard ticket subtile is $180 right now, now, right now, that fit. And.",
+      "target_entities": [
+        "215"
+      ],
+      "fidelity": {
+        "span_em": 0.0,
+        "entity_recall": 0.0,
+        "entity_wer": 1.0,
+        "matched": [],
+        "missed": [
+          "215"
+        ]
+      },
+      "acoustics": {
+        "duration_s": 9.5,
+        "rms_db": -25.106711099112935,
+        "f0_mean_hz": 110.54493468188738,
+        "f0_std_hz": 55.86585316804128,
+        "f0_iqr_hz": 16.57285888595034,
+        "peak_amp": 0.36761474609375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 5.366518976657777
+      },
+      "self_repair": {
+        "pivot_present": false,
+        "corrected_present": false,
+        "self_repair_coherent": false
+      }
+    }
+  ]
+}

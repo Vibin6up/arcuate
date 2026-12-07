@@ -1,0 +1,72 @@
+{
+  "bank_path": "results/sprint3/os_maps_prototypes.pt",
+  "lora_path": "results/sprint3/os_maps_lora.pt",
+  "num_prototypes": 6,
+  "prototype_keys": [
+    "angry:default",
+    "default:default",
+    "happy:default",
+    "laughing:default",
+    "sad:default",
+    "whisper:default"
+  ],
+  "num_adapted_linears": 220,
+  "trainable_params": 20185088,
+  "max_vram_gib": 18.1652,
+  "grad_isolation_verified": true,
+  "loss_history": [
+    {
+      "step": 1.0,
+      "loss": 5.073024153709412
+    },
+    {
+      "step": 25.0,
+      "loss": 1.2405397593975067
+    },
+    {
+      "step": 50.0,
+      "loss": 0.028133774176239967
+    },
+    {
+      "step": 75.0,
+      "loss": 0.006509204627946019
+    },
+    {
+      "step": 100.0,
+      "loss": 0.004212199128232896
+    },
+    {
+      "step": 125.0,
+      "loss": 0.003475128556601703
+    },
+    {
+      "step": 150.0,
+      "loss": 0.002994544105604291
+    },
+    {
+      "step": 175.0,
+      "loss": 0.003169930598232895
+    },
+    {
+      "step": 200.0,
+      "loss": 0.002662162180058658
+    },
+    {
+      "step": 225.0,
+      "loss": 0.002503644791431725
+    },
+    {
+      "step": 250.0,
+      "loss": 0.0024265862884931266
+    },
+    {
+      "step": 275.0,
+      "loss": 0.002357923367526382
+    },
+    {
+      "step": 300.0,
+      "loss": 0.002321822685189545
+    }
+  ],
+  "mock": false
+}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-arcuate"
+version = "0.2.0"
+description = "Sub-millisecond 512-byte Platonic-Key bridges and null-space imprinting for real-time consumer-GPU full-duplex speech"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "6up Labs Research"}
+]
+keywords = ["speech", "full-duplex", "platonic-representation", "procrustes", "woodbury", "wavlm", "qwen3-tts"]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "aiohttp>=3.9",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+torch = [
+  "torch>=2.4",
+  "transformers>=4.45",
+  "accelerate>=0.34",
+  "safetensors>=0.4",
+  "openai-whisper>=20240930",
+  "soundfile>=0.12",
+]
+onnx = [
+  "kokoro-onnx>=0.4",
+  "onnxruntime>=1.18",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["arcuate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

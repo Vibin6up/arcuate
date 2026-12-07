@@ -1,0 +1,270 @@
+{
+  "n_pairs": 24,
+  "seed": 42,
+  "pairs": [
+    {
+      "pair_id": "pair_00",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_047_calm",
+      "affect": "calm",
+      "text": "Check the water level once an hour and note the reading in the ledger.",
+      "url_a": "/blind-eval/wavs/shuffled_control/case_47_calm.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_47_calm.wav",
+      "arm_a": "shuffled_control",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_01",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_008_excited",
+      "affect": "excited",
+      "text": "Our prototype passed all twelve acoustic benchmarks on the very first run.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_08_excited.wav",
+      "url_b": "/blind-eval/wavs/shuffled_control/case_08_excited.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "shuffled_control"
+    },
+    {
+      "pair_id": "pair_02",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_023_calm",
+      "affect": "calm",
+      "text": "Set the ceramic kettle on low heat and let the leaves steep for four minutes.",
+      "url_a": "/blind-eval/wavs/shuffled_control/case_23_calm.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_23_calm.wav",
+      "arm_a": "shuffled_control",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_03",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_035_empathetic",
+      "affect": "empathetic",
+      "text": "You do not have to rush an answer today; we can revisit it whenever you are ready.",
+      "url_a": "/blind-eval/wavs/shuffled_control/case_35_empathetic.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_35_empathetic.wav",
+      "arm_a": "shuffled_control",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_04",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_062_sad",
+      "affect": "sad",
+      "text": "The handwritten letter arrived a week too late to change anything.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_62_sad.wav",
+      "url_b": "/blind-eval/wavs/shuffled_control/case_62_sad.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "shuffled_control"
+    },
+    {
+      "pair_id": "pair_05",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_058_warm",
+      "affect": "warm",
+      "text": "Let me wrap a fresh loaf of rosemary bread for your trip home.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_58_warm.wav",
+      "url_b": "/blind-eval/wavs/shuffled_control/case_58_warm.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "shuffled_control"
+    },
+    {
+      "pair_id": "pair_06",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_060_serious",
+      "affect": "serious",
+      "text": "The committee rejected the waiver because baseline latency exceeded limits.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_60_serious.wav",
+      "url_b": "/blind-eval/wavs/shuffled_control/case_60_serious.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "shuffled_control"
+    },
+    {
+      "pair_id": "pair_07",
+      "category": "pooled_vs_shuffled",
+      "case_id": "cal_034_warm",
+      "affect": "warm",
+      "text": "It is always wonderful seeing the whole neighborhood gather for autumn dinner.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_34_warm.wav",
+      "url_b": "/blind-eval/wavs/shuffled_control/case_34_warm.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "shuffled_control"
+    },
+    {
+      "pair_id": "pair_08",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_037_whisper",
+      "affect": "whisper",
+      "text": "Look closely at the fawn resting quietly in the tall fern behind us.",
+      "url_a": "/blind-eval/wavs/neutral_no_key/case_37_whisper.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_37_whisper.wav",
+      "arm_a": "neutral_no_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_09",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_036_serious",
+      "affect": "serious",
+      "text": "We cannot deploy the firmware update until thermal margins are verified.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_36_serious.wav",
+      "url_b": "/blind-eval/wavs/neutral_no_key/case_36_serious.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "neutral_no_key"
+    },
+    {
+      "pair_id": "pair_10",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_031_calm",
+      "affect": "calm",
+      "text": "Morning fog is drifting slowly across the meadow as the sun rises.",
+      "url_a": "/blind-eval/wavs/neutral_no_key/case_31_calm.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_31_calm.wav",
+      "arm_a": "neutral_no_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_11",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_025_urgent",
+      "affect": "urgent",
+      "text": "Board train four on platform two now\u2014the doors close in ten seconds.",
+      "url_a": "/blind-eval/wavs/neutral_no_key/case_25_urgent.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_25_urgent.wav",
+      "arm_a": "neutral_no_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_12",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_019_empathetic",
+      "affect": "empathetic",
+      "text": "I hear how heavy this decision has been, and I am right here with you.",
+      "url_a": "/blind-eval/wavs/neutral_no_key/case_19_empathetic.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_19_empathetic.wav",
+      "arm_a": "neutral_no_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_13",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_006_sad",
+      "affect": "sad",
+      "text": "The restoration team finally reopened the harbor lighthouse this morning.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_06_sad.wav",
+      "url_b": "/blind-eval/wavs/neutral_no_key/case_06_sad.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "neutral_no_key"
+    },
+    {
+      "pair_id": "pair_14",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_011_empathetic",
+      "affect": "empathetic",
+      "text": "I know today felt exhausting, so let us handle the remaining checklist tomorrow.",
+      "url_a": "/blind-eval/wavs/neutral_no_key/case_11_empathetic.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_11_empathetic.wav",
+      "arm_a": "neutral_no_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_15",
+      "category": "pooled_vs_neutral",
+      "case_id": "cal_007_calm",
+      "affect": "calm",
+      "text": "Please move the calibration rack clear of the main corridor right away.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_07_calm.wav",
+      "url_b": "/blind-eval/wavs/neutral_no_key/case_07_calm.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "neutral_no_key"
+    },
+    {
+      "pair_id": "pair_16",
+      "category": "pooled_vs_single",
+      "case_id": "cal_051_empathetic",
+      "affect": "empathetic",
+      "text": "Take a slow breath\u2014one setback does not erase months of careful effort.",
+      "url_a": "/blind-eval/wavs/single_token_raw_key/case_51_empathetic.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_51_empathetic.wav",
+      "arm_a": "single_token_raw_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_17",
+      "category": "pooled_vs_single",
+      "case_id": "cal_055_calm",
+      "affect": "calm",
+      "text": "Everything on the afternoon schedule is organized and running right on time.",
+      "url_a": "/blind-eval/wavs/single_token_raw_key/case_55_calm.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_55_calm.wav",
+      "arm_a": "single_token_raw_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_18",
+      "category": "pooled_vs_single",
+      "case_id": "cal_016_excited",
+      "affect": "excited",
+      "text": "We just won the regional robotics championship in overtime!",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_16_excited.wav",
+      "url_b": "/blind-eval/wavs/single_token_raw_key/case_16_excited.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "single_token_raw_key"
+    },
+    {
+      "pair_id": "pair_19",
+      "category": "pooled_vs_single",
+      "case_id": "cal_061_whisper",
+      "affect": "whisper",
+      "text": "Stay still for a second so the hummingbird lands on the feeder.",
+      "url_a": "/blind-eval/wavs/single_token_raw_key/case_61_whisper.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_61_whisper.wav",
+      "arm_a": "single_token_raw_key",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_20",
+      "category": "pooled_vs_oracle",
+      "case_id": "cal_020_serious",
+      "affect": "serious",
+      "text": "The audit identified three compliance gaps that require formal sign-off.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_20_serious.wav",
+      "url_b": "/blind-eval/wavs/oracle_instruct/case_20_serious.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "oracle_instruct"
+    },
+    {
+      "pair_id": "pair_21",
+      "category": "pooled_vs_oracle",
+      "case_id": "cal_030_sad",
+      "affect": "sad",
+      "text": "It feels strange packing up the last boxes from a house we loved for decades.",
+      "url_a": "/blind-eval/wavs/oracle_instruct/case_30_sad.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_30_sad.wav",
+      "arm_a": "oracle_instruct",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_22",
+      "category": "pooled_vs_oracle",
+      "case_id": "cal_015_calm",
+      "affect": "calm",
+      "text": "I know today felt exhausting, so let us handle the remaining checklist tomorrow.",
+      "url_a": "/blind-eval/wavs/oracle_instruct/case_15_calm.wav",
+      "url_b": "/blind-eval/wavs/pooled_turn_locked_key/case_15_calm.wav",
+      "arm_a": "oracle_instruct",
+      "arm_b": "pooled_turn_locked_key"
+    },
+    {
+      "pair_id": "pair_23",
+      "category": "pooled_vs_oracle",
+      "case_id": "cal_021_whisper",
+      "affect": "whisper",
+      "text": "Do not wake the baby\u2014tiptoe past the nursery door to the hallway.",
+      "url_a": "/blind-eval/wavs/pooled_turn_locked_key/case_21_whisper.wav",
+      "url_b": "/blind-eval/wavs/oracle_instruct/case_21_whisper.wav",
+      "arm_a": "pooled_turn_locked_key",
+      "arm_b": "oracle_instruct"
+    }
+  ]
+}

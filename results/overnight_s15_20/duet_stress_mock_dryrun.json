@@ -1,0 +1,185 @@
+{
+  "ws_url": "ws://127.0.0.1:44039/ws",
+  "mock_mode": true,
+  "timestamp": "2026-12-07T00:07:42",
+  "checks": {
+    "fast_turn": {
+      "passed": true,
+      "effort": "fast",
+      "metrics": {
+        "ttfa_ms": 92.83,
+        "floor_claim_ms": null,
+        "rtf": 0.078,
+        "tok_per_s": 3670.1,
+        "stall_kind": "direct",
+        "ab_mode": "platonic_lossless"
+      },
+      "stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 2.0,
+        "first_oral_clause_ms": 4.15,
+        "total_ms": 6.27,
+        "completion_tokens": 23,
+        "tok_per_s": 3670.1
+      },
+      "audio_s": 1.68,
+      "jump_ratio": 0.82,
+      "oral_preview": "Sure, regarding Hey Hermes! Good morning, how are both G, everything is online and ready. Latency stays smooth and responsive across every frame."
+    },
+    "deep_turn": {
+      "passed": true,
+      "effort": "deep",
+      "enable_thinking": false,
+      "metrics": {
+        "ttfa_ms": 23.7,
+        "floor_claim_ms": 0.19,
+        "rtf": 0.027,
+        "tok_per_s": 3349.3,
+        "stall_kind": "um_lengthened",
+        "ab_mode": "platonic_lossless"
+      },
+      "stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 2.0,
+        "first_oral_clause_ms": 4.15,
+        "total_ms": 6.27,
+        "completion_tokens": 21,
+        "tok_per_s": 3349.3
+      },
+      "audio_s": 2.24,
+      "think_chars": 0,
+      "oral_preview": "Sure, regarding Why does Slot-Isolated Virtual Prefix pr, everything is online and ready. Latency stays smooth and responsive across every frame."
+    },
+    "agentic_turn": {
+      "passed": true,
+      "effort": "agentic",
+      "n_tool_events": 0,
+      "n_artifacts": 0,
+      "metrics": {
+        "ttfa_ms": 24.11,
+        "floor_claim_ms": 0.13,
+        "rtf": 0.026,
+        "tok_per_s": 3696.3,
+        "stall_kind": "breath_plus_preface",
+        "ab_mode": "platonic_lossless"
+      },
+      "oral_preview": "Sure, regarding Check git status in the repository and t, everything is online and ready. Latency stays smooth and responsive across every frame."
+    },
+    "spoken_barge_in": {
+      "passed": true,
+      "flush_event": {
+        "type": "flush_audio",
+        "flush_ms": 0.156,
+        "bus_flush_ms": 0.117,
+        "tap_flush_ms": 0.0046,
+        "barge_in_epoch": 1,
+        "reason": "overlap_hard_stop",
+        "heard_s": 0.45,
+        "heard_text": "Sure, regarding Count from one to twenty"
+      },
+      "client_wall_ms": 123.47
+    },
+    "backchannel_ducking": {
+      "passed": true,
+      "overlap_event": {
+        "type": "overlap_intent",
+        "intent": "backchannel",
+        "confidence": 0.842,
+        "interrupt": false,
+        "duck_gain": 0.85,
+        "duck_ms": 120.0,
+        "rms": 0.0612,
+        "frames": 1,
+        "voiced_ms": 80.0
+      }
+    },
+    "engine_hotswap": {
+      "passed": true,
+      "engines": {
+        "qwen3_base_clone": {
+          "voice_id": "hermes_warm_male",
+          "switch_ms": 0.2,
+          "ttfa_ms": 15.37,
+          "rtf": 0.031,
+          "audio_s": 1.68,
+          "jump_ratio": 0.82
+        },
+        "qwen3_custom_voice": {
+          "voice_id": "aria_warm_female",
+          "switch_ms": 0.18,
+          "ttfa_ms": 15.56,
+          "rtf": 0.031,
+          "audio_s": 1.68,
+          "jump_ratio": 0.82
+        },
+        "kokoro_onnx": {
+          "voice_id": "sterling_suave",
+          "switch_ms": 0.15,
+          "ttfa_ms": 1052.55,
+          "rtf": 0.176,
+          "audio_s": 9.899,
+          "jump_ratio": 20.73
+        }
+      }
+    },
+    "speaker_lock": {
+      "passed": true,
+      "status": {
+        "status": "ok",
+        "enabled": true,
+        "enrolled": true,
+        "threshold": 0.65,
+        "enroll_count": 1,
+        "last_similarity": 1.0,
+        "rejected_count": 0,
+        "has_wavlm_centroid": false
+      }
+    },
+    "ear_ingest_rest": {
+      "passed": true,
+      "wall_ms": 1.52,
+      "detected_emotion": "neutral",
+      "source": null
+    },
+    "discord_tts_rest": {
+      "passed": true,
+      "wall_ms": 304.67,
+      "bytes": 104448
+    }
+  },
+  "health": {
+    "status": "ok",
+    "platonic_bridge": {
+      "enabled": true,
+      "tap_ring_name": "arcuate_stress_tap_52dec186",
+      "ear_chart_loaded": true,
+      "slot_chart_loaded": true,
+      "wavlm_loaded": false,
+      "tap_frames_published": 0,
+      "last_tap_rtt_us": null,
+      "last_ear_emotion": null
+    },
+    "gpu": {
+      "gpu0_used_mib": 0,
+      "gpu1_used_mib": 0,
+      "host_mem_avail_mib": 0.0,
+      "mode": "mock"
+    }
+  },
+  "daemon_status": {
+    "engine_mode": "qwen3_custom_voice",
+    "active_voice_id": "hermes_warm_male",
+    "wavlm_loaded": false,
+    "n_voices": 8
+  },
+  "hello": {
+    "sample_rate": 24000,
+    "engine_mode": "qwen3_custom_voice",
+    "active_voice_id": "hermes_warm_male",
+    "wavlm_loaded": false,
+    "effort_mode": "auto"
+  },
+  "all_passed": true
+}

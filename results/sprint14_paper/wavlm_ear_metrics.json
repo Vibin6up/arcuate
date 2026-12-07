@@ -1,0 +1,239 @@
+{
+  "sprint": 14,
+  "track": "wavlm_ear_to_brain_5class",
+  "mock": false,
+  "seed": 42,
+  "model_id": "microsoft/wavlm-base-plus",
+  "affect_labels": [
+    "neutral",
+    "warm",
+    "excited",
+    "urgent",
+    "sad"
+  ],
+  "selected_layers": [
+    6
+  ],
+  "layer_cv": {
+    "6": {
+      "actor_cv_top1": 0.800925925925926,
+      "actor_cv_macro_f1": 0.786443644328873
+    },
+    "9": {
+      "actor_cv_top1": 0.7145061728395062,
+      "actor_cv_macro_f1": 0.7009312957111633
+    },
+    "12": {
+      "actor_cv_top1": 0.7237654320987654,
+      "actor_cv_macro_f1": 0.7068792761939156
+    },
+    "6+9+12": {
+      "actor_cv_top1": 0.773148148148148,
+      "actor_cv_macro_f1": 0.7576221843854328
+    },
+    "3+6+9+12": {
+      "actor_cv_top1": 0.785493827160494,
+      "actor_cv_macro_f1": 0.7722952710566386
+    }
+  },
+  "n_train_actors": 18,
+  "n_test_actors": 6,
+  "train_actors": [
+    "Actor01",
+    "Actor02",
+    "Actor03",
+    "Actor04",
+    "Actor05",
+    "Actor06",
+    "Actor07",
+    "Actor08",
+    "Actor09",
+    "Actor10",
+    "Actor11",
+    "Actor12",
+    "Actor13",
+    "Actor14",
+    "Actor15",
+    "Actor16",
+    "Actor17",
+    "Actor18"
+  ],
+  "test_actors": [
+    "Actor19",
+    "Actor20",
+    "Actor21",
+    "Actor22",
+    "Actor23",
+    "Actor24"
+  ],
+  "n_train_utterances": 648,
+  "n_test_utterances": 216,
+  "wire_packet_bytes": 512,
+  "crc32_pass_rate": 1.0,
+  "mean_extract_ms": 14.163634718678859,
+  "mean_project_ms": 0.246890352408863,
+  "mean_total_ear_ms": 14.410525071087722,
+  "mean_personal_fit_ms": 0.18494116617754722,
+  "zero_shot": {
+    "n_samples": 216,
+    "top1_accuracy": 0.7731481481481481,
+    "macro_f1": 0.7739592826935056,
+    "neutral_recall_specificity": 0.9583333333333334,
+    "neutral_false_sad_rate": 0.041666666666666664,
+    "confusion_matrix": [
+      [
+        23,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        7,
+        38,
+        0,
+        0,
+        3
+      ],
+      [
+        4,
+        3,
+        35,
+        2,
+        4
+      ],
+      [
+        0,
+        0,
+        7,
+        39,
+        2
+      ],
+      [
+        1,
+        10,
+        4,
+        1,
+        32
+      ]
+    ],
+    "per_class": {
+      "neutral": {
+        "precision": 0.6571428571428571,
+        "recall": 0.9583333333333334,
+        "f1": 0.7796610169491526,
+        "support": 24
+      },
+      "warm": {
+        "precision": 0.7450980392156863,
+        "recall": 0.7916666666666666,
+        "f1": 0.7676767676767676,
+        "support": 48
+      },
+      "excited": {
+        "precision": 0.7608695652173914,
+        "recall": 0.7291666666666666,
+        "f1": 0.7446808510638298,
+        "support": 48
+      },
+      "urgent": {
+        "precision": 0.9285714285714286,
+        "recall": 0.8125,
+        "f1": 0.8666666666666667,
+        "support": 48
+      },
+      "sad": {
+        "precision": 0.7619047619047619,
+        "recall": 0.6666666666666666,
+        "f1": 0.7111111111111111,
+        "support": 48
+      }
+    }
+  },
+  "zero_shot_centroid_head": {
+    "top1_accuracy": 0.75,
+    "macro_f1": 0.7479221804027144
+  },
+  "personal_3shot": {
+    "n_samples": 198,
+    "top1_accuracy": 0.8333333333333334,
+    "macro_f1": 0.8274677849545296,
+    "neutral_recall_specificity": 1.0,
+    "neutral_false_sad_rate": 0.0,
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        32,
+        1,
+        0,
+        7
+      ],
+      [
+        1,
+        0,
+        38,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        6,
+        40,
+        1
+      ],
+      [
+        0,
+        2,
+        3,
+        0,
+        37
+      ]
+    ],
+    "per_class": {
+      "neutral": {
+        "precision": 0.6428571428571429,
+        "recall": 1.0,
+        "f1": 0.782608695652174,
+        "support": 18
+      },
+      "warm": {
+        "precision": 0.9411764705882353,
+        "recall": 0.6666666666666666,
+        "f1": 0.7804878048780488,
+        "support": 48
+      },
+      "excited": {
+        "precision": 0.7916666666666666,
+        "recall": 0.9047619047619048,
+        "f1": 0.8444444444444444,
+        "support": 42
+      },
+      "urgent": {
+        "precision": 0.9523809523809523,
+        "recall": 0.8333333333333334,
+        "f1": 0.8888888888888888,
+        "support": 48
+      },
+      "sad": {
+        "precision": 0.8043478260869565,
+        "recall": 0.8809523809523809,
+        "f1": 0.8409090909090909,
+        "support": 42
+      }
+    }
+  },
+  "shuffled_control": {
+    "top1_accuracy": 0.22685185185185186,
+    "macro_f1": 0.2176571141277024
+  },
+  "elapsed_s": 27.815169445006177,
+  "chart_path": "results/sprint14_paper/wavlm_ear_chart_5class.pt"
+}

@@ -1,0 +1,330 @@
+{
+  "arm_id": "A2",
+  "family": "alpha",
+  "backend_name": "alpha_duetaspan",
+  "snap_start": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 14,
+    "host_mem_avail_mib": 30687.25
+  },
+  "snap_loaded": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 18715,
+    "host_mem_avail_mib": 29573.34
+  },
+  "snap_end": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 429,
+    "host_mem_avail_mib": 28230.92
+  },
+  "turns": [
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_01",
+      "mode": "fast_preignite",
+      "thinking": false,
+      "prompt": "Give me a quick two-sentence packing tip for Seattle in November.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_fast_01.wav",
+      "duration_s": 17.68,
+      "head_start_ms": 489.06,
+      "false_commit_count": 0,
+      "floor_claim_ms": null,
+      "strata_ttft_ms": 151.04,
+      "preface_ms": null,
+      "first_oral_clause_ms": 212.65,
+      "strata_tok_per_s": 149.68,
+      "completion_tokens": 64,
+      "voice_ttfa_ms": 78.94,
+      "total_brain_to_voice_ms": 78.95,
+      "l_perc_ms": 78.95,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "oral",
+          "text": "Pack layers and a good waterproof rain jacket,"
+        },
+        {
+          "kind": "oral",
+          "text": "because Seattle in November is all about steady drizzle rather than downpours."
+        },
+        {
+          "kind": "oral",
+          "text": "Leave the umbrella at home though \u2014"
+        },
+        {
+          "kind": "oral",
+          "text": "locals will tell you a hooded rain shell works way better when it's a little windy."
+        }
+      ],
+      "spoken_text": "Pack layers and a good waterproof rain jacket, because Seattle in November is all about steady drizzle rather than downpours. Leave the umbrella at home though \u2014 locals will tell you a hooded rain shell works way better when it's a little windy.",
+      "peak_gpu1_vram_mib": 21003.0
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_02",
+      "mode": "fast_preignite",
+      "thinking": false,
+      "prompt": "Confirm gate B-14 boards at 7:45 AM and remind me to bring photo ID in two short sentences.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_fast_02.wav",
+      "duration_s": 9.6,
+      "head_start_ms": 325.1,
+      "false_commit_count": 0,
+      "floor_claim_ms": null,
+      "strata_ttft_ms": 2775.07,
+      "preface_ms": null,
+      "first_oral_clause_ms": 2853.77,
+      "strata_tok_per_s": 13.3,
+      "completion_tokens": 39,
+      "voice_ttfa_ms": 84.02,
+      "total_brain_to_voice_ms": 2612.96,
+      "l_perc_ms": 4875.93,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "oral",
+          "text": "Gate B-14 is confirmed for boarding at 7:"
+        },
+        {
+          "kind": "oral",
+          "text": "45 AM."
+        },
+        {
+          "kind": "oral",
+          "text": "Don't forget to bring your photo ID."
+        }
+      ],
+      "spoken_text": "Gate B-14 is confirmed for boarding at 7: 45 AM. Don't forget to bring your photo ID.",
+      "peak_gpu1_vram_mib": 20463.71
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_fast_03",
+      "mode": "fast_preignite",
+      "thinking": false,
+      "prompt": "Explain in two short sentences why sound travels faster in water than in air.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_fast_03.wav",
+      "duration_s": 20.96,
+      "head_start_ms": 651.84,
+      "false_commit_count": 0,
+      "floor_claim_ms": null,
+      "strata_ttft_ms": 12937.32,
+      "preface_ms": null,
+      "first_oral_clause_ms": 13038.51,
+      "strata_tok_per_s": 5.07,
+      "completion_tokens": 67,
+      "voice_ttfa_ms": 84.65,
+      "total_brain_to_voice_ms": 12471.65,
+      "l_perc_ms": 24593.31,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "oral",
+          "text": "Sound travels faster in water because water molecules are packed much more closely together than in"
+        },
+        {
+          "kind": "oral",
+          "text": "air, so vibrations pass from one molecule to the next more efficiently."
+        },
+        {
+          "kind": "oral",
+          "text": "Even though water is denser, its stronger molecular bonds actually help transmit sound energy about four times faster than in air."
+        }
+      ],
+      "spoken_text": "Sound travels faster in water because water molecules are packed much more closely together than in air, so vibrations pass from one molecule to the next more efficiently. Even though water is denser, its stronger molecular bonds actually help transmit sound energy about four times faster than in air.",
+      "peak_gpu1_vram_mib": 21307.0
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_01",
+      "mode": "deep_think",
+      "thinking": true,
+      "prompt": "If a meeting starts at 2:15 PM and lasts 95 minutes, what time does it end? Answer in two concise sentences.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_think_01.wav",
+      "duration_s": 14.4,
+      "head_start_ms": 0.0,
+      "false_commit_count": 0,
+      "floor_claim_ms": 0.26,
+      "strata_ttft_ms": 5959.49,
+      "preface_ms": 6260.19,
+      "first_oral_clause_ms": 6510.64,
+      "strata_tok_per_s": 21.37,
+      "completion_tokens": 141,
+      "voice_ttfa_ms": 82.86,
+      "total_brain_to_voice_ms": 8601.47,
+      "l_perc_ms": 7501.47,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "preface",
+          "text": "Calculating the meeting end time"
+        },
+        {
+          "kind": "oral",
+          "text": "Ninety-five minutes is one hour and thirty-five minutes,"
+        },
+        {
+          "kind": "oral",
+          "text": "so you add that onto two fifteen."
+        },
+        {
+          "kind": "oral",
+          "text": "The meeting ends at three fifty PM."
+        }
+      ],
+      "spoken_text": "Calculating the meeting end time Ninety-five minutes is one hour and thirty-five minutes, so you add that onto two fifteen. The meeting ends at three fifty PM.",
+      "peak_gpu1_vram_mib": 20767.77
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_02",
+      "mode": "deep_think",
+      "thinking": true,
+      "prompt": "Compare 15 percent of 240 against 12 percent of 320 and state which is larger in two concise sentences.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_think_02.wav",
+      "duration_s": 14.4,
+      "head_start_ms": 0.0,
+      "false_commit_count": 0,
+      "floor_claim_ms": 0.25,
+      "strata_ttft_ms": 24994.51,
+      "preface_ms": 25278.88,
+      "first_oral_clause_ms": 25535.99,
+      "strata_tok_per_s": 6.62,
+      "completion_tokens": 170,
+      "voice_ttfa_ms": 135.06,
+      "total_brain_to_voice_ms": 27315.23,
+      "l_perc_ms": 26215.23,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "preface",
+          "text": "Comparing two percentage values"
+        },
+        {
+          "kind": "oral",
+          "text": "Fifteen percent of two forty works out to thirty six."
+        },
+        {
+          "kind": "oral",
+          "text": "But twelve percent of three twenty comes to thirty eight point four, so that second one is bigger, by two point four."
+        }
+      ],
+      "spoken_text": "Comparing two percentage values Fifteen percent of two forty works out to thirty six. But twelve percent of three twenty comes to thirty eight point four, so that second one is bigger, by two point four.",
+      "peak_gpu1_vram_mib": 20535.0
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_think_03",
+      "mode": "deep_think",
+      "thinking": true,
+      "prompt": "A train travels 180 miles in 2.5 hours. What is its average speed in miles per hour? Answer in two concise sentences.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_think_03.wav",
+      "duration_s": 16.08,
+      "head_start_ms": 0.0,
+      "false_commit_count": 0,
+      "floor_claim_ms": 0.23,
+      "strata_ttft_ms": 48912.76,
+      "preface_ms": 49052.78,
+      "first_oral_clause_ms": 49301.19,
+      "strata_tok_per_s": 2.37,
+      "completion_tokens": 117,
+      "voice_ttfa_ms": 128.49,
+      "total_brain_to_voice_ms": 50683.25,
+      "l_perc_ms": 49583.25,
+      "repair_plan": null,
+      "clauses": [
+        {
+          "kind": "preface",
+          "text": "Calculating average train speed"
+        },
+        {
+          "kind": "oral",
+          "text": "Just divide the distance by the time, so 180 miles split over 2.5 hours gives you"
+        },
+        {
+          "kind": "oral",
+          "text": "72."
+        },
+        {
+          "kind": "oral",
+          "text": "That means the train's average speed is 72 miles per hour."
+        }
+      ],
+      "spoken_text": "Calculating average train speed Just divide the distance by the time, so 180 miles split over 2.5 hours gives you 72. That means the train's average speed is 72 miles per hour.",
+      "peak_gpu1_vram_mib": 20763.0
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_repair_01",
+      "mode": "live_repair",
+      "thinking": true,
+      "prompt": "If a 300 dollar booking has a 20 percent service fee added, what is the exact final total? Answer in one short sentence.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_repair_01.wav",
+      "duration_s": 11.24,
+      "head_start_ms": 0.0,
+      "false_commit_count": 0,
+      "floor_claim_ms": 0.11,
+      "strata_ttft_ms": 4044.78,
+      "preface_ms": 4098.05,
+      "first_oral_clause_ms": 4316.36,
+      "strata_tok_per_s": 17.44,
+      "completion_tokens": 76,
+      "voice_ttfa_ms": 435.22,
+      "total_brain_to_voice_ms": 6933.01,
+      "l_perc_ms": 5833.01,
+      "repair_plan": {
+        "triggered": true,
+        "repair_type": "specification",
+        "pivot_text": "\u2014 or more specifically, "
+      },
+      "clauses": [
+        {
+          "kind": "lead",
+          "text": "The total looks like 300 dollars"
+        },
+        {
+          "kind": "repair",
+          "text": "\u2014 or more specifically,  Three hundred dollars plus a twenty percent service fee of sixty comes out to exactly three hundred and sixty dollars."
+        }
+      ],
+      "spoken_text": "The total looks like 300 dollars \u2014 or more specifically,  Three hundred dollars plus a twenty percent service fee of sixty comes out to exactly three hundred and sixty dollars.",
+      "peak_gpu1_vram_mib": 20220.95
+    },
+    {
+      "arm_id": "A2",
+      "turn_id": "e2e_repair_02",
+      "mode": "live_repair",
+      "thinking": false,
+      "prompt": "A ticket is 180 dollars plus a 35 dollar express fee. State only the updated total in one short sentence.",
+      "wav_path": "results/sprint2/audio/e2e/A2_e2e_repair_02.wav",
+      "duration_s": 9.5,
+      "head_start_ms": 0.0,
+      "false_commit_count": 0,
+      "floor_claim_ms": 0.01,
+      "strata_ttft_ms": 186.31,
+      "preface_ms": null,
+      "first_oral_clause_ms": 227.28,
+      "strata_tok_per_s": 46.19,
+      "completion_tokens": 11,
+      "voice_ttfa_ms": 180.66,
+      "total_brain_to_voice_ms": 3743.54,
+      "l_perc_ms": 2643.54,
+      "repair_plan": {
+        "triggered": true,
+        "repair_type": "user_addendum",
+        "pivot_text": "\u2014 oh, got it, factoring that in, "
+      },
+      "clauses": [
+        {
+          "kind": "lead",
+          "text": "The standard ticket subtotal is 180 dollars"
+        },
+        {
+          "kind": "repair",
+          "text": "\u2014 oh, got it, factoring that in,  The updated total is two hundred and fifteen dollars."
+        }
+      ],
+      "spoken_text": "The standard ticket subtotal is 180 dollars \u2014 oh, got it, factoring that in,  The updated total is two hundred and fifteen dollars.",
+      "peak_gpu1_vram_mib": 19977.0
+    }
+  ]
+}

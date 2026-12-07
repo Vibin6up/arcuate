@@ -1,0 +1,528 @@
+{
+  "server_url": "http://127.0.0.1:8020",
+  "ws_url": "ws://127.0.0.1:8020/ws",
+  "mock": false,
+  "health_initial": {
+    "status": "ok",
+    "mock": false,
+    "strata_url": "http://127.0.0.1:8010",
+    "config": {
+      "first_packet_frames": 1,
+      "packet_frames": 7,
+      "first_packet_min_words": 3,
+      "min_first_clause_chars": 24,
+      "clause_max_words": null,
+      "stall_threshold_ms": 140.0,
+      "stall_gain": 1.2,
+      "pitch_jitter_scale": 0.0,
+      "crossfade_ms": 11.0,
+      "enable_stall_bank": true,
+      "oralize": true,
+      "streaming": true,
+      "temperature": 0.8500000000000001,
+      "top_p": 0.75,
+      "repetition_penalty": 1.06,
+      "stall_bank_warmed": true
+    },
+    "gpu": {
+      "gpu0_used_mib": 23571,
+      "gpu1_used_mib": 4473,
+      "host_mem_avail_mib": 23455.52
+    },
+    "bus": {
+      "name": "arcuate_live_151396_448f06",
+      "active_state": "IDLE_LISTENING",
+      "barge_in_epoch": 0,
+      "latest_index": -1
+    },
+    "platonic_bridge": {
+      "enabled": true,
+      "tap_ring_name": "arcuate_tap_151396",
+      "ear_chart_loaded": true,
+      "slot_chart_loaded": true,
+      "tap_frames_published": 0,
+      "last_tap_rtt_us": null,
+      "last_ear_emotion": null
+    },
+    "stall_bank_keys": [
+      "in_breath",
+      "um_well",
+      "hmm_lets_see",
+      "uh_well",
+      "so_lets_check"
+    ],
+    "strata_stats": {
+      "total_calls": 0,
+      "max_concurrent_calls": 0
+    }
+  },
+  "health_final": {
+    "status": "ok",
+    "mock": false,
+    "strata_url": "http://127.0.0.1:8010",
+    "config": {
+      "first_packet_frames": 1,
+      "packet_frames": 7,
+      "first_packet_min_words": 3,
+      "min_first_clause_chars": 24,
+      "clause_max_words": null,
+      "stall_threshold_ms": 140.0,
+      "stall_gain": 1.2,
+      "pitch_jitter_scale": 0.0,
+      "crossfade_ms": 11.0,
+      "enable_stall_bank": true,
+      "oralize": true,
+      "streaming": true,
+      "temperature": 0.8500000000000001,
+      "top_p": 0.75,
+      "repetition_penalty": 1.06,
+      "stall_bank_warmed": true
+    },
+    "gpu": {
+      "gpu0_used_mib": 23571,
+      "gpu1_used_mib": 4629,
+      "host_mem_avail_mib": 23242.43
+    },
+    "bus": {
+      "name": "arcuate_live_151396_448f06",
+      "active_state": "BARGE_IN_INTERRUPTED",
+      "barge_in_epoch": 1,
+      "latest_index": 576
+    },
+    "platonic_bridge": {
+      "enabled": true,
+      "tap_ring_name": "arcuate_tap_151396",
+      "ear_chart_loaded": true,
+      "slot_chart_loaded": true,
+      "tap_frames_published": 13,
+      "last_tap_rtt_us": 29.6,
+      "last_ear_emotion": "sad"
+    },
+    "stall_bank_keys": [
+      "in_breath",
+      "um_well",
+      "hmm_lets_see",
+      "uh_well",
+      "so_lets_check"
+    ],
+    "strata_stats": {
+      "total_calls": 4,
+      "max_concurrent_calls": 1
+    }
+  },
+  "platonic_tap": {
+    "source": "ws_platonic_tap",
+    "events_count": 13,
+    "crc_ok": true,
+    "last_event": {
+      "type": "platonic_tap",
+      "clause_idx": 1,
+      "tag": "oral",
+      "packet_bytes": 512,
+      "frame_bytes": 576,
+      "tap_rtt_us": 29.6,
+      "crc_ok": true,
+      "has_virtual_prefix": true,
+      "velocity_norm": 0.7791,
+      "velocity_pivot": true
+    }
+  },
+  "platonic_tap_crc_ok": true,
+  "turns": [
+    {
+      "turn_name": "turn_1_mic_16k_eot_platonic_ear",
+      "thinking": false,
+      "brain_tags": [
+        "oral",
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "preface_texts": [],
+      "oral_texts": [
+        "I'm sorry, I don't have access to real-time flight information or airport gate details.",
+        "I'd recommend checking the airline's app or calling their customer service line for the latest boarding time for that flight.",
+        "They can confirm everything for you quickly."
+      ],
+      "asr_texts": [
+        "Confirm gate B-14 boarding time for Seattle flight 204."
+      ],
+      "ears_events_count": 10,
+      "platonic_ear_triggered": true,
+      "platonic_ear_events": [
+        {
+          "type": "platonic_ear",
+          "detected_emotion": "sad",
+          "confidence": 0.99,
+          "ear_key_bytes": 512,
+          "extract_ms": 4.771,
+          "affect_hint": "[Vocal affect clue: sad]"
+        }
+      ],
+      "platonic_tap_events": [
+        {
+          "type": "platonic_tap",
+          "clause_idx": 0,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 59.949,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.0,
+          "velocity_pivot": false
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 1,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 36.51,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.8561,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 2,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 32.049,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.8057,
+          "velocity_pivot": true
+        }
+      ],
+      "platonic_tap_crc_ok": true,
+      "platonic_key_events": 0,
+      "audio_frames": 187,
+      "audio_duration_s": 14.96,
+      "client_first_audio_ms": 7697.04,
+      "avatar_states_seen": [
+        "IDLE_LISTENING",
+        "SPEAKING_GROUNDED_ANSWER"
+      ],
+      "final_avatar_state": "IDLE_LISTENING",
+      "max_stall_gaze_yaw_deg": 0.0,
+      "strata_stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 305.91,
+        "first_oral_clause_ms": 388.83,
+        "total_ms": 545.42,
+        "completion_tokens": 51,
+        "tok_per_s": 93.5
+      },
+      "server_metrics": {
+        "ttfa_ms": 3345.28,
+        "floor_claim_ms": null,
+        "rtf": 0.504,
+        "tok_per_s": 93.5,
+        "stall_kind": "direct"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_2_fast_direct",
+      "thinking": false,
+      "brain_tags": [
+        "oral",
+        "oral",
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "preface_texts": [],
+      "oral_texts": [
+        "Gate B-14 is confirmed for Seattle flight 204 boarding at 7:",
+        "45 AM.",
+        "You're all set \u2014",
+        "have a great trip."
+      ],
+      "asr_texts": [],
+      "ears_events_count": 0,
+      "platonic_ear_triggered": false,
+      "platonic_ear_events": [],
+      "platonic_tap_events": [
+        {
+          "type": "platonic_tap",
+          "clause_idx": 0,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 48.249,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.7505,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 1,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 28.61,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.569,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 2,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 30.69,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.5919,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 3,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 29.89,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.6192,
+          "velocity_pivot": true
+        }
+      ],
+      "platonic_tap_crc_ok": true,
+      "platonic_key_events": 0,
+      "audio_frames": 109,
+      "audio_duration_s": 8.72,
+      "client_first_audio_ms": 2680.68,
+      "avatar_states_seen": [
+        "IDLE_LISTENING",
+        "SPEAKING_GROUNDED_ANSWER"
+      ],
+      "final_avatar_state": "IDLE_LISTENING",
+      "max_stall_gaze_yaw_deg": 0.0,
+      "strata_stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 186.11,
+        "first_oral_clause_ms": 281.66,
+        "total_ms": 359.1,
+        "completion_tokens": 46,
+        "tok_per_s": 128.1
+      },
+      "server_metrics": {
+        "ttfa_ms": 2680.22,
+        "floor_claim_ms": null,
+        "rtf": 0.515,
+        "tok_per_s": 128.1,
+        "stall_kind": "direct"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_3_complex_thinking",
+      "thinking": true,
+      "brain_tags": [
+        "preface",
+        "think",
+        "oral",
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "preface_texts": [
+        "Working out average speed"
+      ],
+      "oral_texts": [
+        "You divide the distance by the time, so that's one hundred eighty miles divided by two",
+        "and a half hours.",
+        "That gives an average speed of seventy-two miles per hour."
+      ],
+      "asr_texts": [],
+      "ears_events_count": 0,
+      "platonic_ear_triggered": false,
+      "platonic_ear_events": [],
+      "platonic_tap_events": [
+        {
+          "type": "platonic_tap",
+          "clause_idx": -1,
+          "tag": "preface",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 45.33,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.6554,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 0,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 48.19,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.7351,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 1,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 31.02,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.7403,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 2,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 30.77,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.6759,
+          "velocity_pivot": true
+        }
+      ],
+      "platonic_tap_crc_ok": true,
+      "platonic_key_events": 0,
+      "audio_frames": 195,
+      "audio_duration_s": 15.6,
+      "client_first_audio_ms": 2292.43,
+      "avatar_states_seen": [
+        "IDLE_LISTENING",
+        "SPEAKING_FILLER_BACKCHANNEL",
+        "SPEAKING_GROUNDED_ANSWER",
+        "THINKING_RETRIEVING"
+      ],
+      "final_avatar_state": "IDLE_LISTENING",
+      "max_stall_gaze_yaw_deg": 8.0,
+      "strata_stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 304.61,
+        "first_oral_clause_ms": 713.28,
+        "total_ms": 792.21,
+        "completion_tokens": 121,
+        "tok_per_s": 152.7
+      },
+      "server_metrics": {
+        "ttfa_ms": 5441.08,
+        "floor_claim_ms": 2292.0,
+        "rtf": 0.522,
+        "tok_per_s": 152.7,
+        "stall_kind": "breath_plus_preface"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_4_barge_in_flush",
+      "thinking": false,
+      "brain_tags": [
+        "oral",
+        "oral"
+      ],
+      "preface_texts": [],
+      "oral_texts": [
+        "Acoustic warmth in a voice assistant's response makes the interaction feel human and trustworthy,",
+        "because our ears are wired to associate rich, full-spectrum sound with presence and emotional connection."
+      ],
+      "asr_texts": [],
+      "ears_events_count": 0,
+      "platonic_ear_triggered": false,
+      "platonic_ear_events": [],
+      "platonic_tap_events": [
+        {
+          "type": "platonic_tap",
+          "clause_idx": 0,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 47.63,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.8258,
+          "velocity_pivot": true
+        },
+        {
+          "type": "platonic_tap",
+          "clause_idx": 1,
+          "tag": "oral",
+          "packet_bytes": 512,
+          "frame_bytes": 576,
+          "tap_rtt_us": 29.6,
+          "crc_ok": true,
+          "has_virtual_prefix": true,
+          "velocity_norm": 0.7791,
+          "velocity_pivot": true
+        }
+      ],
+      "platonic_tap_crc_ok": true,
+      "platonic_key_events": 0,
+      "audio_frames": 86,
+      "audio_duration_s": 6.88,
+      "client_first_audio_ms": 3592.54,
+      "avatar_states_seen": [
+        "BARGE_IN_INTERRUPTED",
+        "SPEAKING_GROUNDED_ANSWER"
+      ],
+      "final_avatar_state": "BARGE_IN_INTERRUPTED",
+      "max_stall_gaze_yaw_deg": 0.0,
+      "strata_stats": {},
+      "server_metrics": {},
+      "cancelled": true,
+      "barge_sent": true,
+      "server_flush_ms": 0.3115,
+      "server_bus_flush_ms": 0.2829,
+      "client_flush_rtt_ms": 15.8843,
+      "barge_in_epoch": 1,
+      "barge_avatar_state": "BARGE_IN_INTERRUPTED"
+    }
+  ],
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "arcuate.live_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8020",
+    "--config",
+    "results/sprint3/optimal_b2_config.json",
+    "--strata-url",
+    "http://127.0.0.1:8010",
+    "--platonic-bridge",
+    "--ear-chart",
+    "results/sprint6_9/ear_to_brain_chart.pt",
+    "--slot-chart",
+    "results/sprint6_9/slot_prefix_chart.pt"
+  ],
+  "ear_chart_path": "results/sprint6_9/ear_to_brain_chart.pt",
+  "slot_chart_path": "results/sprint6_9/slot_prefix_chart.pt",
+  "server_log": "results/sprint6_9/live_server_v2_e2e.log",
+  "snap_before": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 25473.33
+  },
+  "snap_after": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 25836.13
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sprint": 12,
+  "hermes_gateway_service_status": "active",
+  "hermes_gateway_sock_exists": true,
+  "hermes_venv_numpy": "2.5.5",
+  "arcuate_voice_plugin_enabled": true,
+  "discord_duplex_and_mixer_tests": "38 passed in 1.52s",
+  "bimodal_smoke": {
+    "n_samples": 3,
+    "artifacts_extracted": 4,
+    "spoken_leakage_count": 0,
+    "elapsed_ms": 0.953
+  },
+  "oralize_technical_example": "Qwen four thirty five B A three B at one hundred forty six point two tokens per second and four point one two microseconds"
+}

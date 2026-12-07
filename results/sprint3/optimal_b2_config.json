@@ -1,0 +1,89 @@
+{
+  "trial_number": 8,
+  "params": {
+    "first_packet_frames": 1,
+    "packet_frames": 7,
+    "min_first_clause_chars": 24,
+    "crossfade_ms": 11.0,
+    "temperature": 0.8500000000000001,
+    "top_p": 0.75,
+    "repetition_penalty": 1.06,
+    "stall_threshold_ms": 140.0,
+    "stall_gain": 1.2
+  },
+  "metrics": {
+    "Q_sem": 0.735625,
+    "Q_emo": 0.845728,
+    "L_perc": 357.984,
+    "rtf": 0.438202,
+    "vram_mib": 7659.0
+  },
+  "utopian_distance": 1.0,
+  "utopian_normalized": {
+    "Q_sem_norm": 1.0,
+    "Q_emo_norm": 1.0,
+    "L_perc_norm": 0.0
+  },
+  "feasible": true,
+  "fallback_used": false,
+  "pareto_front_size": 2,
+  "feasible_trials": 24,
+  "total_trials": 24,
+  "baseline_comparison": {
+    "baseline_arm": "B2",
+    "baseline_source": "results/sprint2/ablation_metrics.json",
+    "baseline_params": {
+      "first_packet_frames": 2,
+      "packet_frames": 4,
+      "min_first_clause_chars": 12,
+      "crossfade_ms": 5.0,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "repetition_penalty": 1.05,
+      "stall_threshold_ms": 180.0,
+      "stall_gain": 1.0
+    },
+    "baseline_metrics": {
+      "Q_sem_est": 0.69525,
+      "Q_emo_est": 0.76625,
+      "L_perc": 601.1,
+      "rtf": 0.4794,
+      "vram_mib": 4927.0,
+      "entity_wer_mean": 0.164,
+      "entity_recall_mean": 0.6733,
+      "span_em_rate": 0.44,
+      "f0_iqr_hz_mean": 61.69
+    },
+    "deltas": {
+      "Q_sem_delta": 0.040375,
+      "Q_emo_delta": 0.079478,
+      "L_perc_delta_ms": -243.116,
+      "rtf_delta": -0.041198
+    }
+  },
+  "metadata": {
+    "seed": 42,
+    "n_cases": 8,
+    "case_ids": [
+      "if_nonce_04",
+      "if_num_04",
+      "if_emo_04",
+      "if_barge_02",
+      "if_repair_05",
+      "if_nonce_02",
+      "if_num_03",
+      "if_emo_02"
+    ],
+    "categories": [
+      "nonce_entities",
+      "numeric_dates",
+      "emotion_directives",
+      "barge_in_resumption",
+      "thought_change_self_repair",
+      "nonce_entities",
+      "numeric_dates",
+      "emotion_directives"
+    ],
+    "mock": false
+  }
+}

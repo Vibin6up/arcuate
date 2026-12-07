@@ -1,0 +1,485 @@
+{
+  "sprint": 13,
+  "mock": false,
+  "seed": 42,
+  "live": false,
+  "strata_url": "http://127.0.0.1:8010",
+  "live_url": "http://127.0.0.1:8020",
+  "arms": {
+    "chained_baseline": {
+      "post_eot_ttfa_ms": 3026.52,
+      "first_packet_ttfa_ms": 1826.5,
+      "total_synth_ms": 1826.52,
+      "prosody_shift_cosine": 0.0,
+      "mid_sentence_pivot_acc": 0.0,
+      "word_stress_wer": 0.1091,
+      "word_stress_flip_acc": 0.0,
+      "backchannel_false_cut_rate": 1.0,
+      "hard_stop_flush_ms": 120.0,
+      "tool_preface_ttfa_ms": 3346.52,
+      "n_pcm_chunks": 24,
+      "tap_telemetry": {
+        "tap_frames_read": 0,
+        "crc_ok": false,
+        "tap_rtt_us": 3.46,
+        "velocity_norm": 0.0,
+        "velocity_pivot": false,
+        "barge_epoch": 0,
+        "has_virtual_prefix": false,
+        "sink_frames_skipped": 0,
+        "crc_errors": 0,
+        "ring_attached": true,
+        "disabled_by_mode": true,
+        "mode": "chained_baseline"
+      },
+      "barge_flushed": true,
+      "bimodal_artifact_extraction_acc": 0.5
+    },
+    "platonic_lossless": {
+      "post_eot_ttfa_ms": 2043.87,
+      "first_packet_ttfa_ms": 2043.87,
+      "total_synth_ms": 2043.88,
+      "prosody_shift_cosine": 0.5662,
+      "mid_sentence_pivot_acc": 0.5,
+      "word_stress_wer": 0.0268,
+      "word_stress_flip_acc": 0.5833,
+      "backchannel_false_cut_rate": 0.0,
+      "hard_stop_flush_ms": 0.0288,
+      "tool_preface_ttfa_ms": 220.0,
+      "n_pcm_chunks": 17,
+      "tap_telemetry": {
+        "tap_frames_read": 2,
+        "crc_ok": true,
+        "tap_rtt_us": 34.82,
+        "velocity_norm": 6.8098,
+        "velocity_pivot": true,
+        "barge_epoch": 1,
+        "barge_invalidated": false,
+        "has_virtual_prefix": true,
+        "sink_frames_skipped": 0,
+        "crc_errors": 0,
+        "latest_seq_id": 1,
+        "latest_token_idx": 1,
+        "ring_attached": true,
+        "mode": "platonic_lossless"
+      },
+      "barge_flushed": true,
+      "bimodal_artifact_extraction_acc": 1.0
+    }
+  },
+  "ab_comparison": {
+    "ttfa_speedup_ms": 982.65,
+    "prosody_shift_gain": 0.5662,
+    "pivot_acc_gain": 0.5,
+    "stress_wer_delta": -0.0823,
+    "stress_flip_gain": 0.5833,
+    "backchannel_false_cut_rate": 0.0,
+    "hard_stop_flush_ms": 0.0288,
+    "hard_stop_under_15ms": true,
+    "bimodal_artifact_extraction_acc": 1.0,
+    "tool_preface_ttfa_ms": 220.0,
+    "tool_preface_under_250ms": true
+  },
+  "bimodal_splitter": {
+    "n_cases": 3,
+    "artifact_extraction_acc": 1.0,
+    "spoken_leakage_rate": 0.0
+  },
+  "pcm_resampling": {
+    "in_48k_stereo_samples": 4800,
+    "out_16k_mono_samples": 1600,
+    "in_24k_mono_samples": 2400,
+    "out_48k_stereo_interleaved_samples": 9600,
+    "finite_16k": true,
+    "roundtrip_ok": true
+  },
+  "sleep_consolidation": {
+    "domain_terms": [
+      "6upLabs",
+      "Strata",
+      "Hermes",
+      "Arcuate"
+    ],
+    "n_episodes": 4,
+    "layer_idx": 28,
+    "using_real_weights": true,
+    "solve_ms": 229.811,
+    "edit_reduction": 0.2493,
+    "bg_drift_ratio": 5.4e-05,
+    "rel_fro": 0.001652,
+    "daemon_sleep_cycle": {
+      "cycle_idx": 1,
+      "n_new_episodes": 4,
+      "noop": false,
+      "solve_ms": 0.3400290006538853,
+      "cycle_edit_reduction": 0.22345990924814652,
+      "bg_drift_ratio": 0.00029336069055601493,
+      "cumulative_bg_drift_ratio": 0.00029336069042494513,
+      "cumulative_rel_fro": 0.024505690940321984,
+      "layers": {
+        "28": {
+          "cycle_idx": 1,
+          "layer_idx": 28,
+          "rank": 4,
+          "cum_rank": 4,
+          "n_new_episodes": 4,
+          "n_new_keys": 4,
+          "n_cumulative_keys": 4,
+          "solve_ms": 0.18842899589799345,
+          "cycle_edit_reduction": 0.22345990924814652,
+          "bg_drift_ratio": 0.00029336069055601493,
+          "cumulative_bg_drift_ratio": 0.00029336069042494513,
+          "cycle_fro_ratio": 0.02450209737436112,
+          "cumulative_rel_fro": 0.024505690940321984
+        }
+      }
+    }
+  },
+  "live_probe": {
+    "health": {
+      "status": "ok",
+      "mock": false,
+      "strata_url": "http://127.0.0.1:8010",
+      "config": {
+        "first_packet_frames": 1,
+        "packet_frames": 7,
+        "first_packet_min_words": 3,
+        "min_first_clause_chars": 24,
+        "clause_max_words": null,
+        "stall_threshold_ms": 140.0,
+        "stall_gain": 1.2,
+        "pitch_jitter_scale": 0.0,
+        "crossfade_ms": 11.0,
+        "enable_stall_bank": true,
+        "oralize": true,
+        "streaming": true,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.75,
+        "repetition_penalty": 1.06,
+        "stall_bank_warmed": true
+      },
+      "gpu": {
+        "gpu0_used_mib": 23565,
+        "gpu1_used_mib": 4555,
+        "host_mem_avail_mib": 29893.52
+      },
+      "bus": {
+        "name": "arcuate_live_255534_1a28e9",
+        "active_state": "IDLE_LISTENING",
+        "barge_in_epoch": 0,
+        "latest_index": -1
+      },
+      "platonic_bridge": {
+        "enabled": true,
+        "tap_ring_name": "arcuate_tap_255534",
+        "ear_chart_loaded": true,
+        "slot_chart_loaded": true,
+        "tap_frames_published": 0,
+        "last_tap_rtt_us": null,
+        "last_ear_emotion": null
+      },
+      "stall_bank_keys": [
+        "in_breath",
+        "um_well",
+        "hmm_lets_see",
+        "uh_well",
+        "so_lets_check"
+      ],
+      "strata_stats": {
+        "total_calls": 0,
+        "max_concurrent_calls": 0
+      }
+    },
+    "turns": [
+      {
+        "first_audio_ms": 1732.67,
+        "floor_claim_ms": null,
+        "audio_frames": 188,
+        "n_tap_events": 3,
+        "crc_ok_all": true,
+        "tap_sources": [
+          "strata_35b_cpp"
+        ],
+        "tap_rtts_us": [
+          41.749,
+          23.339,
+          18.75
+        ],
+        "n_artifacts": 0,
+        "artifact_kinds": [],
+        "cancelled": false,
+        "flush_event": null,
+        "client_flush_rtt_ms": null,
+        "turn_name": "turn_1_platonic_lossless_strata_35b_cpp"
+      },
+      {
+        "first_audio_ms": 1748.77,
+        "floor_claim_ms": 1748.31,
+        "audio_frames": 397,
+        "n_tap_events": 6,
+        "crc_ok_all": true,
+        "tap_sources": [
+          "strata_35b_cpp"
+        ],
+        "tap_rtts_us": [
+          28.91,
+          22.649,
+          19.28,
+          17.92,
+          18.48,
+          18.68
+        ],
+        "n_artifacts": 0,
+        "artifact_kinds": [],
+        "cancelled": false,
+        "flush_event": null,
+        "client_flush_rtt_ms": null,
+        "turn_name": "turn_2_thinking_floor_claim"
+      },
+      {
+        "first_audio_ms": 1925.33,
+        "floor_claim_ms": null,
+        "audio_frames": 193,
+        "n_tap_events": 0,
+        "crc_ok_all": true,
+        "tap_sources": [],
+        "tap_rtts_us": [],
+        "n_artifacts": 0,
+        "artifact_kinds": [],
+        "cancelled": false,
+        "flush_event": null,
+        "client_flush_rtt_ms": null,
+        "turn_name": "turn_3_chained_baseline_ab_mode",
+        "ab_ack": {
+          "type": "ab_mode",
+          "mode": "chained_baseline",
+          "platonic_active": false
+        }
+      },
+      {
+        "first_audio_ms": 1783.93,
+        "floor_claim_ms": null,
+        "audio_frames": 41,
+        "n_tap_events": 2,
+        "crc_ok_all": true,
+        "tap_sources": [
+          "strata_35b_cpp"
+        ],
+        "tap_rtts_us": [
+          28.65,
+          19.35
+        ],
+        "n_artifacts": 0,
+        "artifact_kinds": [],
+        "cancelled": true,
+        "flush_event": {
+          "type": "flush_audio",
+          "flush_ms": 0.1725,
+          "bus_flush_ms": 0.1498,
+          "tap_flush_ms": 0.0061,
+          "barge_in_epoch": 1,
+          "reason": "client_barge_in"
+        },
+        "client_flush_rtt_ms": 5.051,
+        "turn_name": "turn_4_live_hard_stop_barge_in"
+      }
+    ],
+    "hello": {
+      "type": "hello",
+      "sample_rate": 24000,
+      "channels": 1,
+      "audio_format": "float32",
+      "frame_samples": 1920,
+      "mic_sample_rate": 16000,
+      "mock": false,
+      "platonic_bridge": true,
+      "tap_ring_name": "arcuate_tap_255534",
+      "ab_mode": "platonic_lossless",
+      "audio_profile": "headset_raw",
+      "config": {
+        "first_packet_frames": 1,
+        "packet_frames": 7,
+        "first_packet_min_words": 3,
+        "min_first_clause_chars": 24,
+        "clause_max_words": null,
+        "stall_threshold_ms": 140.0,
+        "stall_gain": 1.2,
+        "pitch_jitter_scale": 0.0,
+        "crossfade_ms": 11.0,
+        "enable_stall_bank": true,
+        "oralize": true,
+        "streaming": true,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.75,
+        "repetition_penalty": 1.06,
+        "stall_bank_warmed": true
+      }
+    },
+    "ab_restore_ack": {
+      "type": "ab_mode",
+      "mode": "platonic_lossless",
+      "platonic_active": true
+    },
+    "backchannel_ear_ingest": {
+      "status": "ok",
+      "n_samples": 2400,
+      "vad": 0.0,
+      "eot": 0.0,
+      "int": 0.0,
+      "ear_packet": {
+        "detected_emotion": "sad",
+        "confidence": 0.912,
+        "ear_key_bytes": 512,
+        "extract_ms": 1.559,
+        "affect_hint": "[Vocal affect clue: sad]"
+      },
+      "affect_hint": "[Vocal affect clue: sad]",
+      "transcript": "mm-hmm",
+      "ab_mode": "platonic_lossless",
+      "intent": "backchannel",
+      "action": "backchannel",
+      "overlap_action": "backchannel",
+      "duck_gain": 0.85,
+      "should_abort_tts": false,
+      "should_steer_agent": false
+    },
+    "sleep_consolidated_ws": {
+      "type": "sleep_consolidated",
+      "terms": [
+        "6upLabs",
+        "Strata",
+        "Hermes",
+        "Arcuate"
+      ],
+      "cycle_idx": 1,
+      "n_episodes": 4,
+      "solve_ms": 0.529,
+      "elapsed_ms": 0.759,
+      "cycle_edit_reduction": 0.0766,
+      "bg_drift_ratio": 0.00073,
+      "cumulative_rel_fro": 0.029993,
+      "noop": false
+    }
+  },
+  "turns": [
+    {
+      "first_audio_ms": 1732.67,
+      "floor_claim_ms": null,
+      "audio_frames": 188,
+      "n_tap_events": 3,
+      "crc_ok_all": true,
+      "tap_sources": [
+        "strata_35b_cpp"
+      ],
+      "tap_rtts_us": [
+        41.749,
+        23.339,
+        18.75
+      ],
+      "n_artifacts": 0,
+      "artifact_kinds": [],
+      "cancelled": false,
+      "flush_event": null,
+      "client_flush_rtt_ms": null,
+      "turn_name": "turn_1_platonic_lossless_strata_35b_cpp"
+    },
+    {
+      "first_audio_ms": 1748.77,
+      "floor_claim_ms": 1748.31,
+      "audio_frames": 397,
+      "n_tap_events": 6,
+      "crc_ok_all": true,
+      "tap_sources": [
+        "strata_35b_cpp"
+      ],
+      "tap_rtts_us": [
+        28.91,
+        22.649,
+        19.28,
+        17.92,
+        18.48,
+        18.68
+      ],
+      "n_artifacts": 0,
+      "artifact_kinds": [],
+      "cancelled": false,
+      "flush_event": null,
+      "client_flush_rtt_ms": null,
+      "turn_name": "turn_2_thinking_floor_claim"
+    },
+    {
+      "first_audio_ms": 1925.33,
+      "floor_claim_ms": null,
+      "audio_frames": 193,
+      "n_tap_events": 0,
+      "crc_ok_all": true,
+      "tap_sources": [],
+      "tap_rtts_us": [],
+      "n_artifacts": 0,
+      "artifact_kinds": [],
+      "cancelled": false,
+      "flush_event": null,
+      "client_flush_rtt_ms": null,
+      "turn_name": "turn_3_chained_baseline_ab_mode",
+      "ab_ack": {
+        "type": "ab_mode",
+        "mode": "chained_baseline",
+        "platonic_active": false
+      }
+    },
+    {
+      "first_audio_ms": 1783.93,
+      "floor_claim_ms": null,
+      "audio_frames": 41,
+      "n_tap_events": 2,
+      "crc_ok_all": true,
+      "tap_sources": [
+        "strata_35b_cpp"
+      ],
+      "tap_rtts_us": [
+        28.65,
+        19.35
+      ],
+      "n_artifacts": 0,
+      "artifact_kinds": [],
+      "cancelled": true,
+      "flush_event": {
+        "type": "flush_audio",
+        "flush_ms": 0.1725,
+        "bus_flush_ms": 0.1498,
+        "tap_flush_ms": 0.0061,
+        "barge_in_epoch": 1,
+        "reason": "client_barge_in"
+      },
+      "client_flush_rtt_ms": 5.051,
+      "turn_name": "turn_4_live_hard_stop_barge_in"
+    }
+  ],
+  "subprocesses": [
+    {
+      "stage": "s13_e2e_ab_benchmark",
+      "elapsed_s": 14.11,
+      "gpu0_delta_mib": 0,
+      "before": {
+        "gpu0_used_mib": 23515,
+        "gpu1_used_mib": 11,
+        "host_mem_avail_mib": 31493.84
+      },
+      "after": {
+        "gpu0_used_mib": 23515,
+        "gpu1_used_mib": 11,
+        "host_mem_avail_mib": 31645.16
+      }
+    }
+  ],
+  "snap_start": {
+    "gpu0_used_mib": 23515,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 31508.98
+  },
+  "snap_end": {
+    "gpu0_used_mib": 23515,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 31649.76
+  }
+}

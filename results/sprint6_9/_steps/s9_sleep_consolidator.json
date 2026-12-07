@@ -1,0 +1,67 @@
+{
+  "n_cycles": 3,
+  "episodes_per_cycle": 30,
+  "total_episodes": 90,
+  "layer_idx": 28,
+  "matrix_shape": [
+    4096,
+    11264
+  ],
+  "n_bg": 60,
+  "using_real_weights": true,
+  "seed": 42,
+  "hyperparams": {
+    "beta": 0.25,
+    "lam": 20.0,
+    "mu": 0.1,
+    "max_rel_fro": 0.03,
+    "prior_nullspace_weight": 1.0
+  },
+  "cycles": [
+    {
+      "cycle_idx": 1,
+      "n_new_episodes": 30,
+      "n_cumulative_episodes": 30,
+      "solve_ms": 258.22349800000666,
+      "cycle_edit_reduction": 0.24931742838346194,
+      "bg_drift_ratio": 0.0001476661389449248,
+      "cumulative_rel_fro": 0.00451314264770587,
+      "cycle1_edit_reduction": 0.24931742838346194,
+      "retention_of_cycle1_pct": 100.0,
+      "cumulative_all_skill_reduction": 0.24931742838346194,
+      "cumulative_bg_drift_ratio": 0.0001476661389735755
+    },
+    {
+      "cycle_idx": 2,
+      "n_new_episodes": 30,
+      "n_cumulative_episodes": 60,
+      "solve_ms": 242.85748499823967,
+      "cycle_edit_reduction": 0.24931812356071448,
+      "bg_drift_ratio": 0.00015111557031652145,
+      "cumulative_rel_fro": 0.0063934486596088505,
+      "cycle1_edit_reduction": 0.24931663334981702,
+      "retention_of_cycle1_pct": 99.99968111589709,
+      "cumulative_all_skill_reduction": 0.24928920400965326,
+      "cumulative_bg_drift_ratio": 0.00021178671177468077
+    },
+    {
+      "cycle_idx": 3,
+      "n_new_episodes": 30,
+      "n_cumulative_episodes": 90,
+      "solve_ms": 243.39343400060898,
+      "cycle_edit_reduction": 0.2493147211195228,
+      "bg_drift_ratio": 0.00015215252364399933,
+      "cumulative_rel_fro": 0.007837889756502021,
+      "cycle1_edit_reduction": 0.24931546714461628,
+      "retention_of_cycle1_pct": 99.99921335670018,
+      "cumulative_all_skill_reduction": 0.24924841211834303,
+      "cumulative_bg_drift_ratio": 0.00026090502875750985
+    }
+  ],
+  "final_retention_of_cycle1_pct": 99.99921335670018,
+  "final_cumulative_all_skill_reduction": 0.24924841211834303,
+  "final_cumulative_bg_drift_ratio": 0.00026090502875750985,
+  "final_cumulative_rel_fro": 0.007837889756502021,
+  "total_sleep_ms": 744.4744169988553,
+  "used_real_alpha_states": true
+}

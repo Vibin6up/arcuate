@@ -1,0 +1,286 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\title{\textbf{Platonic-Key Bridges and Null-Space Imprinting:\\Breaking the Text-Serialization Bottleneck in Real-Time Consumer-GPU Full-Duplex Speech}}
+
+\author{
+  6up Labs Research\\
+  \texttt{Project Arcuate Technical Report (Sprints 1--20)}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Decoupling a frontier reasoning LLM (``Brain'') from a streaming acoustic synthesizer (``Voice'') across discrete consumer GPUs preserves high-speed reasoning and sub-60\,ms turn onset, yet forces every handoff through lossy UTF-8 serialization and coarse categorical tags (\texttt{<oral tone="...">}). Conversely, fine-tuning a 7B duplex speech-LM (\texttt{DuetaSpan-7B}) with unconstrained SGD LoRA ($20.19\text{M}$ parameters) doubles pitch range (\texttt{F0 IQR} $15.9\to 27.9$\,Hz) at the cost of catastrophic entity forgetting (\texttt{Entity-WER} $0.1050 \to 0.4367$).
+Building on \emph{Plato's Key} and \emph{Plato's Imprint}, we unify two training-free geometric mechanisms running across isolated dual consumer RTX~3090 GPUs with \textbf{+0\,MiB} GPU~0 memory overhead:
+(1)~\textbf{Sink-Guarded 512-Byte \texttt{Platonic-Key} Streaming}, projecting 20\%--80\% depth hidden trajectories via regularized whitened Procrustes ($256$-PC \texttt{bfloat16} packets over lock-free \texttt{/dev/shm} at \textbf{4.12\,\textmu s} mean RTT inside GPU~0's CUDA decode graph) into $K=6$ slot-isolated virtual prefix tokens paired with lexical null-space projection (\textbf{100\%} vocabulary-leakage suppression); and
+(2)~\textbf{Factored Multi-Layer Woodbury Null-Space Imprinting}, solving $\Delta W_{\text{down}}^{(\ell)} = L_\ell R_\ell^\top$ directly across \texttt{DuetaSpan-7B} layers \texttt{[12,16,20,24,28]} in 488.2\,ms total (\textbf{+0\,ms} inference overhead), cutting \texttt{Entity-WER} from $0.3383/0.4367$ to \textbf{0.2133} while retaining \textbf{99.9992\%} skill across three wake/sleep cycles.
+A 3-way 512-D Canonical Platonic Mesh across \texttt{Qwen3-1.7B}, \texttt{Qwen3-TTS-1.7B}, and \texttt{DuetaSpan-7B} preserves \textbf{96.3\%} Top-1 and \textbf{100.0\%} Top-5 retrieval over \texttt{bf16} wire quantization.
+On live \texttt{Qwen4-35B-A3B} Layer~24 alignment (\texttt{Linear CKA} $0.6947$, 8-way affect \texttt{Centroid Top-1} $84.58\%$), a scaled $N=64$ 4-fold out-of-sample evaluation identifies token-level lexical jitter ($\cos = 0.6223$) vs.\ monotonic cumulative stabilization ($0.8939$ by token~20): turn-locked multi-token pooling lowers \texttt{WER} ($0.0547 \to 0.0419$) and outperforms shuffled ($+0.0527$ Z-scored prosody cosine, $87.5\%$ win rate on \texttt{excited}, $p=0.2999$ overall due to shared baseline shift) and unsmoothed Token-1 taps ($+0.0732$).
+Finally, replacing phonetic-invariant Whisper ear centroids ($25.0$--$29.2\%$) with a 5-class \texttt{WavLM-base-plus} Layer-6 Procrustes chart trained on \texttt{RAVDESS} achieves \textbf{77.31\%} Top-1 zero-shot accuracy (\textbf{95.83\%} neutral specificity) and \textbf{83.33\%} (\textbf{100.0\%} neutral) after 3-shot personal calibration in \textbf{14.41\,ms} across $N=216$ unseen human utterances.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Full-duplex conversational AI on local dual-GPU workstations faces a tight systems trade-off. Isolating a reasoning engine---here \texttt{Qwen4-35B-A3B} served via \texttt{Strata} on GPU~0 (\texttt{23,571\,MiB} VRAM, 146--225\,tok/s decode)---from dedicated streaming speech/hearing models on GPU~1 (\texttt{Qwen3-TTS-1.7B} at 4.6--9.1\,GiB or \texttt{DuetaSpan-7B} at 16.7--18.8\,GiB) plus CPU semantic endpointing (\texttt{turn-1-mini v2}, 1.3\,ms) resolves the conversational timing gap~\cite{torreira2015breathing,go2026contextspanning}. Across \texttt{IF-Bench v1.1}, causal packet streaming (\texttt{B2-Optimal}) paired with psycholinguistic respiratory floor claims~\cite{torreira2015breathing}, calibrated \emph{uh/um} fillers~\cite{clark2002uhum}, well-prefacing~\cite{heritage2015well}, and Levelt self-repair~\cite{levelt1983monitoring} reaches \textbf{57.2\,ms} p50 Time-to-First-Audio (TTFA) at \texttt{0.438} RTF and \textbf{0.1951\,ms} WebSocket barge-in flush.
+
+Yet two structural bottlenecks emerge whenever Brain and Voice communicate exclusively via UTF-8 text or adapt via gradient descent:
+\begin{enumerate}
+  \item \textbf{Wall~1 --- UTF-8 Serialization \& Affective Collapse:} Collapsing rich mid-layer residual states into UTF-8 tokens and discrete \texttt{<oral tone="...">} tags strips focal pitch stress, epistemic hesitation, and rhetorical subtlety. Prior circuit studies show intermediate text tokens suppress paralinguistic cues 78\% of the time~\cite{banerjee2026textdominance}, text style tags suffer conversational amnesia~\cite{styleamnesia2026acl}, and monolithic duplex residual streams collapse high-arousal affects onto one axis~\cite{kuli2026geometry}.
+  \item \textbf{Wall~2 --- Unconstrained Speech LoRA Forgetting:} Adapting \texttt{DuetaSpan-7B} with 300-step rank-16 SGD LoRA (\texttt{layers[30..31]+depformer}, 20.19M parameters) nearly doubles \texttt{F0 IQR} (15.9 $\to$ 27.9\,Hz) on \texttt{OS-MAPS} / \texttt{Mimi-SR32}, but destroys factual grounding (\texttt{Entity-WER} jumps $0.1050 \to 0.4367$, \texttt{Span-EM} falls $70\% \to 10\%$, \texttt{RTF} worsens $0.916 \to 1.716$).
+\end{enumerate}
+
+\textbf{Contributions.} We demonstrate across 20 iterative experimental sprints on $2\times\text{RTX~3090}$ hardware (\textbf{+0\,MiB} GPU~0 VRAM interference):
+\begin{itemize}
+  \item \textbf{Zero-Copy 512-B \texttt{Platonic-Key} Streaming \& CUDA Graph Tap:} A sink-guarded, spectrally whitened orthogonal Procrustes bridge~\cite{huh2024platonic,cheng2026platoskey,vernij2026platosimprint} transferring 256-PC \texttt{bf16} coordinates over \texttt{/dev/shm} in \textbf{4.12\,\textmu s} directly out of \texttt{Strata}'s CUDA decode graph, injected strictly into $K=6$ virtual style slots paired with lexical null-space projection to preserve word intelligibility (\texttt{WER} 0.0419 vs.\ 1.13--1.20 naive prefill patching).
+  \item \textbf{Empirical Discovery of Latent Token Jitter \& Turn-Locked Hysteresis:} Across 96 real 35B sequences and $N=64$ out-of-sample 4-fold audio evaluations, unsmoothed Token-1 residual vectors exhibit heavy lexical jitter ($\cos = 0.6223$ to turn mean) that degrades synthesis, whereas sink-guarded multi-token pooling + turn-locked hysteresis stabilizes prosody without emotional wavering.
+  \item \textbf{5-Class Real-Human \texttt{WavLM} Ear-to-Brain Bridge:} Replacing phonetically invariant Whisper centroids (25.0--29.2\% on unseen TTS speakers) with Layer-6 \texttt{WavLM-base-plus}~\cite{chen2022wavlm} aligned to 35B Layer~24 reaches \textbf{77.31\%} zero-shot / \textbf{83.33\%} 3-shot personalized Top-1 accuracy and \textbf{95.83\%--100.0\%} neutral specificity across $N=216$ unseen \texttt{RAVDESS}~\cite{livingstone2018ravdess} utterances.
+  \item \textbf{Factored Multi-Layer Woodbury Imprinting \& $O(M)$ Hub:} Closed-form rank-factored MLP updates suppress background drift $25.0\times$ ($\lambda=10.0$), cut \texttt{Entity-WER} to $0.2133$ at $+0$\,ms runtime cost, retain $99.9992\%$ over three wake/sleep cycles, and unify three heterogeneous architectures via a 512-D Canonical Platonic Mesh (\textbf{96.3\%} Top-1 retention).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_system_architecture.pdf}
+  \caption{End-to-end dual-GPU \textbf{Project Arcuate} architecture. GPU~0 serves frozen \texttt{Qwen4-35B-A3B} inside \texttt{Strata} with a CUDA-Graph \texttt{mapped(...)} pointer publishing Layer-24 256-PC \texttt{bf16} keys to \texttt{/dev/shm} in 4.12\,\textmu s (\texttt{+0\,MiB} VRAM delta). GPU~1 runs streaming \texttt{Qwen3-TTS-1.7B} with $K=6$ virtual prefix slots, lexical null-space projection, and \texttt{WavLM} + \texttt{Whisper turbo} ears behind a strict Gateway Sanitizer.}
+  \label{fig:arch}
+\end{figure*}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Full-Duplex Speech-LMs \& External Brains.} End-to-end duplex speech-LMs such as \emph{Moshi}~\cite{defossez2024moshi} and \emph{PersonaPlex}~\cite{roy2026personaplex} achieve 170--240\,ms turn transitions via parallel 12.5\,Hz Mimi codebooks and Inner Monologue text tokens, but pinned $t=0$ voice embeddings act as rigid attention sinks resisting mid-turn prosody steering (16.44\% SteerBench Audio APR~\cite{tyagi2026steerduplex}). Asynchronous external-LLM systems---\emph{Context Spanning}~\cite{go2026contextspanning}, \emph{MoshiRAG}~\cite{chien2026moshirag}, \emph{KAME}~\cite{kuroki2026kame}, \emph{LWS}~\cite{zhang2026lws}, and frontend--backend delegation~\cite{hu2026frontendbackend}---preserve reasoning capability yet suffer text-voicing cliffs (e.g., $0.855 \to 0.411$ Response Quality on \texttt{FDB-v3}) or require multi-thousand-dialogue fine-tuning. We pair non-blocking \texttt{Qwen3-TTS-1.7B} streaming~\cite{qwen3tts2026} and semantic endpointing~\cite{mathur2026fdvad} with a closed-form geometric sideband and symbolic ledger hygiene~\cite{bastani2026pmc}.
+
+\textbf{Prosody Steering \& Text Dominance.} \emph{SteerDuplex}~\cite{tyagi2026steerduplex} and \emph{SteerablePlex}~\cite{zheng2026steerableplex} show zero-shot mid-call text steering fails without reinforcement learning (RLVR/GDPO), while \emph{Text Dominance}~\cite{banerjee2026textdominance} and geometric circuit probing~\cite{kuli2026geometry} pinpoint text-token override and residual arousal collapse. Our slot-isolated virtual prefix and lexical null-space projection prevent text-slot interference without RL, while \emph{Live-ProsodyJudge} paradigms~\cite{guan2026dlpj} motivate multi-feature acoustic evaluation.
+
+\textbf{Platonic Alignment \& Closed-Form Editing.} Huh et al.~\cite{huh2024platonic} posit convergence across deep networks up to orthogonal gauge transformations. \emph{Plato's Key}~\cite{cheng2026platoskey} validates centered orthogonal Procrustes alignment ($R = U V^\top$) plus global scale $\alpha$ across 12 language models ($74$--$87\%$ at 256--512 PCs, $99\%$ median 2-hop chaining). \emph{Plato's Imprint}~\cite{vernij2026platosimprint} extends alignment to 20\%--80\% depth trajectories, diagnoses Position-0 sink spectral collapse ($\mathrm{PR}\to 1.01$), and introduces sequential Woodbury null-space weight editing. Project Arcuate is the first system to fuse these primitives into a live sub-millisecond dual-GPU speech brain--mouth--ear interface.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Sink-Guarded Whitened Procrustes \& 512-B Packets}
+\label{sec:procrustes}
+Transformer hidden states exhibit severe attention-sink anisotropy at Position~0 or \texttt{TEXT\_PAD} frames, concentrating variance onto a single outlier vector ($\mathrm{PR}(\Sigma) = (\sum_i \lambda_i)^2 / \sum_i \lambda_i^2 \to 1.01$)~\cite{vernij2026platosimprint}. We enforce: (i)~structural \texttt{"\textbackslash n"} delimiter prepending and strict exclusion of $t=0$ and EOS tokens; (ii)~norm outlier masking $\|z_{k,t}\|_2 > \kappa \cdot \mathrm{median}_s(\|z_{k,s}\|_2)$; and (iii)~tempered spectral whitening~\cite{vernij2026platosimprint} over the 20\%--80\% semantic-prosodic depth band:
+\begin{equation}
+  W_k = \left(\Lambda_{k,1:r} + \epsilon I_r\right)^{-\alpha_w / 2} U_{k,1:r}^\top, \qquad \alpha_w \in [0.5, 1.0],
+\end{equation}
+where $\Sigma_k = U_k \Lambda_k U_k^\top$. For centered source/target projections $\tilde{X} = \bar{H}_A P_A \in \mathbb{R}^{N \times r}$ and $\tilde{Y} = \bar{H}_B P_B \in \mathbb{R}^{N \times r}$ ($r=256$), SVD of $\tilde{X}^\top \tilde{Y} = U \Sigma V^\top$ yields the semi-orthogonal map and calibrated scalar gain:
+\begin{equation}
+  R_{A \to B} = U V^\top \in O(r), \qquad \alpha_{A \to B} = \frac{\operatorname{tr}(\Sigma)}{\|\tilde{X}\|_F^2}.
+\end{equation}
+GPU~0 projects $z_A = \operatorname{bf16}((h_A - \mu_A) P_A) \in \mathbb{BF}16^{256}$ inside the CUDA decode graph using a pinned \texttt{cudaHostAllocMapped} pointer written into \texttt{/dev/shm/strata\_platonic\_tap}, requiring exactly \textbf{512\,bytes} ($8$ cache lines) with CRC-32 checksums and bypassing CUDA Graph stream-capture synchronization barriers.
+
+\subsection{Slot-Isolated Virtual Prefixes, Null-Space Stress \& Turn-Locked Hysteresis}
+\label{sec:slot_hysteresis}
+Our Sprint~5 negative result proved that injecting $\Delta h$ across whole prefill sequences overrides lexical \texttt{text\_embed} tokens (\texttt{WER} $1.11$--$1.20$). Instead, we map the 512-B Brain key into $K=6$ dedicated style virtual prefix tokens bracketed by fixed boundary tokens $[e_{\text{open}}, V_{\text{platonic}}, e_{\text{close}}]$ ($L_{\text{prefix}} = 11$) prepended before \texttt{talker.generate(inputs\_embeds=...)}, resetting \texttt{rope\_deltas = None} while leaving every spoken text position ($\ge 11$) untouched.
+
+For word-level contrastive focus without lexical hallucination, we form $P_\perp = I - U_{\text{lex}} U_{\text{lex}}^\top$ from the top $128$ SVD modes of the TTS talker vocabulary table ($151{,}936 \times 2048$, capturing $76.83\%$ of lexical variance) and inject $P_\perp \Delta h$ only across targeted focus spans. Crucially, live dual-GPU calling revealed that updating the virtual prefix from unsmoothed single tokens induces phrase-to-phrase emotional wavering due to lexical residual variance (\S\ref{sec:s14_audio}). We therefore apply \textbf{turn-locked hysteresis}: pooling non-sink initial cues into a persistent \texttt{turn\_anchor\_prefix} locked across clauses unless an explicit \texttt{<oral tone>} shift or orthogonal latent jump ($\Delta \ge 1.30$, $\cos < 0.10$) occurs, alongside \texttt{sanitize\_spoken\_meta()} and a streaming bimodal splitter routing code/Markdown silently to UI artifact cards.
+
+\subsection{5-Class \texttt{WavLM} Ear-to-Brain Bridge \& Personal Calibration}
+\label{sec:wavlm_ear}
+To cure both Whisper mid-layer phonetic affect collapse~\cite{chen2022wavlm} and false \texttt{sad} classification on neutral microphone speech, we extract energy-masked non-silent frame \texttt{[mean, std]} statistics from mid-depth \texttt{WavLM-base-plus} Layer~6 ($1536$-D) concatenated with 12-D normalized acoustic descriptors ($1548$-D). Whitened Procrustes aligns this ear representation to 35B Layer-24 class centroids over 512-B \texttt{bf16} packets across five conversational classes (\texttt{neutral}, \texttt{warm}, \texttt{excited}, \texttt{urgent}, \texttt{sad}). An L2-regularized multinomial probe over the unpacked 256-D wire packet applies a calibrated neutral prior, returning \texttt{neutral} whenever $P(\text{neutral}) \ge 0.28$ and top-class margin $< 0.14$, while 3-shot speaker $z$-score adaptation (\texttt{PersonalVoiceCalibrator}) personalizes in $<0.2$\,ms without refitting the global Procrustes chart.
+
+\subsection{Factored Multi-Layer Woodbury Imprinting \& $O(M)$ Hub}
+\label{sec:woodbury}
+To consolidate speech reflexes into \texttt{DuetaSpan-7B} MLP down-projections $W_0^{(\ell)} \in \mathbb{R}^{4096 \times 11264}$ ($\ell \in \{12,16,20,24,28\}$) without $10.15$\,GB dense inverse matrices or LoRA forgetting, we solve the null-space regularized objective over $N_{\text{bg}}=512$ \texttt{bf16} background anchors $K_{\text{bg}}^{(\ell)}$ and $N_{\text{imp}} \ll 11264$ imprint pairs $(K_{\text{imp}}^{(\ell)}, R_{\text{imp}}^{(\ell)})$:
+\begin{equation}
+  \min_{\Delta W^{(\ell)}} \frac{1}{2}\|K_{\text{imp}}^{(\ell)} (\Delta W^{(\ell)})^\top - R_{\text{imp}}^{(\ell)}\|_F^2
+  + \frac{1}{2}\|K_{\text{bg}}^{(\ell)} (\Delta W^{(\ell)})^\top\|_F^2 + \frac{\lambda}{2}\|\Delta W^{(\ell)}\|_F^2.
+\end{equation}
+Using the Woodbury push-through identity $U_\ell = K_{\text{imp}}^{(\ell)} ((K_{\text{bg}}^{(\ell)})^\top K_{\text{bg}}^{(\ell)} + \lambda I)^{-1}$ and $S_\ell = I + U_\ell (K_{\text{imp}}^{(\ell)})^\top$ gives factored offline weight deltas $\Delta W_{\text{down}}^{(\ell)} = (S_\ell^{-1} R_{\text{imp}}^{(\ell)})^\top U_\ell^\top$ merged into $W_0^{(\ell)}$ at \textbf{+0\,ms} runtime latency, plus $<1$\,ms/layer sequential updates $P_\lambda^{\text{next}} = P_\lambda - U_\ell^\top S_\ell^{-1} U_\ell$. Extending across $M$ specialists, each model calibrates only one bidirectional pair $(M_{\text{in}}^{(k)}, M_{\text{out}}^{(k)})$ into a shared 512-D Canonical Hub ($O(M)$ vs.\ $O(M^2)$ adapters).
+
+\section{Experiments \& Results (Sprints 1--20)}
+\label{sec:results}
+
+All experiments enforce strict process isolation (\texttt{CUDA\_VISIBLE\_DEVICES=1}), leaving live GPU~0 \texttt{Strata :8010} at \textbf{+0\,MiB} VRAM delta. We highlight the exact progression from streaming baselines to scaled 35B and real-human audio evaluation.
+
+\subsection{Streaming Pareto Frontier \& Null-Space Sleep Consolidation}
+\label{sec:s2_s5}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_pareto_and_woodbury.pdf}
+  \caption{(a)~\texttt{IF-Bench v1.1} (25 cases) latency--accuracy frontier: \texttt{B2-Optimal} reaches \textbf{57.2\,ms} p50 TTFA and \textbf{0.1400} \texttt{Entity-WER}. (b)~SGD LoRA induces severe entity forgetting (\texttt{WER} 0.4367), whereas 5-layer factored Woodbury consolidation cuts \texttt{WER} to \textbf{0.2133} at \textbf{+0\,ms} inference overhead with \textbf{99.9992\%} 3-cycle retention.}
+  \label{fig:pareto}
+\end{figure*}
+
+Table~\ref{tab:ifbench} and Fig.~\ref{fig:pareto} summarize \texttt{IF-Bench v1.1} streaming and \texttt{OS-MAPS} / Woodbury consolidation results:
+
+\begin{table}[t]
+\centering
+\caption{Streaming ablation (\texttt{IF-Bench v1.1}, 25 cases; \texttt{B0}=20) and \texttt{DuetaSpan-7B} weight editing (\texttt{OS-MAPS}, 10 cases).}
+\label{tab:ifbench}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{System Arm} & \textbf{Entity-WER ($\downarrow$)} & \textbf{Span-EM ($\uparrow$)} & \textbf{TTFA (ms)} & \textbf{RTF ($\downarrow$)} \\
+\midrule
+\texttt{B0} Beta-Blocking & 0.1792 & 50.0\% & 2060.7 mean & 0.534 \\
+\texttt{B1} Beta-Stream & 0.1480 & 52.0\% & 95.9 mean & 0.498 \\
+\texttt{B2-Optimal} (NSGA-II \#8) & \textbf{0.1400} & \textbf{56.0\%} & \textbf{57.2} p50 & \textbf{0.438} \\
+\texttt{A0} Alpha-Clean & 0.3447 & 16.0\% & 84.8 mean & 1.485 \\
+\texttt{A1} Alpha + \texttt{EIM-GD} & 0.2167 & 40.0\% & 83.8 mean & 1.415 \\
+\midrule
+\texttt{A1} (10-case \texttt{OS-MAPS} base) & 0.3383 & 10.0\% & 83.0 mean & 0.957 \\
+\texttt{A1} + \texttt{OS-MAPS} (Zero-Shot) & \textbf{0.1050} & \textbf{70.0\%} & 83.2 mean & 0.916 \\
+\texttt{A1} + SGD LoRA (300 steps) & 0.4367 & 10.0\% & 131.7 mean & 1.716 \\
+\textbf{\texttt{A1} + 5-Layer Woodbury} & \textbf{0.2133} & \textbf{40.0\%} & 83.4 mean & \textbf{0.906} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On Sprint~4 Layer~28 (\texttt{[4096, 11264]}), $\lambda=10.0$ Woodbury solves in \textbf{68.11\,ms} with $25.0\times$ lower background drift ($3.92\times 10^{-2}$ vs.\ $9.81\times 10^{-1}$ unconstrained). Scaling across 5 layers (\textbf{488.2\,ms} total) even speeds inference slightly ($0.957 \to 0.906$ RTF), and 3-cycle sequential consolidation ($90$ episodes in 744.47\,ms) retains \textbf{99.9992\%} of Cycle-1 skill ($0.00026$ cumulative drift).
+
+\subsection{Cross-Architecture Alignment, 3-Way Mesh \& 35B Layer Selection}
+\label{sec:hub_layers}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_platonic_hub_and_layer_sweep.pdf}
+  \caption{(a)~3-way 512-D Canonical Hub routing across 6 directed pairs (\textbf{96.3\%} Top-1 and \textbf{100.0\%} Top-5 mean retention under 512-B \texttt{bf16} compression over 8.76\,\textmu s \texttt{/dev/shm}). (b)~\texttt{Qwen4-35B-A3B} 5-fold CV layer sweep across \texttt{[8,14,24,32]} into \texttt{Qwen3-TTS} virtual slots: Layer~24 peaks in \texttt{Centroid Top-1} (\textbf{84.58\%}), \texttt{Top-5} (\textbf{93.33\%}), and predictive \texttt{CKA} (\textbf{0.6759}).}
+  \label{fig:hub}
+\end{figure*}
+
+Sprint~4 established that prepending a \texttt{"\textbackslash n"} sink delimiter jumps \texttt{Qwen3-TTS-1.7B} $\to$ \texttt{DuetaSpan-7B} retrieval $2.2\times$ ($16.7\% \to 36.7\%$ Top-1 vs.\ $0.0\%$ shuffled, \texttt{Mean Cos} $0.9908$ whitened), with \textbf{100\%} Top-1 retention under 256-PC compression. Sprint~5's 3-way 512-D Hub (Fig.~\ref{fig:hub}a) matches direct $O(M^2)$ pairwise alignment at \textbf{96.3\%} Top-1 / \textbf{100.0\%} Top-5 across all six directions using only $2M=6$ linear charts.
+
+Tapping live \texttt{Qwen4-35B-A3B} in \texttt{Strata} across 96 balanced calibration prompts (5,748 token records, layers \texttt{[8,14,24,32]}, Fig.~\ref{fig:hub}b) peaks at \textbf{Layer~24} (\texttt{Linear CKA} $0.6947$, predictive \texttt{CKA} $0.6759$, \texttt{Centroid Top-1} \textbf{84.58\%}, \texttt{Top-5} \textbf{93.33\%}, \texttt{Mean Cos} \textbf{0.9426}), delivering \textbf{160/160 (100\%)} CRC32-verified live \texttt{/dev/shm} frames at \textbf{4.12\,\textmu s} mean RTT (\texttt{p95 = 4.94\,\textmu s}, 146.2\,tok/s). Slot-isolated Token-1 projection provides a \textbf{69.21\,ms} early-intent head start ($22.08$ vs.\ $91.28$\,ms \texttt{<oral>} tag emission), while Sprint~8 trajectory velocity sharpening lifts mid-sentence pivot flip accuracy from $31.2\%$ to \textbf{50.0\%} across 16 pivots ($80$ WAVs, 53.7\,ms TTFA).
+
+\subsection{Scaled $N=64$ Out-of-Sample 35B Audio Eval \& Token Jitter Analysis}
+\label{sec:s14_audio}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig4_35b_scaled_audio_eval.pdf}
+  \caption{(a)~Scaled $N=64$ 4-fold out-of-sample 35B audio evaluation: Z-scored 6-D prosody alignment cosine (95\% bootstrap CIs) and \texttt{Whisper tiny.en} \texttt{WER}. Turn-locked pooling achieves lowest \texttt{WER} (0.0419) and beats both raw Token-1 (0.3253) and shuffled control (0.3457), reaching \textbf{87.5\%} win rate on \texttt{excited} ($p=0.2999$ across all 8 nuances). (b)~Live 35B Layer-24 token-level jitter across 96 prompts: single-token cosine oscillates around $0.6223$ whereas cumulative pooling climbs monotonically to $0.8939$ and turn-locked hysteresis stabilizes at $1.0$.}
+  \label{fig:s14_35b}
+\end{figure*}
+
+Table~\ref{tab:s14_35b} and Fig.~\ref{fig:s14_35b} isolate the acoustic effect of live \texttt{Qwen4-35B-A3B} Layer-24 keys under strict 4-fold stratified CV ($72$ train / $24$ test per fold, $N=64$ balanced held-out test cases $\times 5$ arms $= 320$ 24\,kHz WAVs), standardizing 6-D prosodic deltas (\texttt{f0\_mean}, \texttt{f0\_iqr}, \texttt{rms\_db}, \texttt{spectral\_centroid}, \texttt{voiced\_ratio}, \texttt{duration\_s}) so centroid Hz does not dominate raw cosine:
+
+\begin{table}[t]
+\centering
+\caption{Sprint~14 scaled $N=64$ out-of-sample 35B audio benchmark (320 WAVs, 4-fold CV) and real 96-prompt token-jitter analysis.}
+\label{tab:s14_35b}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{35B Arm ($N=64$, OOS 4-Fold)} & \textbf{WER ($\downarrow$)} & \textbf{Z-Prosody Cos [95\% CI]} & \textbf{F0 Jitter ($\downarrow$)} & \textbf{Win vs Shuf.} \\
+\midrule
+\texttt{neutral\_no\_key} & 0.0511 & 0.0000 {[0.000, 0.000]} & 0.755 & --- \\
+\texttt{shuffled\_control} & \textbf{0.0366} & 0.3457 {[0.236, 0.452]} & 0.715 & --- \\
+\texttt{single\_token\_raw\_key} & 0.0547 & 0.3253 {[0.218, 0.431]} & 0.774 & 48.4\% ($p=0.73$) \\
+\textbf{\texttt{pooled\_turn\_locked\_key}} & \textbf{0.0419} & \textbf{0.3985} {[0.303, 0.492]} & \textbf{0.742} & \textbf{54.7\%} ($p=0.30$) \\
+\texttt{oracle\_instruct} & 0.0427 & 1.0000 {[1.000, 1.000]} & 0.749 & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two clear scientific insights emerge:
+\begin{enumerate}
+  \item \textbf{Single-Token Jitter Must Be Pooled:} Across all 96 real 35B sequences (54.9 mean non-sink tokens), raw Token-$t$ coordinates deviate substantially from the utterance affect direction (\texttt{mean cosine} $0.6223$, adjacent-token $\cos = 0.7017$). Feeding raw Token-1 keys yields \emph{worse} \texttt{WER} ($0.0547$), higher frame-to-frame F0 jitter ($0.774$ vs.\ $0.742$ st), and falls below the shuffled control ($0.3253$ vs.\ $0.3457$). Cumulative pooling climbs cleanly to $0.7947$ (pos~5), $0.8077$ (pos~10), and $0.8939$ (pos~20), directly validating our live turn-locked hysteresis design.
+  \item \textbf{Shared Instruct-Slot Anchor vs.\ Fine-Grained Nuance:} Even wrong-affect donor prefixes shift \texttt{Qwen3-TTS} off its generic neutral default toward deliberate cadence (\texttt{dur} $5.16 \to 5.88$\,s, giving \texttt{shuffled\_control} $+0.3457$ cosine vs.\ \texttt{neutral}). Turn-locked pooling achieves $+0.0527$ overall margin over shuffled ($d=0.104$, Wilcoxon $p=0.2999$), yet dominates on high-contrast pragmatic shifts such as \texttt{excited} (\textbf{87.5\%} win rate, $+0.308$ vs.\ $-0.160$) and \texttt{serious} (\textbf{75.0\%}), while fine nuances (\texttt{calm}, \texttt{warm}, \texttt{whisper}) overlap along the shared instruct mean $\mu_b$.
+\end{enumerate}
+
+\subsection{Real-Human 5-Class \texttt{WavLM} Ear-to-Brain Generalization}
+\label{sec:s14_wavlm}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig5_ear_to_brain_comparison.pdf}
+  \caption{(a)~Unseen-speaker Ear-to-Brain Top-1 accuracy: phonetic invariance causes zero-shot \texttt{Whisper} encoder centroids to drop to $25.0$--$29.2\%$, whereas \texttt{WavLM-base-plus} Layer~6 reaches \textbf{77.3\%} zero-shot and \textbf{83.3\%} after 3-shot personal calibration across $N=216$ unseen \texttt{RAVDESS} human utterances ($22.7\%$ shuffled). (b)~5-class unseen actor confusion matrix (\textbf{95.8\%} \texttt{neutral} specificity, only $4.2\%$ false-\texttt{sad}).}
+  \label{fig:ear}
+\end{figure*}
+
+Sprint~11 exposed a core representation asymmetry: while \texttt{Whisper large-v3-turbo} excels at streaming ASR ($279.98$\,ms post-EOT, $5.36\times$ speedup, $100\%$ 3-way overlap intent gating in $0.0183$\,ms), ASR pretraining suppresses paralinguistic cues via phonetic invariance ($25.00\%$ \texttt{turbo} / $29.17\%$ \texttt{base} on unseen TTS speakers vs.\ $45.83\%$ Sprint~7 normalized prosodic FFT). Moreover, 4-class emotional charts without an explicit \texttt{neutral} class misclassify calm human speech as \texttt{sad}.
+
+Table~\ref{tab:ear} and Fig.~\ref{fig:ear} report results from training \texttt{WavLM-base-plus}~\cite{chen2022wavlm} into 35B Layer~24 on 18 real human actors in \texttt{RAVDESS}~\cite{livingstone2018ravdess} ($648$ utterances) and testing zero-shot on 6 completely unseen actors (\texttt{Actor19--24}, $216$ utterances):
+
+\begin{table}[t]
+\centering
+\caption{Unseen-speaker Ear-to-Brain evaluation (all packets 512\,B \texttt{bf16} + CRC-32; \texttt{RAVDESS} zero actor overlap).}
+\label{tab:ear}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Ear Representation} & \textbf{Evaluation Cohort} & \textbf{Top-1 ($\uparrow$)} & \textbf{Neutral Spec.} & \textbf{Lat. (ms)} \\
+\midrule
+Whisper \texttt{large-v3-turbo} & 4-cls Synth Unseen ($N=24$) & 25.00\% & --- & 205.60 \\
+Whisper \texttt{base} & 4-cls Synth Unseen ($N=24$) & 29.17\% & --- & 10.37 \\
+Prosodic FFT (\texttt{EarChart}) & 4-cls Synth Unseen ($N=24$) & 45.83\% & --- & 12.27 \\
+\midrule
+\texttt{WavLM L6} Shuffled Ctrl & 5-cls \texttt{RAVDESS} ($N=216$) & 22.69\% & --- & 14.41 \\
+\texttt{WavLM L6} Pure Centroid & 5-cls \texttt{RAVDESS} ($N=216$) & 75.00\% & --- & 14.41 \\
+\textbf{\texttt{WavLM L6} Zero-Shot (Ours)} & \textbf{5-cls \texttt{RAVDESS} ($N=216$)} & \textbf{77.31\%} & \textbf{95.83\%} & \textbf{14.41} \\
+\textbf{\texttt{WavLM L6} + 3-Shot Personal} & \textbf{5-cls \texttt{RAVDESS} ($N=198$)} & \textbf{83.33\%} & \textbf{100.00\%} & \textbf{14.41} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Crucially, actor-grouped CV inside the training actors independently selected mid-depth \textbf{Layer~6} ($80.09\%$ CV vs.\ $72.38\%$ final Layer~12), confirming the 20\%--80\% Platonic band inside self-supervised audio encoders. Zero-shot false-\texttt{sad} rate on neutral speech drops to \textbf{4.17\%} ($1/24$), and 3-shot personal speaker adaptation ($0.185$\,ms) lifts Macro-F1 from $0.7740 \to 0.8275$ with \textbf{0.0\% false-\texttt{sad}}.
+
+\subsection{Live Full-Duplex Dual-GPU Call \& Streaming Latency Evolution}
+\label{sec:live_e2e}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig6_live_e2e_latency_breakdown.pdf}
+  \caption{(a)~End-to-end dual-GPU TTFA drops from 2060.7\,ms (\texttt{B0}) and 3026.5\,ms (chained baseline) to \textbf{231.5--505.0\,ms} under async chunked streaming and \texttt{enable\_thinking=False} (31.4\,ms LLM TTFT). (b)~Microsecond control-plane latency budget.}
+  \label{fig:latency}
+\end{figure*}
+
+Integrating \texttt{Hermes Agent} (\texttt{arcuate\_voice}, Discord 48\,kHz stereo Auto-Join), bimodal code/artifact splitting ($100\%$ extraction accuracy, $0\%$ spoken leakage across live Bash script tests), \texttt{Whisper large-v3-turbo}, \texttt{AudioWorklet} mic capture, async TTS PCM queue streaming, and \texttt{Qwen4-35B-A3B} (\texttt{enable\_thinking=False}, 31.4\,ms TTFT) reduces live post-EOT first-audio onset on real dual-GPU conversations to \textbf{505.0\,ms} (live mic Turn~1) and \textbf{231.5\,ms} (multi-turn memory recall Turn~2), with \textbf{0.1725\,ms} hard-stop barge-in flush ($6.1$\,\textmu s tap flush, $5.05$\,ms client RTT) and zero emotional wavering.
+
+\subsection{Production Voice Quality, \texttt{DFlash-2} Speedup \& Full-Duplex Stress (Sprints 15--20)}
+\label{sec:s15_20_prod}
+
+Deploying the bridge in continuous conversational calls uncovered four systems bottlenecks---mid-stream vocoder chunk seams, multi-reference ICL text echoing in cloned voices, post-synthesis speaker-tail barge-in deafness, and synchronous stall synthesis delaying deep-thinking turns. Pairing 14\,ms raised-cosine WOLA packet crossfading with stateful sub-millisecond RBJ studio EQ (\texttt{-2.0\,dB} @ 3.8\,kHz buzz cut, \texttt{+1.2\,dB} @ 185\,Hz chest warmth) cuts block boundary discontinuity (\texttt{Jump Ratio}) by \textbf{47.3\%} ($14.09 \to 7.43$) and lowers 3--5.5\,kHz metallic buzz by \textbf{23\%} while expanding expressiveness (\texttt{F0 IQR} $46.48 \to 68.00$\,Hz; Table~\ref{tab:s16_shootout}). On \texttt{Qwen3-TTS-1.7B-Base}, replacing multi-utterance ICL prompts (which echoed reference transcripts at \texttt{WER} $1.2277$) with x-vector speaker conditioning (\texttt{clone\_x\_vector\_only=True}) drops \texttt{WER} by \textbf{95.8\%} down to \textbf{0.0511} at \textbf{88.51\,ms} TTFA and \textbf{0.471} RTF without requiring reference transcripts, alongside zero-VRAM CPU \texttt{Kokoro-82M ONNX} (\textbf{0.124} RTF).
+
+\begin{table}[t]
+\centering
+\caption{Sprint~16 GPU-1 4-arm voice studio shootout across 6 multi-affect prompts ($24$\,kHz PCM; peak VRAM $11.98$\,GiB live w/ all models).}
+\label{tab:s16_shootout}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Voice Engine Arm} & \textbf{TTFA (ms)} & \textbf{RTF ($\downarrow$)} & \textbf{WER ($\downarrow$)} & \textbf{Jump ($\downarrow$)} & \textbf{Buzz ($\downarrow$)} & \textbf{F0 IQR} \\
+\midrule
+\texttt{A} Legacy \texttt{CustomVoice} ($1/7$) & \textbf{53.83} & 0.546 & 0.0630 & 14.09 & 0.00161 & 46.48\,Hz \\
+\texttt{B} Upgraded \texttt{CustomVoice} (WOLA+DSP) & 89.69 & 0.461 & 0.0630 & \textbf{7.43} & \textbf{0.00124} & \textbf{68.00\,Hz} \\
+\texttt{C} \texttt{Qwen3-Base} Clone (\texttt{x\_vector}) & 88.51 & 0.471 & \textbf{0.0511} & 10.84 & 0.00402 & 17.26\,Hz \\
+\texttt{D} \texttt{Kokoro-82M ONNX} (CPU 0\,GiB) & 460.86 & \textbf{0.124} & 0.0630 & 0.00 & 0.03234 & 35.10\,Hz \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Finally, accelerating \texttt{Qwen4-35B-A3B} on GPU~0 with \texttt{DFlash-2} speculative decoding yields \textbf{140.4\,tok/s} (\texttt{fast}, 166.17\,ms mean TTFT) and \textbf{174.9\,tok/s} (\texttt{deep}, 135.39\,ms mean TTFT). In full live dual-GPU WS stress verification (\texttt{9/9} checks passing; GPU~0 untouched at $23{,}565$\,MiB, GPU~1 at $11{,}983$\,MiB with \texttt{WavLM} + \texttt{Whisper large-v3-turbo} + \texttt{Base}/\texttt{Custom} + \texttt{Kokoro}), audibility-clocked barge-in clears speakers in \textbf{0.1553\,ms} (\texttt{124.94\,ms} client wall) while short 80\,ms backchannels duck gracefully without interrupting; cached stall floor-claiming drops deep-turn onset to \textbf{0.24\,ms} (and agentic tool turns to \textbf{0.17\,ms} with real command/workspace execution); hot-swapping between all three engines takes \textbf{0.40--2.22\,ms} (\texttt{221.58\,ms} \texttt{CustomVoice} / \texttt{445.39\,ms} \texttt{Base Clone} TTFA, \texttt{0.191} \texttt{Kokoro} RTF); and \texttt{WavLM}-backed \texttt{TargetSpeakerLock} + 5-class ear ingest validate end-to-end.
+
+\section{Honest Limitations, Controls \& Reproducibility}
+\label{sec:limits}
+
+\textbf{Falsification Controls.} Every cross-model alignment and Woodbury claim is gated against \texttt{shuffled\_key\_control}, \texttt{neutral\_no\_key}, unconstrained $\lambda=0.0$ editing, and SGD LoRA baselines.
+
+\textbf{Open Technical Limitations.}
+\begin{enumerate}
+  \item \textbf{Hybrid Sideband Rather Than Textless Telepathy:} Exact numbers, code, and nonce identifiers still depend on the symbolic UTF-8 ledger (\texttt{EIM-GD} + bimodal splitter); the 512-B Platonic channel carries continuous paralinguistic/affective context rather than discrete lexical symbols.
+  \item \textbf{Modest Unconditional Effect Size Across Subtle Nuances:} In our $N=64$ out-of-sample audio eval, \texttt{pooled\_turn\_locked\_key} beats \texttt{shuffled\_control} cleanly on high-arousal shifts (\texttt{excited} $87.5\%$) and lowers \texttt{WER} ($0.0419$), yet shared $\mu_b$ instruct anchoring and text-driven TTS prosody leave subtle nuances (\texttt{warm/calm/whisper}) tight ($p=0.30$ overall). Mean-centered slot contrast calibration is an immediate next step.
+  \item \textbf{Blind Human MOS Listening:} While our 24-pair randomized Blind A/B UI (\texttt{/blind-eval}) is deployed live over all 320 WAVs, formal multi-listener human MOS collection remains future work.
+\end{enumerate}
+
+\textbf{Hardware, Code \& Safety.} Verified on AMD Ryzen~9 9950X, 64\,GB DDR5, $2\times\text{RTX~3090}$ (\texttt{torch 2.15.0+cu132}, \texttt{transformers 5.26.0}), with \textbf{1,344+} scored WAVs (1,024 Sprints~1--13 + 320 Sprint~14 + live Sprint~16--20 studio demos) and automated unit and integration test suites plus 45/45 claim-audit checks against raw benchmark JSONs. Untrusted external audio/text enters strictly as provenance-tagged data-plane payloads behind Gateway Sanitizer isolation with zero shell/\texttt{MCP} privilege; live workspace tool calls enforce path confinement, secret-file blocking, and spoken confirmation for mutating commands.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

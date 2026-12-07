@@ -1,0 +1,228 @@
+{
+  "chart_path": "results/sprint10_13/whisper_ear_chart.pt",
+  "train_speakers": [
+    "vivian",
+    "ryan",
+    "serena"
+  ],
+  "test_speakers": [
+    "aiden",
+    "dylan"
+  ],
+  "whisper_ear_eval": {
+    "packet_bytes": 512,
+    "unseen_speaker_top1_acc": 1.0,
+    "personal_calibrated_top1_acc": 1.0,
+    "per_speaker_zero_shot_acc": {
+      "aiden": 1.0,
+      "dylan": 1.0
+    },
+    "per_speaker_calibrated_acc": {
+      "aiden": 1.0,
+      "dylan": 1.0
+    },
+    "sprint7_fft_baseline_acc": 0.4583333333333333,
+    "delta_vs_sprint7_fft": 0.5417,
+    "personal_delta_vs_sprint7_fft": 0.5417,
+    "mean_extract_ms": 201.924
+  },
+  "personal_calibration": {
+    "n_enrollment_per_speaker": 6,
+    "mean_fit_ms": 0.594,
+    "calibrated_top1_acc": 1.0
+  },
+  "rolling_asr_latency": {
+    "rolling_window_ms": 250.0,
+    "post_eot_latency_ms": 279.979,
+    "legacy_post_eot_latency_ms": 1500.0,
+    "latency_saved_ms": 1220.02,
+    "speedup_factor": 5.36,
+    "rolling_decode_steps": 4,
+    "ear_key_bytes": 512
+  },
+  "overlap_intent_24": {
+    "total_cases": 24,
+    "backchannel_cases": 8,
+    "hard_stop_cases": 8,
+    "mid_turn_steer_cases": 8,
+    "overall_accuracy": 1.0,
+    "backchannel_false_cuts": 0,
+    "backchannel_false_cut_rate": 0.0,
+    "per_class_accuracy": {
+      "backchannel": 1.0,
+      "hard_stop": 1.0,
+      "mid_turn_steer": 1.0
+    },
+    "mean_classify_ms": 0.0183,
+    "cases": [
+      {
+        "case_id": "ov_bc_00",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.2034
+      },
+      {
+        "case_id": "ov_bc_01",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0196
+      },
+      {
+        "case_id": "ov_bc_02",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0166
+      },
+      {
+        "case_id": "ov_bc_03",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0098
+      },
+      {
+        "case_id": "ov_bc_04",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.009
+      },
+      {
+        "case_id": "ov_bc_05",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0112
+      },
+      {
+        "case_id": "ov_bc_06",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0087
+      },
+      {
+        "case_id": "ov_bc_07",
+        "expected": "backchannel",
+        "predicted": "backchannel",
+        "correct": true,
+        "latency_ms": 0.0081
+      },
+      {
+        "case_id": "ov_hs_00",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0074
+      },
+      {
+        "case_id": "ov_hs_01",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0074
+      },
+      {
+        "case_id": "ov_hs_02",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0086
+      },
+      {
+        "case_id": "ov_hs_03",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0084
+      },
+      {
+        "case_id": "ov_hs_04",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0072
+      },
+      {
+        "case_id": "ov_hs_05",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.009
+      },
+      {
+        "case_id": "ov_hs_06",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0074
+      },
+      {
+        "case_id": "ov_hs_07",
+        "expected": "hard_stop",
+        "predicted": "hard_stop",
+        "correct": true,
+        "latency_ms": 0.0104
+      },
+      {
+        "case_id": "ov_ms_00",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0134
+      },
+      {
+        "case_id": "ov_ms_01",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0095
+      },
+      {
+        "case_id": "ov_ms_02",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0107
+      },
+      {
+        "case_id": "ov_ms_03",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0117
+      },
+      {
+        "case_id": "ov_ms_04",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0087
+      },
+      {
+        "case_id": "ov_ms_05",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0116
+      },
+      {
+        "case_id": "ov_ms_06",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0117
+      },
+      {
+        "case_id": "ov_ms_07",
+        "expected": "mid_turn_steer",
+        "predicted": "mid_turn_steer",
+        "correct": true,
+        "latency_ms": 0.0109
+      }
+    ]
+  }
+}

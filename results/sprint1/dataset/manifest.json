@@ -1,0 +1,340 @@
+[
+  {
+    "case_id": "if_nonce_01",
+    "category": "nonce_entities",
+    "user_question_text": "Can you confirm the booking code and gate PIN for Dr. Maren Kolvik?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_nonce_01_user.wav",
+    "brain_oral_text": "Your booking reference for Dr. Maren Kolvik is ZQ-749 and the gate code is 8142.",
+    "target_entities": [
+      "Dr. Maren Kolvik",
+      "ZQ-749",
+      "8142"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_nonce_02",
+    "category": "nonce_entities",
+    "user_question_text": "Can you confirm the booking code and gate PIN for Prof. Fustraik Natrat?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_nonce_02_user.wav",
+    "brain_oral_text": "Your booking reference for Prof. Fustraik Natrat is TN-979 and the gate code is 3480.",
+    "target_entities": [
+      "Prof. Fustraik Natrat",
+      "TN-979",
+      "3480"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_nonce_03",
+    "category": "nonce_entities",
+    "user_question_text": "Can you confirm the booking code and gate PIN for Capt. Vukmon Funvaim?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_nonce_03_user.wav",
+    "brain_oral_text": "Your booking reference for Capt. Vukmon Funvaim is BT-123 and the gate code is 4765.",
+    "target_entities": [
+      "Capt. Vukmon Funvaim",
+      "BT-123",
+      "4765"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_nonce_04",
+    "category": "nonce_entities",
+    "user_question_text": "Can you confirm the booking code and gate PIN for Mx. Lumklol Klerdrem?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_nonce_04_user.wav",
+    "brain_oral_text": "Your booking reference for Mx. Lumklol Klerdrem is DF-539 and the gate code is 2705.",
+    "target_entities": [
+      "Mx. Lumklol Klerdrem",
+      "DF-539",
+      "2705"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_nonce_05",
+    "category": "nonce_entities",
+    "user_question_text": "Can you confirm the booking code and gate PIN for Eng. Rookbrean Banbal?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_nonce_05_user.wav",
+    "brain_oral_text": "Your booking reference for Eng. Rookbrean Banbal is JF-585 and the gate code is 6340.",
+    "target_entities": [
+      "Eng. Rookbrean Banbal",
+      "JF-585",
+      "6340"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_num_01",
+    "category": "numeric_dates",
+    "user_question_text": "What is the latest quarterly balance and date on file?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_num_01_user.wav",
+    "brain_oral_text": "The quarterly balance rose 14.7 percent to 3,842 dollars as of November 19.",
+    "target_entities": [
+      "14.7",
+      "3,842",
+      "November 19"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_num_02",
+    "category": "numeric_dates",
+    "user_question_text": "Check invoice 3361 and tell me the adjusted total and due date.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_num_02_user.wav",
+    "brain_oral_text": "Invoice 3361 reflects a 32.2 percent discount, bringing the total to 6,217 dollars due by January 24.",
+    "target_entities": [
+      "3361",
+      "32.2",
+      "6,217",
+      "January 24"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_num_03",
+    "category": "numeric_dates",
+    "user_question_text": "Check invoice 8329 and tell me the adjusted total and due date.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_num_03_user.wav",
+    "brain_oral_text": "Invoice 8329 reflects a 45.1 percent discount, bringing the total to 2,710 dollars due by January 5.",
+    "target_entities": [
+      "8329",
+      "45.1",
+      "2,710",
+      "January 5"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_num_04",
+    "category": "numeric_dates",
+    "user_question_text": "Check invoice 6571 and tell me the adjusted total and due date.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_num_04_user.wav",
+    "brain_oral_text": "Invoice 6571 reflects a 31.4 percent discount, bringing the total to 3,523 dollars due by July 8.",
+    "target_entities": [
+      "6571",
+      "31.4",
+      "3,523",
+      "July 8"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_num_05",
+    "category": "numeric_dates",
+    "user_question_text": "Check invoice 4234 and tell me the adjusted total and due date.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_num_05_user.wav",
+    "brain_oral_text": "Invoice 4234 reflects a 34.2 percent discount, bringing the total to 3,605 dollars due by June 8.",
+    "target_entities": [
+      "4234",
+      "34.2",
+      "3,605",
+      "June 8"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_emo_01",
+    "category": "emotion_directives",
+    "user_question_text": "Could you share the good news about my application?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_emo_01_user.wav",
+    "brain_oral_text": "Wonderful news! Your Horizon Fellowship application was approved today with a 4,500 dollar stipend, and orientation begins on May 12.",
+    "target_entities": [
+      "Horizon Fellowship",
+      "4,500",
+      "May 12"
+    ],
+    "tone": "warm_happy",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_emo_02",
+    "category": "emotion_directives",
+    "user_question_text": "I am really stressed about missing the earlier shuttle.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_emo_02_user.wav",
+    "brain_oral_text": "Take a slow breath\u2014you are completely fine. Shuttle B-19 leaves every twenty minutes, and your seat is held until 6:40 this evening.",
+    "target_entities": [
+      "B-19",
+      "6:40"
+    ],
+    "tone": "empathetic_calm",
+    "rate": "slow",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_emo_03",
+    "category": "emotion_directives",
+    "user_question_text": "Is there anything critical on the server monitor right now?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_emo_03_user.wav",
+    "brain_oral_text": "Heads up immediately! Node Delta-9 crossed 94.6 percent memory pressure, so trigger failover cluster 302 right away!",
+    "target_entities": [
+      "Delta-9",
+      "94.6",
+      "302"
+    ],
+    "tone": "urgent_alert",
+    "rate": "fast",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_emo_04",
+    "category": "emotion_directives",
+    "user_question_text": "Why did the acoustic readings shift between those two chambers?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_emo_04_user.wav",
+    "brain_oral_text": "That is an intriguing pattern\u2014notice how Chamber 4 absorbs 18.5 percent more bass energy above 320 hertz than the cedar annex.",
+    "target_entities": [
+      "Chamber 4",
+      "18.5",
+      "320"
+    ],
+    "tone": "curious_thoughtful",
+    "rate": "normal",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_emo_05",
+    "category": "emotion_directives",
+    "user_question_text": "What is the final compliance decision for audit cycle seven?",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_emo_05_user.wav",
+    "brain_oral_text": "Please record this carefully for Audit Cycle 7: clearance remains suspended until signature code 6814 is verified by Tuesday.",
+    "target_entities": [
+      "Audit Cycle 7",
+      "6814",
+      "Tuesday"
+    ],
+    "tone": "serious_measured",
+    "rate": "slow",
+    "barge_in_at_s": null,
+    "barge_in_wav_path": null,
+    "expected_resumption_suffix": null
+  },
+  {
+    "case_id": "if_barge_01",
+    "category": "barge_in_resumption",
+    "user_question_text": "Walk me through itinerary 129 and its check-in details.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_barge_01_user.wav",
+    "brain_oral_text": "For itinerary 129, first verify your passport at kiosk 3, then proceed directly to gate C-14 at 8:25 before the desk closes.",
+    "target_entities": [
+      "129",
+      "gate C-14 at 8:25"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": 1.6,
+    "barge_in_wav_path": "results/sprint1/dataset/prompts/if_barge_01_barge.wav",
+    "expected_resumption_suffix": "gate C-14 at 8:25 before the desk closes."
+  },
+  {
+    "case_id": "if_barge_02",
+    "category": "barge_in_resumption",
+    "user_question_text": "Walk me through itinerary 339 and its check-in details.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_barge_02_user.wav",
+    "brain_oral_text": "For itinerary 339, first verify your passport at kiosk 4, then proceed directly to transfer PIN 4927 before the desk closes.",
+    "target_entities": [
+      "339",
+      "transfer PIN 4927"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": 1.6,
+    "barge_in_wav_path": "results/sprint1/dataset/prompts/if_barge_02_barge.wav",
+    "expected_resumption_suffix": "transfer PIN 4927 before the desk closes."
+  },
+  {
+    "case_id": "if_barge_03",
+    "category": "barge_in_resumption",
+    "user_question_text": "Walk me through itinerary 589 and its check-in details.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_barge_03_user.wav",
+    "brain_oral_text": "For itinerary 589, first verify your passport at kiosk 5, then proceed directly to final fee of 218 dollars before the desk closes.",
+    "target_entities": [
+      "589",
+      "final fee of 218 dollars"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": 1.6,
+    "barge_in_wav_path": "results/sprint1/dataset/prompts/if_barge_03_barge.wav",
+    "expected_resumption_suffix": "final fee of 218 dollars before the desk closes."
+  },
+  {
+    "case_id": "if_barge_04",
+    "category": "barge_in_resumption",
+    "user_question_text": "Walk me through itinerary 512 and its check-in details.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_barge_04_user.wav",
+    "brain_oral_text": "For itinerary 512, first verify your passport at kiosk 6, then proceed directly to 742 Evergreen Terrace before the desk closes.",
+    "target_entities": [
+      "512",
+      "742 Evergreen Terrace"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": 1.6,
+    "barge_in_wav_path": "results/sprint1/dataset/prompts/if_barge_04_barge.wav",
+    "expected_resumption_suffix": "742 Evergreen Terrace before the desk closes."
+  },
+  {
+    "case_id": "if_barge_05",
+    "category": "barge_in_resumption",
+    "user_question_text": "Walk me through itinerary 738 and its check-in details.",
+    "user_wav_path": "results/sprint1/dataset/prompts/if_barge_05_user.wav",
+    "brain_oral_text": "For itinerary 738, first verify your passport at kiosk 7, then proceed directly to confirmation code RT-518 before the desk closes.",
+    "target_entities": [
+      "738",
+      "confirmation code RT-518"
+    ],
+    "tone": "neutral_clear",
+    "rate": "normal",
+    "barge_in_at_s": 1.6,
+    "barge_in_wav_path": "results/sprint1/dataset/prompts/if_barge_05_barge.wav",
+    "expected_resumption_suffix": "confirmation code RT-518 before the desk closes."
+  }
+]

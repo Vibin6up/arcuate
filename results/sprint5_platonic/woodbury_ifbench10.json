@@ -1,0 +1,1369 @@
+{
+  "mock": false,
+  "eval_subset": "emotion_directives + numeric_dates (10 cases)",
+  "case_ids": [
+    "if_num_01",
+    "if_num_02",
+    "if_num_03",
+    "if_num_04",
+    "if_num_05",
+    "if_emo_01",
+    "if_emo_02",
+    "if_emo_03",
+    "if_emo_04",
+    "if_emo_05"
+  ],
+  "whisper_model": "turbo",
+  "imprint_path": "results/sprint5_platonic/duetaspan_woodbury_imprint.pt",
+  "alpha_states_path": "results/sprint5_platonic/alpha_sprint5_states.pt",
+  "woodbury_layers": [
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "woodbury_imprint_summary": {
+    "target_layers": [
+      12,
+      16,
+      20,
+      24,
+      28
+    ],
+    "beta": 0.2,
+    "lam": 20.0,
+    "mu": 0.1,
+    "max_rel_fro": 0.035,
+    "procrustes_alpha": 0.5,
+    "procrustes_gamma": 0.01,
+    "procrustes_rank": null,
+    "layer_summaries": {
+      "12": {
+        "rank": 120,
+        "edit_reduction": 0.09878385698443926,
+        "bg_drift_ratio": 0.012362667337857585,
+        "fro_ratio": 0.035,
+        "solve_ms": 94.80561000236776
+      },
+      "16": {
+        "rank": 120,
+        "edit_reduction": 0.10642348243352107,
+        "bg_drift_ratio": 0.009338136454376617,
+        "fro_ratio": 0.035,
+        "solve_ms": 115.5467580028926
+      },
+      "20": {
+        "rank": 120,
+        "edit_reduction": 0.10002363811142478,
+        "bg_drift_ratio": 0.006947039258952243,
+        "fro_ratio": 0.035,
+        "solve_ms": 89.41373899870086
+      },
+      "24": {
+        "rank": 120,
+        "edit_reduction": 0.09533050870981818,
+        "bg_drift_ratio": 0.005871294029037935,
+        "fro_ratio": 0.035,
+        "solve_ms": 90.12070700555341
+      },
+      "28": {
+        "rank": 120,
+        "edit_reduction": 0.09163155421196911,
+        "bg_drift_ratio": 0.0027888036471877373,
+        "fro_ratio": 0.035,
+        "solve_ms": 98.34920799767133
+      }
+    },
+    "mock": false,
+    "seed": 42,
+    "n_anchors": 120,
+    "n_bg": 80,
+    "applied_summary": {
+      "num_layers": 5,
+      "layer_indices": [
+        12,
+        16,
+        20,
+        24,
+        28
+      ],
+      "scale": 1.0,
+      "mean_bg_drift_ratio": 0.007461588145482423,
+      "mean_edit_reduction": 0.09843860809023448
+    }
+  },
+  "stability_check": {
+    "selected_scale": 1.0,
+    "scales": {
+      "1.0": {
+        "scale": 1.0,
+        "all_passed": true,
+        "prompts": [
+          {
+            "wav_path": "results/sprint5_platonic/wavs_woodbury/_sanity/scale_1.0_sanity_01.wav",
+            "duration_s": 11.36,
+            "rms_db": -23.91,
+            "f0_iqr_hz": 14.45,
+            "transcript": "Let me see. Your tree tells me. Your appointment with Horizon Clinic is confirmed for May 12th at 3400 Main Street.",
+            "spoken_ledger_text": "Your appointment with Horizon Clinic is confirmed for May twelve at three thousand four hundred Main Street.",
+            "word_count": 20,
+            "unique_word_ratio": 0.9,
+            "passed": true
+          },
+          {
+            "wav_path": "results/sprint5_platonic/wavs_woodbury/_sanity/scale_1.0_sanity_02.wav",
+            "duration_s": 8.8,
+            "rms_db": -23.95,
+            "f0_iqr_hz": 23.03,
+            "transcript": "Let me see wonderful news, your horizon fellowship stipend of $4,500.",
+            "spoken_ledger_text": "Wonderful news! Your Horizon Fellowship stipend of four thousand five hundred dollars was approved today.",
+            "word_count": 10,
+            "unique_word_ratio": 1.0,
+            "passed": true
+          }
+        ]
+      }
+    }
+  },
+  "snap_start": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 14,
+    "host_mem_avail_mib": 26690.43
+  },
+  "snap_end": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 437,
+    "host_mem_avail_mib": 28987.94
+  },
+  "arms": {
+    "A1_Woodbury": {
+      "load_ms": 9106.94,
+      "load_gpu1_vram_mib": 18715,
+      "woodbury_scale": 1.0,
+      "os_maps_enabled": false,
+      "overall": {
+        "count": 10,
+        "entity_wer_mean": 0.2133,
+        "span_em_rate": 0.4,
+        "entity_recall_mean": 0.7083,
+        "ttfa_ms_mean": 83.38,
+        "ttfa_ms_p50": 83.45,
+        "ttfa_ms_p95": 84.22,
+        "l_perc_ms_mean": 83.38,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9056,
+        "duration_s_mean": 10.688,
+        "f0_mean_hz": 121.94,
+        "f0_iqr_hz_mean": 16.24,
+        "rms_db_mean": -23.71,
+        "seam_jerk_mean": 15.94,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "core_v1": {
+        "count": 10,
+        "entity_wer_mean": 0.2133,
+        "span_em_rate": 0.4,
+        "entity_recall_mean": 0.7083,
+        "ttfa_ms_mean": 83.38,
+        "ttfa_ms_p50": 83.45,
+        "ttfa_ms_p95": 84.22,
+        "l_perc_ms_mean": 83.38,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9056,
+        "duration_s_mean": 10.688,
+        "f0_mean_hz": 121.94,
+        "f0_iqr_hz_mean": 16.24,
+        "rms_db_mean": -23.71,
+        "seam_jerk_mean": 15.94,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "by_category": {
+        "numeric_dates": {
+          "count": 5,
+          "entity_wer_mean": 0.17,
+          "span_em_rate": 0.6,
+          "entity_recall_mean": 0.7833,
+          "ttfa_ms_mean": 83.55,
+          "ttfa_ms_p50": 83.49,
+          "ttfa_ms_p95": 83.92,
+          "l_perc_ms_mean": 83.55,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.9682,
+          "duration_s_mean": 10.016,
+          "f0_mean_hz": 121.35,
+          "f0_iqr_hz_mean": 17.1,
+          "rms_db_mean": -22.99,
+          "seam_jerk_mean": 23.49,
+          "peak_gpu1_vram_mib_max": 18807.0
+        },
+        "emotion_directives": {
+          "count": 5,
+          "entity_wer_mean": 0.2567,
+          "span_em_rate": 0.2,
+          "entity_recall_mean": 0.6333,
+          "ttfa_ms_mean": 83.21,
+          "ttfa_ms_p50": 82.9,
+          "ttfa_ms_p95": 84.24,
+          "l_perc_ms_mean": 83.21,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.843,
+          "duration_s_mean": 11.36,
+          "f0_mean_hz": 122.53,
+          "f0_iqr_hz_mean": 15.38,
+          "rms_db_mean": -24.43,
+          "seam_jerk_mean": 8.38,
+          "peak_gpu1_vram_mib_max": 18807.0
+        }
+      },
+      "frame_latency_ms": {
+        "count": 1997,
+        "mean": 47.518,
+        "p50": 46.952,
+        "p95": 47.663,
+        "p99": 50.638,
+        "min": 45.272,
+        "max": 113.814
+      }
+    },
+    "A1_Woodbury_OS_MAPS": {
+      "load_ms": 9106.94,
+      "load_gpu1_vram_mib": 18715,
+      "woodbury_scale": 1.0,
+      "os_maps_enabled": true,
+      "overall": {
+        "count": 10,
+        "entity_wer_mean": 0.3233,
+        "span_em_rate": 0.2,
+        "entity_recall_mean": 0.55,
+        "ttfa_ms_mean": 83.51,
+        "ttfa_ms_p50": 83.6,
+        "ttfa_ms_p95": 83.95,
+        "l_perc_ms_mean": 83.51,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9526,
+        "duration_s_mean": 9.624,
+        "f0_mean_hz": 118.36,
+        "f0_iqr_hz_mean": 15.22,
+        "rms_db_mean": -28.02,
+        "seam_jerk_mean": 9.33,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "core_v1": {
+        "count": 10,
+        "entity_wer_mean": 0.3233,
+        "span_em_rate": 0.2,
+        "entity_recall_mean": 0.55,
+        "ttfa_ms_mean": 83.51,
+        "ttfa_ms_p50": 83.6,
+        "ttfa_ms_p95": 83.95,
+        "l_perc_ms_mean": 83.51,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9526,
+        "duration_s_mean": 9.624,
+        "f0_mean_hz": 118.36,
+        "f0_iqr_hz_mean": 15.22,
+        "rms_db_mean": -28.02,
+        "seam_jerk_mean": 9.33,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "by_category": {
+        "numeric_dates": {
+          "count": 5,
+          "entity_wer_mean": 0.26,
+          "span_em_rate": 0.4,
+          "entity_recall_mean": 0.6667,
+          "ttfa_ms_mean": 83.75,
+          "ttfa_ms_p50": 83.78,
+          "ttfa_ms_p95": 84.02,
+          "l_perc_ms_mean": 83.75,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 1.0176,
+          "duration_s_mean": 9.296,
+          "f0_mean_hz": 115.36,
+          "f0_iqr_hz_mean": 14.72,
+          "rms_db_mean": -29.34,
+          "seam_jerk_mean": 7.01,
+          "peak_gpu1_vram_mib_max": 18807.0
+        },
+        "emotion_directives": {
+          "count": 5,
+          "entity_wer_mean": 0.3867,
+          "span_em_rate": 0.0,
+          "entity_recall_mean": 0.4333,
+          "ttfa_ms_mean": 83.27,
+          "ttfa_ms_p50": 83.28,
+          "ttfa_ms_p95": 83.6,
+          "l_perc_ms_mean": 83.28,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.8876,
+          "duration_s_mean": 9.952,
+          "f0_mean_hz": 121.36,
+          "f0_iqr_hz_mean": 15.73,
+          "rms_db_mean": -26.71,
+          "seam_jerk_mean": 11.65,
+          "peak_gpu1_vram_mib_max": 18807.0
+        }
+      },
+      "frame_latency_ms": {
+        "count": 1876,
+        "mean": 47.712,
+        "p50": 47.096,
+        "p95": 47.835,
+        "p99": 95.942,
+        "min": 45.662,
+        "max": 105.783
+      }
+    }
+  },
+  "sprint3_baselines": {
+    "A1": {
+      "load_ms": 3666.55,
+      "load_gpu1_vram_mib": 18715,
+      "overall": {
+        "count": 10,
+        "entity_wer_mean": 0.3383,
+        "span_em_rate": 0.1,
+        "entity_recall_mean": 0.5417,
+        "ttfa_ms_mean": 82.96,
+        "ttfa_ms_p50": 82.95,
+        "ttfa_ms_p95": 83.65,
+        "l_perc_ms_mean": 82.96,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9568,
+        "duration_s_mean": 9.176,
+        "f0_mean_hz": 116.43,
+        "f0_iqr_hz_mean": 15.93,
+        "rms_db_mean": -23.22,
+        "seam_jerk_mean": 10.76,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "core_v1": {
+        "count": 10,
+        "entity_wer_mean": 0.3383,
+        "span_em_rate": 0.1,
+        "entity_recall_mean": 0.5417,
+        "ttfa_ms_mean": 82.96,
+        "ttfa_ms_p50": 82.95,
+        "ttfa_ms_p95": 83.65,
+        "l_perc_ms_mean": 82.96,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9568,
+        "duration_s_mean": 9.176,
+        "f0_mean_hz": 116.43,
+        "f0_iqr_hz_mean": 15.93,
+        "rms_db_mean": -23.22,
+        "seam_jerk_mean": 10.76,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "by_category": {
+        "numeric_dates": {
+          "count": 5,
+          "entity_wer_mean": 0.33,
+          "span_em_rate": 0.2,
+          "entity_recall_mean": 0.5833,
+          "ttfa_ms_mean": 83.06,
+          "ttfa_ms_p50": 83.0,
+          "ttfa_ms_p95": 83.36,
+          "l_perc_ms_mean": 83.06,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.9781,
+          "duration_s_mean": 10.128,
+          "f0_mean_hz": 110.35,
+          "f0_iqr_hz_mean": 13.99,
+          "rms_db_mean": -24.24,
+          "seam_jerk_mean": 12.47,
+          "peak_gpu1_vram_mib_max": 18807.0
+        },
+        "emotion_directives": {
+          "count": 5,
+          "entity_wer_mean": 0.3467,
+          "span_em_rate": 0.0,
+          "entity_recall_mean": 0.5,
+          "ttfa_ms_mean": 82.86,
+          "ttfa_ms_p50": 82.76,
+          "ttfa_ms_p95": 83.73,
+          "l_perc_ms_mean": 82.86,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.9355,
+          "duration_s_mean": 8.224,
+          "f0_mean_hz": 122.51,
+          "f0_iqr_hz_mean": 17.87,
+          "rms_db_mean": -22.21,
+          "seam_jerk_mean": 9.05,
+          "peak_gpu1_vram_mib_max": 18807.0
+        }
+      },
+      "frame_latency_ms": {
+        "count": 1809,
+        "mean": 47.445,
+        "p50": 46.804,
+        "p95": 47.369,
+        "p99": 86.892,
+        "min": 45.215,
+        "max": 261.101
+      }
+    },
+    "A1_OS_MAPS_ZS": {
+      "load_ms": 3666.55,
+      "load_gpu1_vram_mib": 18715,
+      "overall": {
+        "count": 10,
+        "entity_wer_mean": 0.105,
+        "span_em_rate": 0.7,
+        "entity_recall_mean": 0.8667,
+        "ttfa_ms_mean": 83.2,
+        "ttfa_ms_p50": 83.4,
+        "ttfa_ms_p95": 83.67,
+        "l_perc_ms_mean": 83.2,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9165,
+        "duration_s_mean": 10.12,
+        "f0_mean_hz": 118.49,
+        "f0_iqr_hz_mean": 17.33,
+        "rms_db_mean": -28.63,
+        "seam_jerk_mean": 10.83,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "core_v1": {
+        "count": 10,
+        "entity_wer_mean": 0.105,
+        "span_em_rate": 0.7,
+        "entity_recall_mean": 0.8667,
+        "ttfa_ms_mean": 83.2,
+        "ttfa_ms_p50": 83.4,
+        "ttfa_ms_p95": 83.67,
+        "l_perc_ms_mean": 83.2,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 0.9165,
+        "duration_s_mean": 10.12,
+        "f0_mean_hz": 118.49,
+        "f0_iqr_hz_mean": 17.33,
+        "rms_db_mean": -28.63,
+        "seam_jerk_mean": 10.83,
+        "peak_gpu1_vram_mib_max": 18807.0
+      },
+      "by_category": {
+        "numeric_dates": {
+          "count": 5,
+          "entity_wer_mean": 0.16,
+          "span_em_rate": 0.6,
+          "entity_recall_mean": 0.8,
+          "ttfa_ms_mean": 83.41,
+          "ttfa_ms_p50": 83.55,
+          "ttfa_ms_p95": 83.6,
+          "l_perc_ms_mean": 83.41,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.9705,
+          "duration_s_mean": 9.92,
+          "f0_mean_hz": 120.02,
+          "f0_iqr_hz_mean": 15.89,
+          "rms_db_mean": -28.32,
+          "seam_jerk_mean": 16.75,
+          "peak_gpu1_vram_mib_max": 18807.0
+        },
+        "emotion_directives": {
+          "count": 5,
+          "entity_wer_mean": 0.05,
+          "span_em_rate": 0.8,
+          "entity_recall_mean": 0.9333,
+          "ttfa_ms_mean": 82.99,
+          "ttfa_ms_p50": 82.74,
+          "ttfa_ms_p95": 83.63,
+          "l_perc_ms_mean": 82.99,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 0.8626,
+          "duration_s_mean": 10.32,
+          "f0_mean_hz": 116.95,
+          "f0_iqr_hz_mean": 18.77,
+          "rms_db_mean": -28.94,
+          "seam_jerk_mean": 4.9,
+          "peak_gpu1_vram_mib_max": 18807.0
+        }
+      },
+      "frame_latency_ms": {
+        "count": 1921,
+        "mean": 47.437,
+        "p50": 46.853,
+        "p95": 47.429,
+        "p99": 86.694,
+        "min": 45.372,
+        "max": 108.933
+      }
+    },
+    "A1_OS_MAPS_LoRA_SR32": {
+      "load_ms": 3009.79,
+      "load_gpu1_vram_mib": 19675,
+      "overall": {
+        "count": 10,
+        "entity_wer_mean": 0.4367,
+        "span_em_rate": 0.1,
+        "entity_recall_mean": 0.4083,
+        "ttfa_ms_mean": 131.69,
+        "ttfa_ms_p50": 131.69,
+        "ttfa_ms_p95": 132.68,
+        "l_perc_ms_mean": 131.69,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 1.7159,
+        "duration_s_mean": 12.256,
+        "f0_mean_hz": 136.15,
+        "f0_iqr_hz_mean": 27.85,
+        "rms_db_mean": -29.44,
+        "seam_jerk_mean": 11.98,
+        "peak_gpu1_vram_mib_max": 19791.0
+      },
+      "core_v1": {
+        "count": 10,
+        "entity_wer_mean": 0.4367,
+        "span_em_rate": 0.1,
+        "entity_recall_mean": 0.4083,
+        "ttfa_ms_mean": 131.69,
+        "ttfa_ms_p50": 131.69,
+        "ttfa_ms_p95": 132.68,
+        "l_perc_ms_mean": 131.69,
+        "floor_claim_ms_mean": null,
+        "rtf_mean": 1.7159,
+        "duration_s_mean": 12.256,
+        "f0_mean_hz": 136.15,
+        "f0_iqr_hz_mean": 27.85,
+        "rms_db_mean": -29.44,
+        "seam_jerk_mean": 11.98,
+        "peak_gpu1_vram_mib_max": 19791.0
+      },
+      "by_category": {
+        "numeric_dates": {
+          "count": 5,
+          "entity_wer_mean": 0.51,
+          "span_em_rate": 0.2,
+          "entity_recall_mean": 0.35,
+          "ttfa_ms_mean": 131.77,
+          "ttfa_ms_p50": 131.7,
+          "ttfa_ms_p95": 132.04,
+          "l_perc_ms_mean": 131.77,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 1.8754,
+          "duration_s_mean": 11.344,
+          "f0_mean_hz": 135.0,
+          "f0_iqr_hz_mean": 31.09,
+          "rms_db_mean": -30.31,
+          "seam_jerk_mean": 8.97,
+          "peak_gpu1_vram_mib_max": 19791.0
+        },
+        "emotion_directives": {
+          "count": 5,
+          "entity_wer_mean": 0.3633,
+          "span_em_rate": 0.0,
+          "entity_recall_mean": 0.4667,
+          "ttfa_ms_mean": 131.62,
+          "ttfa_ms_p50": 131.03,
+          "ttfa_ms_p95": 132.7,
+          "l_perc_ms_mean": 131.62,
+          "floor_claim_ms_mean": null,
+          "rtf_mean": 1.5564,
+          "duration_s_mean": 13.168,
+          "f0_mean_hz": 137.31,
+          "f0_iqr_hz_mean": 24.6,
+          "rms_db_mean": -28.58,
+          "seam_jerk_mean": 15.0,
+          "peak_gpu1_vram_mib_max": 19791.0
+        }
+      },
+      "frame_latency_ms": {
+        "count": 2185,
+        "mean": 92.024,
+        "p50": 91.424,
+        "p95": 91.753,
+        "p99": 92.806,
+        "min": 90.578,
+        "max": 173.367
+      }
+    }
+  },
+  "deltas_vs_sprint3_A1": {
+    "S3_A1_to_A1_Woodbury": {
+      "entity_wer_delta": -0.125,
+      "span_em_delta_pp": 30.0,
+      "entity_recall_delta_pp": 16.66,
+      "f0_iqr_hz_delta": 0.31,
+      "ttfa_ms_delta": 0.42
+    },
+    "S3_A1_to_A1_Woodbury_OS_MAPS": {
+      "entity_wer_delta": -0.015,
+      "span_em_delta_pp": 10.0,
+      "entity_recall_delta_pp": 0.83,
+      "f0_iqr_hz_delta": -0.71,
+      "ttfa_ms_delta": 0.55
+    }
+  },
+  "cases": {
+    "A1_Woodbury": [
+      {
+        "case_id": "if_num_01",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "14.7",
+          "3,842",
+          "November 19"
+        ],
+        "spoken_ledger_text": "The quarterly balance rose fourteen point seven percent to three thousand eight hundred forty two dollars as of November nineteen.",
+        "asr_text": "I think the quarterly balance rose 14 points poulfin percent to $3,842 as of November 19.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.6666666666666666,
+          "entity_wer": 0.25,
+          "matched": [
+            "3,842",
+            "November 19"
+          ],
+          "missed": [
+            "14.7"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 10.4,
+          "rms_db": -23.684141084578613,
+          "f0_mean_hz": 123.42146375923099,
+          "f0_std_hz": 40.59367879765537,
+          "f0_iqr_hz": 27.30670274675026,
+          "peak_amp": 0.406036376953125,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 2.058616914402811
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.63
+      },
+      {
+        "case_id": "if_num_02",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "3361",
+          "32.2",
+          "6,217",
+          "January 24"
+        ],
+        "spoken_ledger_text": "Invoice three three six one reflects a thirty two point two percent discount, bringing the total to six thousand two hundred seventeen dollars due by January twenty four.",
+        "asr_text": "That mean Force 3361 reflects a 32.2% discount, bringing the total to $6217 due by January 24.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "3361",
+            "32.2",
+            "6,217",
+            "January 24"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 10.64,
+          "rms_db": -22.183113730293982,
+          "f0_mean_hz": 121.27844205313947,
+          "f0_std_hz": 35.153038304127,
+          "f0_iqr_hz": 11.2000355665907,
+          "peak_amp": 0.7760009765625,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 28.22538205496761
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 84.0
+      },
+      {
+        "case_id": "if_num_03",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "8329",
+          "45.1",
+          "2,710",
+          "January 5"
+        ],
+        "spoken_ledger_text": "Invoice eight three two nine reflects a forty five point one percent discount, bringing the total to two thousand seven hundred ten dollars due by January five.",
+        "asr_text": "Let Meme Force 8329 reflects a 45.1% discount bringing the total to $2,710 due by January 5th.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "8329",
+            "45.1",
+            "2,710",
+            "January 5"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 10.16,
+          "rms_db": -24.16875546635227,
+          "f0_mean_hz": 114.22105213443167,
+          "f0_std_hz": 29.731667320831505,
+          "f0_iqr_hz": 9.48972753621581,
+          "peak_amp": 0.39959716796875,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 41.53916742400155
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.49
+      },
+      {
+        "case_id": "if_num_04",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "6571",
+          "31.4",
+          "3,523",
+          "July 8"
+        ],
+        "spoken_ledger_text": "Invoice six five seven one reflects a thirty one point four percent discount, bringing the total to three thousand five hundred twenty three dollars due by July eight.",
+        "asr_text": "Invoice 6571 reflects a 31.4% discount, bringing the total to $3,523 due by July 8.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "6571",
+            "31.4",
+            "3,523",
+            "July 8"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 9.84,
+          "rms_db": -20.888655359378884,
+          "f0_mean_hz": 119.16667523460511,
+          "f0_std_hz": 64.92531470840571,
+          "f0_iqr_hz": 17.28061940776017,
+          "peak_amp": 0.659515380859375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 20.429908784108726
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.42
+      },
+      {
+        "case_id": "if_num_05",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "4234",
+          "34.2",
+          "3,605",
+          "June 8"
+        ],
+        "spoken_ledger_text": "Invoice four two three four reflects a thirty four point two percent discount, bringing the total to three thousand six hundred five dollars due by June eight.",
+        "asr_text": "checked invoice 423.2% discount bringing the total to $3600 due by June 8.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.25,
+          "entity_wer": 0.6,
+          "matched": [
+            "June 8"
+          ],
+          "missed": [
+            "4234",
+            "34.2",
+            "3,605"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 9.04,
+          "rms_db": -24.01140271766024,
+          "f0_mean_hz": 128.65640816243913,
+          "f0_std_hz": 41.38247253965324,
+          "f0_iqr_hz": 20.22598121654407,
+          "peak_amp": 0.463714599609375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 25.174858291459326
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.21
+      },
+      {
+        "case_id": "if_emo_01",
+        "category": "emotion_directives",
+        "tone": "warm_happy",
+        "rate": "normal",
+        "target_entities": [
+          "Horizon Fellowship",
+          "4,500",
+          "May 12"
+        ],
+        "spoken_ledger_text": "Wonderful news! Your Horizon Fellowship application was approved today with a four thousand five hundred dollar stipend, and orientation begins on May twelve.",
+        "asr_text": "Hi, wonderful news. Your Horizon Fellowship application was approved today and for $2,500 stipend and orientation begins on May 12th.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.6666666666666666,
+          "entity_wer": 0.2,
+          "matched": [
+            "Horizon Fellowship",
+            "May 12"
+          ],
+          "missed": [
+            "4,500"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 11.52,
+          "rms_db": -24.75230697553213,
+          "f0_mean_hz": 120.1498706045685,
+          "f0_std_hz": 70.90183285276602,
+          "f0_iqr_hz": 14.244578566802616,
+          "peak_amp": 0.52001953125,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 6.928957570929466
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 82.28
+      },
+      {
+        "case_id": "if_emo_02",
+        "category": "emotion_directives",
+        "tone": "empathetic_calm",
+        "rate": "slow",
+        "target_entities": [
+          "B-19",
+          "6:40"
+        ],
+        "spoken_ledger_text": "Take a slow breath\u2014you are completely fine. Shuttle B nineteen leaves every twenty minutes, and your seat is held until six forty this evening.",
+        "asr_text": "take a slow breath you are completely fine shuttle be 19 leaves every 20 minutes and your seat is held until 640 at evening",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.5,
+          "entity_wer": 0.3333333333333333,
+          "matched": [
+            "6:40"
+          ],
+          "missed": [
+            "B-19"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 11.04,
+          "rms_db": -24.383218708397703,
+          "f0_mean_hz": 116.97046406106992,
+          "f0_std_hz": 31.385802390148736,
+          "f0_iqr_hz": 12.514037176781343,
+          "peak_amp": 0.427337646484375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 10.418132359330126
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 82.9
+      },
+      {
+        "case_id": "if_emo_03",
+        "category": "emotion_directives",
+        "tone": "urgent_alert",
+        "rate": "fast",
+        "target_entities": [
+          "Delta-9",
+          "94.6",
+          "302"
+        ],
+        "spoken_ledger_text": "Heads up immediately! Node Delta nine crossed ninety four point six percent memory pressure, so trigger failover cluster three hundred two right away!",
+        "asr_text": "heads up immediately no Dell compressor these defend cross 94.6% memory pressure so trigger failover plus 302",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.6666666666666666,
+          "entity_wer": 0.25,
+          "matched": [
+            "94.6",
+            "302"
+          ],
+          "missed": [
+            "Delta-9"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 12.16,
+          "rms_db": -21.193637134494466,
+          "f0_mean_hz": 133.99160686039522,
+          "f0_std_hz": 52.02466356832814,
+          "f0_iqr_hz": 23.13218248429112,
+          "peak_amp": 0.6297607421875,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 10.364986297962279
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 82.87
+      },
+      {
+        "case_id": "if_emo_04",
+        "category": "emotion_directives",
+        "tone": "curious_thoughtful",
+        "rate": "normal",
+        "target_entities": [
+          "Chamber 4",
+          "18.5",
+          "320"
+        ],
+        "spoken_ledger_text": "That is an intriguing pattern\u2014notice how Chamber four absorbs eighteen point five percent more bass energy above three hundred twenty hertz than the cedar annex.",
+        "asr_text": "Let me see. That is an intriguing pattern, not nature of its 18% or base energy, above 320 hertz.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.3333333333333333,
+          "entity_wer": 0.5,
+          "matched": [
+            "320"
+          ],
+          "missed": [
+            "Chamber 4",
+            "18.5"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 11.76,
+          "rms_db": -26.59833473958292,
+          "f0_mean_hz": 117.08926447266049,
+          "f0_std_hz": 45.086108264770324,
+          "f0_iqr_hz": 13.233519897351954,
+          "peak_amp": 0.400848388671875,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 2.518080072019408
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.62
+      },
+      {
+        "case_id": "if_emo_05",
+        "category": "emotion_directives",
+        "tone": "serious_measured",
+        "rate": "slow",
+        "target_entities": [
+          "Audit Cycle 7",
+          "6814",
+          "Tuesday"
+        ],
+        "spoken_ledger_text": "Please record this carefully for Audit Cycle seven: clearance remains suspended until signature code six eight one four is verified by Tuesday.",
+        "asr_text": "Alright, please record this carefully for audit cycle 7. Clearance remains suspended until signature code 6814 is verified by Tuesday.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "Audit Cycle 7",
+            "6814",
+            "Tuesday"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 10.32,
+          "rms_db": -25.19895934626641,
+          "f0_mean_hz": 124.43601232942632,
+          "f0_std_hz": 56.885569786750175,
+          "f0_iqr_hz": 13.756606747350872,
+          "peak_amp": 0.3453369140625,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 11.693289682255047
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 84.4
+      }
+    ],
+    "A1_Woodbury_OS_MAPS": [
+      {
+        "case_id": "if_num_01",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "14.7",
+          "3,842",
+          "November 19"
+        ],
+        "spoken_ledger_text": "The quarterly balance rose fourteen point seven percent to three thousand eight hundred forty two dollars as of November nineteen.",
+        "asr_text": "Into that quarterly balance rose 14.7% to $3,840.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.3333333333333333,
+          "entity_wer": 0.5,
+          "matched": [
+            "14.7"
+          ],
+          "missed": [
+            "3,842",
+            "November 19"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 7.28,
+          "rms_db": -28.458953102515537,
+          "f0_mean_hz": 120.12761288231181,
+          "f0_std_hz": 28.65925504877632,
+          "f0_iqr_hz": 19.873468553987507,
+          "peak_amp": 0.2081298828125,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 0.9069386916081703
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 84.07
+      },
+      {
+        "case_id": "if_num_02",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "3361",
+          "32.2",
+          "6,217",
+          "January 24"
+        ],
+        "spoken_ledger_text": "Invoice three three six one reflects a thirty two point two percent discount, bringing the total to six thousand two hundred seventeen dollars due by January twenty four.",
+        "asr_text": "I can find 6200% E-Combraining the total to $1624 due by January 24.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.25,
+          "entity_wer": 0.6,
+          "matched": [
+            "January 24"
+          ],
+          "missed": [
+            "3361",
+            "32.2",
+            "6,217"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 9.36,
+          "rms_db": -27.624038273562242,
+          "f0_mean_hz": 119.04478819400505,
+          "f0_std_hz": 40.34103925894981,
+          "f0_iqr_hz": 13.472802376528804,
+          "peak_amp": 0.271636962890625,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 13.603411840266757
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.44
+      },
+      {
+        "case_id": "if_num_03",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "8329",
+          "45.1",
+          "2,710",
+          "January 5"
+        ],
+        "spoken_ledger_text": "Invoice eight three two nine reflects a forty five point one percent discount, bringing the total to two thousand seven hundred ten dollars due by January five.",
+        "asr_text": "for invoice 8329 reflects the 45.1% discount bringing per $10 due by January 5.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.75,
+          "entity_wer": 0.2,
+          "matched": [
+            "8329",
+            "45.1",
+            "January 5"
+          ],
+          "missed": [
+            "2,710"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 9.28,
+          "rms_db": -29.859420384246253,
+          "f0_mean_hz": 105.99493260205833,
+          "f0_std_hz": 52.11788423535896,
+          "f0_iqr_hz": 13.422338680702211,
+          "peak_amp": 0.1839599609375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 6.640141127335221
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.78
+      },
+      {
+        "case_id": "if_num_04",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "6571",
+          "31.4",
+          "3,523",
+          "July 8"
+        ],
+        "spoken_ledger_text": "Invoice six five seven one reflects a thirty one point four percent discount, bringing the total to three thousand five hundred twenty three dollars due by July eight.",
+        "asr_text": "Let Inverse 6571 reflects a 31.4% discount, bringing the total to $3,523 due by July 8.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "6571",
+            "31.4",
+            "3,523",
+            "July 8"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 10.56,
+          "rms_db": -29.41662851129,
+          "f0_mean_hz": 110.93830382573763,
+          "f0_std_hz": 31.094446783219194,
+          "f0_iqr_hz": 14.099005534339298,
+          "peak_amp": 0.20697021484375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 5.375335175265742
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.8
+      },
+      {
+        "case_id": "if_num_05",
+        "category": "numeric_dates",
+        "tone": "neutral_clear",
+        "rate": "normal",
+        "target_entities": [
+          "4234",
+          "34.2",
+          "3,605",
+          "June 8"
+        ],
+        "spoken_ledger_text": "Invoice four two three four reflects a thirty four point two percent discount, bringing the total to three thousand six hundred five dollars due by June eight.",
+        "asr_text": "Perhaps Invoice 4234 reflects a 34.2% discount bringing the total to $3,605 due by June 8.",
+        "fidelity": {
+          "span_em": 1.0,
+          "entity_recall": 1.0,
+          "entity_wer": 0.0,
+          "matched": [
+            "4234",
+            "34.2",
+            "3,605",
+            "June 8"
+          ],
+          "missed": []
+        },
+        "acoustics": {
+          "duration_s": 10.0,
+          "rms_db": -31.34361028075368,
+          "f0_mean_hz": 120.68230994080155,
+          "f0_std_hz": 55.88975621162524,
+          "f0_iqr_hz": 12.733808582507464,
+          "peak_amp": 0.170623779296875,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 8.531981250808627
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.67
+      },
+      {
+        "case_id": "if_emo_01",
+        "category": "emotion_directives",
+        "tone": "warm_happy",
+        "rate": "normal",
+        "target_entities": [
+          "Horizon Fellowship",
+          "4,500",
+          "May 12"
+        ],
+        "spoken_ledger_text": "Wonderful news! Your Horizon Fellowship application was approved today with a four thousand five hundred dollar stipend, and orientation begins on May twelve.",
+        "asr_text": "happening wonderful news your horizon fellowship application was a day four thousand hundred dollar stipend and orientation",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.3333333333333333,
+          "entity_wer": 0.4,
+          "matched": [
+            "Horizon Fellowship"
+          ],
+          "missed": [
+            "4,500",
+            "May 12"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 8.4,
+          "rms_db": -26.960201422806776,
+          "f0_mean_hz": 120.2451441269635,
+          "f0_std_hz": 66.05723609647197,
+          "f0_iqr_hz": 15.9572906211976,
+          "peak_amp": 0.29327392578125,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 11.548897419252816
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.28
+      },
+      {
+        "case_id": "if_emo_02",
+        "category": "emotion_directives",
+        "tone": "empathetic_calm",
+        "rate": "slow",
+        "target_entities": [
+          "B-19",
+          "6:40"
+        ],
+        "spoken_ledger_text": "Take a slow breath\u2014you are completely fine. Shuttle B nineteen leaves every twenty minutes, and your seat is held until six forty this evening.",
+        "asr_text": "Take a slow breath. You are completely fine. Shuttle by 19 leaves every 20 minutes and your seat is held until 640 this evening",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.5,
+          "entity_wer": 0.3333333333333333,
+          "matched": [
+            "6:40"
+          ],
+          "missed": [
+            "B-19"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 10.72,
+          "rms_db": -28.031274393807543,
+          "f0_mean_hz": 116.33529164699614,
+          "f0_std_hz": 54.032533014550495,
+          "f0_iqr_hz": 11.59818084748622,
+          "peak_amp": 0.25091552734375,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 9.355314960705346
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.22
+      },
+      {
+        "case_id": "if_emo_03",
+        "category": "emotion_directives",
+        "tone": "urgent_alert",
+        "rate": "fast",
+        "target_entities": [
+          "Delta-9",
+          "94.6",
+          "302"
+        ],
+        "spoken_ledger_text": "Heads up immediately! Node Delta nine crossed ninety four point six percent memory pressure, so trigger failover cluster three hundred two right away!",
+        "asr_text": "I mean heads up immediately, no Delta, non-de-corked night fee over Custer 303 right away. That is not good.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.0,
+          "entity_wer": 0.75,
+          "matched": [],
+          "missed": [
+            "Delta-9",
+            "94.6",
+            "302"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 9.76,
+          "rms_db": -26.174231161399177,
+          "f0_mean_hz": 127.46239652120195,
+          "f0_std_hz": 36.44244959242176,
+          "f0_iqr_hz": 23.0988420552531,
+          "peak_amp": 0.260406494140625,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 6.518462552009126
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 82.68
+      },
+      {
+        "case_id": "if_emo_04",
+        "category": "emotion_directives",
+        "tone": "curious_thoughtful",
+        "rate": "normal",
+        "target_entities": [
+          "Chamber 4",
+          "18.5",
+          "320"
+        ],
+        "spoken_ledger_text": "That is an intriguing pattern\u2014notice how Chamber four absorbs eighteen point five percent more bass energy above three hundred twenty hertz than the cedar annex.",
+        "asr_text": "It is that is an intriguing pattern. Notice how chamber four absorbs 18.5% HCTs.",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.6666666666666666,
+          "entity_wer": 0.25,
+          "matched": [
+            "Chamber 4",
+            "18.5"
+          ],
+          "missed": [
+            "320"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 8.72,
+          "rms_db": -27.468399096142143,
+          "f0_mean_hz": 116.112957769263,
+          "f0_std_hz": 45.66596364697501,
+          "f0_iqr_hz": 8.382344413159814,
+          "peak_amp": 0.2469482421875,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 18.916342645914668
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.59
+      },
+      {
+        "case_id": "if_emo_05",
+        "category": "emotion_directives",
+        "tone": "serious_measured",
+        "rate": "slow",
+        "target_entities": [
+          "Audit Cycle 7",
+          "6814",
+          "Tuesday"
+        ],
+        "spoken_ledger_text": "Please record this carefully for Audit Cycle seven: clearance remains suspended until signature code six eight one four is verified by Tuesday.",
+        "asr_text": "that please record this carefully for clearance clearance remains suspended and signature code six eight one four is verified by Tuesday",
+        "fidelity": {
+          "span_em": 0.0,
+          "entity_recall": 0.6666666666666666,
+          "entity_wer": 0.2,
+          "matched": [
+            "6814",
+            "Tuesday"
+          ],
+          "missed": [
+            "Audit Cycle 7"
+          ]
+        },
+        "acoustics": {
+          "duration_s": 12.16,
+          "rms_db": -24.909325445656552,
+          "f0_mean_hz": 126.6604024670792,
+          "f0_std_hz": 62.1380287562569,
+          "f0_iqr_hz": 19.60115660773812,
+          "peak_amp": 0.37017822265625,
+          "clipped_ratio": 0.0,
+          "seam_jerk": 11.932613024732188
+        },
+        "barge_in": null,
+        "self_repair": null,
+        "l_perc_ms": 83.61
+      }
+    ]
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "metadata": {
+    "seed": 42,
+    "n_trials": 24,
+    "n_cases": 8,
+    "case_ids": [
+      "if_nonce_04",
+      "if_num_04",
+      "if_emo_04",
+      "if_barge_02",
+      "if_repair_05",
+      "if_nonce_02",
+      "if_num_03",
+      "if_emo_02"
+    ],
+    "categories": [
+      "nonce_entities",
+      "numeric_dates",
+      "emotion_directives",
+      "barge_in_resumption",
+      "thought_change_self_repair",
+      "nonce_entities",
+      "numeric_dates",
+      "emotion_directives"
+    ],
+    "mock": false,
+    "constraints": {
+      "max_rtf": 0.85,
+      "max_vram_mib": 23347.2
+    },
+    "feasible_count": 24,
+    "pareto_count": 2
+  },
+  "trials": [
+    {
+      "trial_number": 0,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 8,
+        "min_first_clause_chars": 24,
+        "crossfade_ms": 9.0,
+        "temperature": 0.5,
+        "top_p": 0.75,
+        "repetition_penalty": 1.0,
+        "stall_threshold_ms": 300.0,
+        "stall_gain": 1.0
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.745609,
+      "L_perc": 403.4,
+      "rtf": 0.446718,
+      "vram_mib": 9037.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.403282,
+        "vram_mib": -14310.2
+      }
+    },
+    {
+      "trial_number": 1,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 2,
+        "min_first_clause_chars": 28,
+        "crossfade_ms": 12.0,
+        "temperature": 0.55,
+        "top_p": 0.8,
+        "repetition_penalty": 1.04,
+        "stall_threshold_ms": 180.0,
+        "stall_gain": 0.9
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.802467,
+      "L_perc": 389.974,
+      "rtf": 0.478289,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.371711,
+        "vram_mib": -15680.2
+      }
+    },
+    {
+      "trial_number": 2,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 4,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 3.0,
+        "temperature": 0.6000000000000001,
+        "top_p": 0.85,
+        "repetition_penalty": 1.1,
+        "stall_threshold_ms": 280.0,
+        "stall_gain": 0.7
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.810146,
+      "L_perc": 349.342,
+      "rtf": 0.45711,
+      "vram_mib": 7669.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.39289,
+        "vram_mib": -15678.2
+      }
+    },
+    {
+      "trial_number": 3,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 6,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 9.0,
+        "temperature": 0.5,
+        "top_p": 0.75,
+        "repetition_penalty": 1.2,
+        "stall_threshold_ms": 320.0,
+        "stall_gain": 1.1
+      },
+      "Q_sem": 0.6925,
+      "Q_emo": 0.803287,
+      "L_perc": 352.284,
+      "rtf": 0.445365,
+      "vram_mib": 7673.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.404635,
+        "vram_mib": -15674.2
+      }
+    },
+    {
+      "trial_number": 4,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 2,
+        "min_first_clause_chars": 24,
+        "crossfade_ms": 7.0,
+        "temperature": 0.5,
+        "top_p": 0.85,
+        "repetition_penalty": 1.0,
+        "stall_threshold_ms": 320.0,
+        "stall_gain": 0.7
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.771553,
+      "L_perc": 262.526,
+      "rtf": 0.48053,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.36947,
+        "vram_mib": -15680.2
+      }
+    },
+    {
+      "trial_number": 5,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 4,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 9.0,
+        "temperature": 0.55,
+        "top_p": 1.0,
+        "repetition_penalty": 1.16,
+        "stall_threshold_ms": 320.0,
+        "stall_gain": 1.2
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.687364,
+      "L_perc": 332.978,
+      "rtf": 0.454343,
+      "vram_mib": 7661.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.395657,
+        "vram_mib": -15686.2
+      }
+    },
+    {
+      "trial_number": 6,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 8,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 4.0,
+        "temperature": 0.45,
+        "top_p": 0.8,
+        "repetition_penalty": 1.08,
+        "stall_threshold_ms": 160.0,
+        "stall_gain": 1.1
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.66722,
+      "L_perc": 393.61,
+      "rtf": 0.438645,
+      "vram_mib": 7671.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.411355,
+        "vram_mib": -15676.2
+      }
+    },
+    {
+      "trial_number": 7,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 3,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 3.0,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.75,
+        "repetition_penalty": 1.2,
+        "stall_threshold_ms": 280.0,
+        "stall_gain": 0.7
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.73466,
+      "L_perc": 349.92,
+      "rtf": 0.463922,
+      "vram_mib": 7663.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.386078,
+        "vram_mib": -15684.2
+      }
+    },
+    {
+      "trial_number": 8,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 7,
+        "min_first_clause_chars": 24,
+        "crossfade_ms": 11.0,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.75,
+        "repetition_penalty": 1.06,
+        "stall_threshold_ms": 140.0,
+        "stall_gain": 1.2
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.845728,
+      "L_perc": 357.984,
+      "rtf": 0.438202,
+      "vram_mib": 7659.0,
+      "feasible": true,
+      "is_pareto": true,
+      "is_optimal": true,
+      "constraint_violations": {
+        "rtf": -0.411798,
+        "vram_mib": -15688.2
+      },
+      "utopian_distance": 1.0
+    },
+    {
+      "trial_number": 9,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 4,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 6.0,
+        "temperature": 0.6000000000000001,
+        "top_p": 0.95,
+        "repetition_penalty": 1.1400000000000001,
+        "stall_threshold_ms": 300.0,
+        "stall_gain": 0.9
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.780434,
+      "L_perc": 399.816,
+      "rtf": 0.491211,
+      "vram_mib": 7669.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.358789,
+        "vram_mib": -15678.2
+      }
+    },
+    {
+      "trial_number": 10,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 6,
+        "min_first_clause_chars": 24,
+        "crossfade_ms": 9.0,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.85,
+        "repetition_penalty": 1.1,
+        "stall_threshold_ms": 200.0,
+        "stall_gain": 0.6
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.754864,
+      "L_perc": 412.968,
+      "rtf": 0.454306,
+      "vram_mib": 7663.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.395694,
+        "vram_mib": -15684.2
+      }
+    },
+    {
+      "trial_number": 11,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 2,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 6.0,
+        "temperature": 0.7,
+        "top_p": 1.0,
+        "repetition_penalty": 1.04,
+        "stall_threshold_ms": 200.0,
+        "stall_gain": 1.1
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.785331,
+      "L_perc": 438.861,
+      "rtf": 0.478428,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.371572,
+        "vram_mib": -15680.2
+      }
+    },
+    {
+      "trial_number": 12,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 2,
+        "min_first_clause_chars": 12,
+        "crossfade_ms": 4.0,
+        "temperature": 0.95,
+        "top_p": 0.95,
+        "repetition_penalty": 1.12,
+        "stall_threshold_ms": 300.0,
+        "stall_gain": 1.1
+      },
+      "Q_sem": 0.6925,
+      "Q_emo": 0.748317,
+      "L_perc": 460.156,
+      "rtf": 0.482541,
+      "vram_mib": 7665.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.367459,
+        "vram_mib": -15682.2
+      }
+    },
+    {
+      "trial_number": 13,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 8,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 12.0,
+        "temperature": 0.9,
+        "top_p": 0.8,
+        "repetition_penalty": 1.02,
+        "stall_threshold_ms": 160.0,
+        "stall_gain": 0.8
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.727899,
+      "L_perc": 325.015,
+      "rtf": 0.43493,
+      "vram_mib": 7661.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.41507,
+        "vram_mib": -15686.2
+      }
+    },
+    {
+      "trial_number": 14,
+      "params": {
+        "first_packet_frames": 4,
+        "packet_frames": 8,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 8.0,
+        "temperature": 0.65,
+        "top_p": 0.8,
+        "repetition_penalty": 1.02,
+        "stall_threshold_ms": 180.0,
+        "stall_gain": 1.2
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.82099,
+      "L_perc": 252.89,
+      "rtf": 0.435162,
+      "vram_mib": 7657.0,
+      "feasible": true,
+      "is_pareto": true,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.414838,
+        "vram_mib": -15690.2
+      },
+      "utopian_distance": 1.0
+    },
+    {
+      "trial_number": 15,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 5,
+        "min_first_clause_chars": 24,
+        "crossfade_ms": 6.0,
+        "temperature": 0.95,
+        "top_p": 1.0,
+        "repetition_penalty": 1.04,
+        "stall_threshold_ms": 220.0,
+        "stall_gain": 0.8
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.793811,
+      "L_perc": 268.842,
+      "rtf": 0.444886,
+      "vram_mib": 7661.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.405114,
+        "vram_mib": -15686.2
+      }
+    },
+    {
+      "trial_number": 16,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 2,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 8.0,
+        "temperature": 0.45,
+        "top_p": 0.8,
+        "repetition_penalty": 1.18,
+        "stall_threshold_ms": 160.0,
+        "stall_gain": 0.7
+      },
+      "Q_sem": 0.6925,
+      "Q_emo": 0.747683,
+      "L_perc": 449.353,
+      "rtf": 0.481533,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.368467,
+        "vram_mib": -15680.2
+      }
+    },
+    {
+      "trial_number": 17,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 8,
+        "min_first_clause_chars": 12,
+        "crossfade_ms": 10.0,
+        "temperature": 0.8500000000000001,
+        "top_p": 0.8,
+        "repetition_penalty": 1.16,
+        "stall_threshold_ms": 200.0,
+        "stall_gain": 1.0
+      },
+      "Q_sem": 0.6925,
+      "Q_emo": 0.799627,
+      "L_perc": 321.283,
+      "rtf": 0.437051,
+      "vram_mib": 7665.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.412949,
+        "vram_mib": -15682.2
+      }
+    },
+    {
+      "trial_number": 18,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 5,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 12.0,
+        "temperature": 0.6000000000000001,
+        "top_p": 0.8,
+        "repetition_penalty": 1.0,
+        "stall_threshold_ms": 240.0,
+        "stall_gain": 1.0
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.671951,
+      "L_perc": 357.452,
+      "rtf": 0.446554,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.403446,
+        "vram_mib": -15680.2
+      }
+    },
+    {
+      "trial_number": 19,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 5,
+        "min_first_clause_chars": 12,
+        "crossfade_ms": 10.0,
+        "temperature": 0.5,
+        "top_p": 0.95,
+        "repetition_penalty": 1.08,
+        "stall_threshold_ms": 320.0,
+        "stall_gain": 0.6
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.725033,
+      "L_perc": 291.998,
+      "rtf": 0.448494,
+      "vram_mib": 7661.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.401506,
+        "vram_mib": -15686.2
+      }
+    },
+    {
+      "trial_number": 20,
+      "params": {
+        "first_packet_frames": 2,
+        "packet_frames": 2,
+        "min_first_clause_chars": 28,
+        "crossfade_ms": 13.0,
+        "temperature": 0.55,
+        "top_p": 0.9,
+        "repetition_penalty": 1.16,
+        "stall_threshold_ms": 240.0,
+        "stall_gain": 0.9
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.743528,
+      "L_perc": 321.637,
+      "rtf": 0.478149,
+      "vram_mib": 7659.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.371851,
+        "vram_mib": -15688.2
+      }
+    },
+    {
+      "trial_number": 21,
+      "params": {
+        "first_packet_frames": 1,
+        "packet_frames": 2,
+        "min_first_clause_chars": 28,
+        "crossfade_ms": 13.0,
+        "temperature": 0.75,
+        "top_p": 0.85,
+        "repetition_penalty": 1.06,
+        "stall_threshold_ms": 260.0,
+        "stall_gain": 1.2
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.695759,
+      "L_perc": 526.943,
+      "rtf": 0.483302,
+      "vram_mib": 7659.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.366698,
+        "vram_mib": -15688.2
+      }
+    },
+    {
+      "trial_number": 22,
+      "params": {
+        "first_packet_frames": 4,
+        "packet_frames": 7,
+        "min_first_clause_chars": 20,
+        "crossfade_ms": 3.0,
+        "temperature": 0.5,
+        "top_p": 1.0,
+        "repetition_penalty": 1.12,
+        "stall_threshold_ms": 120.0,
+        "stall_gain": 0.6
+      },
+      "Q_sem": 0.735625,
+      "Q_emo": 0.79876,
+      "L_perc": 336.933,
+      "rtf": 0.443268,
+      "vram_mib": 7671.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.406732,
+        "vram_mib": -15676.2
+      }
+    },
+    {
+      "trial_number": 23,
+      "params": {
+        "first_packet_frames": 3,
+        "packet_frames": 2,
+        "min_first_clause_chars": 8,
+        "crossfade_ms": 9.0,
+        "temperature": 0.8,
+        "top_p": 0.9,
+        "repetition_penalty": 1.04,
+        "stall_threshold_ms": 260.0,
+        "stall_gain": 0.7
+      },
+      "Q_sem": 0.6925,
+      "Q_emo": 0.842126,
+      "L_perc": 425.21,
+      "rtf": 0.481554,
+      "vram_mib": 7667.0,
+      "feasible": true,
+      "is_pareto": false,
+      "is_optimal": false,
+      "constraint_violations": {
+        "rtf": -0.368446,
+        "vram_mib": -15680.2
+      }
+    }
+  ]
+}

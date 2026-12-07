@@ -1,0 +1,216 @@
+{
+  "server_url": "http://127.0.0.1:8020",
+  "ws_url": "ws://127.0.0.1:8020/ws",
+  "health_initial": {
+    "status": "ok",
+    "mock": false,
+    "strata_url": "http://127.0.0.1:8010",
+    "config": {
+      "first_packet_frames": 2,
+      "packet_frames": 4,
+      "first_packet_min_words": 3,
+      "clause_max_words": null,
+      "stall_threshold_ms": 180.0,
+      "stall_gain": 1.0,
+      "pitch_jitter_scale": 0.0,
+      "crossfade_ms": 5.0,
+      "enable_stall_bank": true,
+      "oralize": true,
+      "streaming": true,
+      "stall_bank_warmed": true
+    },
+    "gpu": {
+      "gpu0_used_mib": 23571,
+      "gpu1_used_mib": 4473,
+      "host_mem_avail_mib": 25272.35
+    },
+    "bus": {
+      "name": "arcuate_live_124132_a9349e",
+      "active_state": "IDLE_LISTENING",
+      "barge_in_epoch": 0,
+      "latest_index": -1
+    },
+    "stall_bank_keys": [
+      "in_breath",
+      "um_well",
+      "hmm_lets_see",
+      "uh_well",
+      "so_lets_check"
+    ],
+    "strata_stats": {
+      "total_calls": 0,
+      "max_concurrent_calls": 0
+    }
+  },
+  "health_final": {
+    "status": "ok",
+    "mock": false,
+    "strata_url": "http://127.0.0.1:8010",
+    "config": {
+      "first_packet_frames": 2,
+      "packet_frames": 4,
+      "first_packet_min_words": 3,
+      "clause_max_words": null,
+      "stall_threshold_ms": 180.0,
+      "stall_gain": 1.0,
+      "pitch_jitter_scale": 0.0,
+      "crossfade_ms": 5.0,
+      "enable_stall_bank": true,
+      "oralize": true,
+      "streaming": true,
+      "stall_bank_warmed": true
+    },
+    "gpu": {
+      "gpu0_used_mib": 23571,
+      "gpu1_used_mib": 4509,
+      "host_mem_avail_mib": 24442.23
+    },
+    "bus": {
+      "name": "arcuate_live_124132_a9349e",
+      "active_state": "BARGE_IN_INTERRUPTED",
+      "barge_in_epoch": 1,
+      "latest_index": 478
+    },
+    "stall_bank_keys": [
+      "in_breath",
+      "um_well",
+      "hmm_lets_see",
+      "uh_well",
+      "so_lets_check"
+    ],
+    "strata_stats": {
+      "total_calls": 4,
+      "max_concurrent_calls": 1
+    }
+  },
+  "turns": [
+    {
+      "turn_name": "turn_1_fast_direct",
+      "thinking": false,
+      "brain_tags": [
+        "oral",
+        "oral",
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "oral_texts": [
+        "Confirmed.",
+        "Gate B-14, flight 204 to Seattle boards at 7:",
+        "45 AM.",
+        "See you there."
+      ],
+      "audio_frames": 96,
+      "audio_duration_s": 7.68,
+      "client_first_audio_ms": 67516.36,
+      "avatar_states_seen": [
+        "IDLE_LISTENING",
+        "SPEAKING_GROUNDED_ANSWER"
+      ],
+      "final_avatar_state": "IDLE_LISTENING",
+      "strata_stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 66431.96,
+        "first_oral_clause_ms": 66472.26,
+        "total_ms": 66583.9,
+        "completion_tokens": 41,
+        "tok_per_s": 0.6
+      },
+      "server_metrics": {
+        "ttfa_ms": 67515.92,
+        "floor_claim_ms": null,
+        "rtf": 9.143,
+        "tok_per_s": 0.6,
+        "stall_kind": "direct"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_2_complex_thinking",
+      "thinking": true,
+      "brain_tags": [
+        "preface",
+        "think",
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "preface_texts": [
+        "train average speed calculation"
+      ],
+      "oral_texts": [
+        "Divide 180 miles by 2.5 hours, and you get seventy-two miles per hour.",
+        "So the train's average speed is seventy-two miles per hour."
+      ],
+      "audio_frames": 169,
+      "audio_duration_s": 13.52,
+      "client_first_audio_ms": 2087.0,
+      "avatar_states_seen": [
+        "IDLE_LISTENING",
+        "SPEAKING_FILLER_BACKCHANNEL",
+        "SPEAKING_GROUNDED_ANSWER",
+        "THINKING_RETRIEVING"
+      ],
+      "max_stall_gaze_yaw_deg": 8.0,
+      "final_avatar_state": "IDLE_LISTENING",
+      "strata_stats": {
+        "type": "brain_event",
+        "tag": "stats",
+        "ttft_ms": 25407.9,
+        "first_oral_clause_ms": 25796.67,
+        "total_ms": 25867.02,
+        "completion_tokens": 112,
+        "tok_per_s": 4.3
+      },
+      "server_metrics": {
+        "ttfa_ms": 30612.85,
+        "floor_claim_ms": 2086.57,
+        "rtf": 2.388,
+        "tok_per_s": 4.3,
+        "stall_kind": "breath_plus_preface"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_2b_cached_stall_tier2",
+      "thinking": false,
+      "predicted_wait_ms": 800.0,
+      "brain_tags": [
+        "oral",
+        "oral",
+        "stats"
+      ],
+      "audio_frames": 146,
+      "server_metrics": {
+        "ttfa_ms": 10130.84,
+        "floor_claim_ms": 0.12,
+        "rtf": 1.174,
+        "tok_per_s": 3.6,
+        "stall_kind": "um_lengthened"
+      },
+      "cancelled": false
+    },
+    {
+      "turn_name": "turn_3_barge_in",
+      "pre_barge_audio_frames": 68,
+      "server_flush_ms": 0.1951,
+      "server_bus_flush_ms": 0.1867,
+      "client_flush_rtt_ms": 3.4892,
+      "barge_in_epoch": 1,
+      "barge_avatar_state": "BARGE_IN_INTERRUPTED",
+      "turn_cancelled": true
+    }
+  ],
+  "snap_before": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 14,
+    "host_mem_avail_mib": 26704.35
+  },
+  "snap_after": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 14,
+    "host_mem_avail_mib": 26234.87
+  },
+  "server_log": "results/sprint3/live_server_e2e.log"
+}

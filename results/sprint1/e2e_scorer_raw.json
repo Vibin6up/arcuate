@@ -1,0 +1,166 @@
+{
+  "beta": [
+    {
+      "turn_id": "e2e_fast_01",
+      "asr_text": "Lay her up with a waterproof jacket and sturdy shoes because Seattle gets a lot of rain in November but rarely extreme cold. Bring something warm for the evenings too since the damp air can really creep on you.",
+      "target_text": "Layer up with a waterproof jacket and sturdy shoes, because Seattle gets a lot of rain in November but rarely extreme cold. Bring something warm for the evenings too, since the damp air can really creep on you.",
+      "acoustics": {
+        "duration_s": 16.95,
+        "rms_db": -24.002799611041695,
+        "f0_mean_hz": 135.34052313411948,
+        "f0_std_hz": 55.602797168489445,
+        "f0_iqr_hz": 55.493371353708085,
+        "peak_amp": 0.6171875,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 26.418023579772612
+      },
+      "word_recall_sample": 0.875
+    },
+    {
+      "turn_id": "e2e_fast_02",
+      "asr_text": "Confirmed, Gate B14 boards at 7.45am. Don't forget your photo ID. You'll need it to board.",
+      "target_text": "Confirmed, gate B-14 boards at 7: 45 AM. Don't forget your photo ID \u2014 you'll need it to board.",
+      "acoustics": {
+        "duration_s": 7.105,
+        "rms_db": -21.5639164944711,
+        "f0_mean_hz": 152.36379831448315,
+        "f0_std_hz": 66.8904589112909,
+        "f0_iqr_hz": 71.06708171204417,
+        "peak_amp": 0.59765625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 2.895821823390088
+      },
+      "word_recall_sample": 0.875
+    },
+    {
+      "turn_id": "e2e_fast_03",
+      "asr_text": "Sound travels faster in water because water molecules are packed much more closely together than in. So, vibrations pass from one molecule to the next more quickly. Even though water is denser, it's greater stiffness and elasticity more than compensate, giving sound about four times the speed in water compared to air.",
+      "target_text": "Sound travels faster in water because water molecules are packed much more closely together than in air, so vibrations pass from one molecule to the next more quickly. Even though water is denser, its greater stiffness and elasticity more than compensate, giving sound about four times the speed in water compared to air.",
+      "acoustics": {
+        "duration_s": 20.71,
+        "rms_db": -23.234447633922592,
+        "f0_mean_hz": 168.32339941151199,
+        "f0_std_hz": 75.3929521661745,
+        "f0_iqr_hz": 82.47396123088313,
+        "peak_amp": 0.5390625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 17.763666167915314
+      },
+      "word_recall_sample": 1.0
+    },
+    {
+      "turn_id": "e2e_think_01",
+      "asr_text": "Calculating the meeting in time? 95 minutes breaks down into 1 hour and 35 minutes. So your meeting wraps up at 3.50 p.m.",
+      "target_text": "Calculating the meeting end time Ninety-five minutes breaks down into one hour and thirty-five minutes. So your meeting wraps up at three fifty PM.",
+      "acoustics": {
+        "duration_s": 11.03,
+        "rms_db": -21.38797632145962,
+        "f0_mean_hz": 162.51402274293366,
+        "f0_std_hz": 53.52860570406288,
+        "f0_iqr_hz": 66.80648584096787,
+        "peak_amp": 0.58984375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 9.484092280446585
+      },
+      "word_recall_sample": 0.875
+    },
+    {
+      "turn_id": "e2e_think_02",
+      "asr_text": "Comparing two percentage calculations, 15% of 240 is 36, but 12% of 320 comes out to 38.4. So that one's larger by two and a half.",
+      "target_text": "Comparing two percentage calculations Fifteen percent of 240 is 36. But twelve percent of 320 comes out to 38.4, so that one's larger by two and a half.",
+      "acoustics": {
+        "duration_s": 16.55,
+        "rms_db": -24.03181899850106,
+        "f0_mean_hz": 153.21439497731242,
+        "f0_std_hz": 86.28262162423306,
+        "f0_iqr_hz": 107.37637021580318,
+        "peak_amp": 0.7890625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 8.82083780993266
+      },
+      "word_recall_sample": 1.0
+    }
+  ],
+  "alpha": [
+    {
+      "turn_id": "e2e_fast_01",
+      "asr_text": "It's going to be a bit breezy in Seattle during those months.",
+      "target_text": "Layer up with a waterproof jacket and sturdy shoes, because Seattle gets a lot of rain that time of year. A compact umbrella is a must \u2014 trust me on this one.",
+      "acoustics": {
+        "duration_s": 4.8,
+        "rms_db": -22.52754332149529,
+        "f0_mean_hz": 110.93707308704535,
+        "f0_std_hz": 34.129479805698146,
+        "f0_iqr_hz": 22.620384883634372,
+        "peak_amp": 0.607025146484375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 26.663220964614545
+      },
+      "word_recall_sample": 0.0
+    },
+    {
+      "turn_id": "e2e_fast_02",
+      "asr_text": "Let me get that to you, Gate B14 boards at 7am. Don't forget your photo ID.",
+      "target_text": "Got it, gate B-14 boards at 7: 45 AM. Don't forget your photo ID!",
+      "acoustics": {
+        "duration_s": 7.76,
+        "rms_db": -21.0308875143204,
+        "f0_mean_hz": 118.30846648194708,
+        "f0_std_hz": 51.56590634511699,
+        "f0_iqr_hz": 17.246871083964933,
+        "peak_amp": 0.7135009765625,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 2.1483682204364785
+      },
+      "word_recall_sample": 0.625
+    },
+    {
+      "turn_id": "e2e_fast_03",
+      "asr_text": "Thank you.",
+      "target_text": "Sound travels faster in water because water molecules are packed much more closely together than in air, so vibrations pass from one molecule to the next more quickly. Even though water is denser, its stronger molecular bonds actually help transmit sound energy about four times faster than in air.",
+      "acoustics": {
+        "duration_s": 15.04,
+        "rms_db": -72.44772448342155,
+        "f0_mean_hz": 336.3734476577649,
+        "f0_std_hz": 117.0503636862564,
+        "f0_iqr_hz": 118.0201474331447,
+        "peak_amp": 0.00030517578125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 0.4816840112715165
+      },
+      "word_recall_sample": 0.0
+    },
+    {
+      "turn_id": "e2e_think_01",
+      "asr_text": "Let me calculate it. The meeting ends at 3.50 p.m.",
+      "target_text": "Calculating the meeting end time Ninety-five minutes is one hour and thirty-five minutes, so start by adding the hour to get three fifteen. Then add the remaining thirty-five minutes, and you land on three fifty PM. So your meeting wraps up at three fifty in the afternoon.",
+      "acoustics": {
+        "duration_s": 5.68,
+        "rms_db": -25.48255337135245,
+        "f0_mean_hz": 121.69990346084724,
+        "f0_std_hz": 41.69444636458201,
+        "f0_iqr_hz": 15.838257216546154,
+        "peak_amp": 0.430694580078125,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 12.672691075936545
+      },
+      "word_recall_sample": 0.25
+    },
+    {
+      "turn_id": "e2e_think_02",
+      "asr_text": "Let me see, it is 12%.",
+      "target_text": "comparing two percentage amounts Fifteen percent of two hundred forty comes out to thirty-six. That means twelve percent of three hundred twenty, which is thirty-eight point four, is larger by two point four.",
+      "acoustics": {
+        "duration_s": 5.6,
+        "rms_db": -23.099573966442847,
+        "f0_mean_hz": 114.82477648044532,
+        "f0_std_hz": 30.496332455768464,
+        "f0_iqr_hz": 18.44977791551628,
+        "peak_amp": 0.595306396484375,
+        "clipped_ratio": 0.0,
+        "seam_jerk": 30.237224426744806
+      },
+      "word_recall_sample": 0.125
+    }
+  ]
+}

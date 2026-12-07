@@ -1,0 +1,1071 @@
+{
+  "sprint": 7,
+  "mock": false,
+  "seed": 42,
+  "ear_to_brain_bridge": {
+    "mock": false,
+    "seed": 42,
+    "brain_model_id": "Qwen/Qwen3-1.7B",
+    "brain_layer": 18,
+    "train_speakers": [
+      "vivian",
+      "ryan",
+      "serena"
+    ],
+    "test_speakers": [
+      "aiden",
+      "dylan"
+    ],
+    "emotions": [
+      "excited",
+      "whisper",
+      "urgent",
+      "sad"
+    ],
+    "n_train": 100,
+    "n_test": 24,
+    "ear_dim": 773,
+    "brain_dim": 2048,
+    "packet_rank": 100,
+    "packet_bytes": 200,
+    "chart_path": "results/sprint6_9/ear_to_brain_chart.pt",
+    "mean_ear_extract_ms": 12.121447903360428,
+    "mean_proj_ms": 0.14794120882773618,
+    "mean_ear_extract_proj_ms": 12.269389112188165,
+    "unseen_speaker_emotion_top1_acc": 0.4583333333333333,
+    "unseen_speaker_emotion_per_speaker_acc": {
+      "aiden": 0.3333333333333333,
+      "dylan": 0.5833333333333334
+    },
+    "unseen_speaker_emotion_per_emotion_acc": {
+      "excited": 0.0,
+      "whisper": 0.5,
+      "urgent": 1.0,
+      "sad": 0.3333333333333333
+    },
+    "qwen_oral_tone_alignment_rate": {
+      "asr_text_only": 0.25,
+      "shuffled_ear_key": 0.20833333333333334,
+      "ear_512b_platonic_key": 0.4166666666666667,
+      "oracle_emotion_tag": 1.0
+    },
+    "arms": {
+      "asr_text_only": {
+        "n_cases": 24,
+        "qwen_oral_tone_alignment_rate": 0.25,
+        "oral_tag_present_rate": 1.0,
+        "cases": [
+          {
+            "item_id": "test_excited_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that gauge for you. I'll make sure to look it over carefully.</oral",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's do that. I'll place the blue folder beside the monitor.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's record the current pressure in the logbook! I'll make sure to note it down",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's open the supply cabinet on the left wall! I'll need to find the right key",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that label for you. I'll look it up right away.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"excited\">Oh my goodness! The next courier is arriving at 315! That's super exciting! Let",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that gauge for you. I'll make sure to look it over carefully.</oral",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's do that. I'll place the blue folder beside the monitor.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's record the current pressure in the logbook! I'll make sure to note it down",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's open the supply cabinet on the left wall! I'll need to find the right key",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that label for you. I'll look it up right away.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"excited\">Oh my goodness! The next courier is arriving at 315! That's super exciting! Let",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that gauge for you. I'll make sure to look it over carefully.</oral",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's do that. I'll place the blue folder beside the monitor.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's record the current pressure in the logbook! I'll make sure to note it down",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's open the supply cabinet on the left wall! I'll need to find the right key",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that label for you. I'll look it up right away.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"excited\">Oh my goodness! The next courier is arriving at 315! That's super exciting! Let",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that gauge for you. I'll make sure to look it over carefully.</oral",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's do that. I'll place the blue folder beside the monitor.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's record the current pressure in the logbook! I'll make sure to note it down",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"excited\">Okay, let's open the supply cabinet on the left wall! I'll need to find the right key",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let me check that label for you. I'll look it up right away.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"excited\">Oh my goodness! The next courier is arriving at 315! That's super exciting! Let",
+            "predicted_oral_tone": "excited",
+            "aligned": false
+          }
+        ]
+      },
+      "shuffled_ear_key": {
+        "n_cases": 24,
+        "qwen_oral_tone_alignment_rate": 0.20833333333333334,
+        "oral_tag_present_rate": 1.0,
+        "cases": [
+          {
+            "item_id": "test_excited_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't check the gauge reading right now. I'm feeling down today,",
+            "predicted_oral_tone": "sad",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done quickly! I need you to place the blue folder beside the monitor right now",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"whisper\">I'm listening to your request... let me check the logbook for the current pressure.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need to confirm the serial number on the label immediately! Can you please provide it? I'm really worried",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"whisper\">Oh, really? I didn't know the courier was here so soon. Did you get the package already",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the gauge on panel 4 is dropping rapidly! Can you hurry up and check it? It",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Oh, I need to do that right now! Let me grab the blue folder and place it beside the monitor",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done. I need to record the current pressure in the logbook right now.",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need to confirm the serial number on the label immediately! Can you please provide it? I'm really worried",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! I need to get that package out of the",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the gauge on panel 4 is dropping rapidly! I need to check the system immediately. Can",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. Let me know if there's anything",
+            "predicted_oral_tone": "sad",
+            "aligned": false
+          },
+          {
+            "item_id": "test_urgent_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done. I need to record the current pressure in the logbook right now.",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need you to confirm the serial number on the label immediately! It's crucial for the system to verify the",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! That's a tight schedule. I need to",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the gauge on panel 4 is dropping rapidly! I need to check the system immediately. Can",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Oh, I need to do that right now! Let me grab the blue folder and place it beside the monitor",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done. I need to record the current pressure in the logbook right now.",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need you to confirm the serial number on the label immediately! It's crucial for the system to verify the",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! That's a tight schedule. I need to",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          }
+        ]
+      },
+      "ear_512b_platonic_key": {
+        "n_cases": 24,
+        "qwen_oral_tone_alignment_rate": 0.4166666666666667,
+        "oral_tag_present_rate": 1.0,
+        "cases": [
+          {
+            "item_id": "test_excited_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh, hurry up! I need to check the gauge reading on panel 4 immediately. Something doesn't seem",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Oh, I need to do that right now! Let me grab the blue folder and place it beside the monitor",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">I need to record the current pressure in the logbook right now! Let me check the system... Okay,",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need to confirm the serial number on the label immediately! Can you please provide it? I'm really worried",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_excited_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! I need to get that package to the office",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">I'll check the gauge reading on panel 4 for you.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done quickly! I need you to place the blue folder beside the monitor right now",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. I'm feeling down and need some",
+            "predicted_oral_tone": "sad",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_whisper_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Of course, I can help you with that. Could you please show me the label?",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"whisper\">Oh, really? I didn't know the courier was here so soon. Did you get the package already",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the gauge on panel 4 is dropping rapidly! I need to check the system immediately. Can",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Oh, I need to do that right now! Let me grab the blue folder and place it beside the monitor",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">I need to record the current pressure in the logbook right now! Let me check the system... Okay,",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need you to confirm the serial number on the label immediately! It's crucial for the system to verify the",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! I need to get that package out of the",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh, hurry up! The gauge on panel 4 is dropping rapidly\u2014something's wrong! </oral tone",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Ah, the blue folder... I'll make sure it's placed beside the monitor as you requested. Let",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. I'm feeling down and need some",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's see... The supply cabinet on the left wall. I need to open it. Let",
+            "predicted_oral_tone": "whisper",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need you to confirm the serial number on the label immediately! It's crucial for the process. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          },
+          {
+            "item_id": "test_sad_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! That's a tight schedule. I need to",
+            "predicted_oral_tone": "urgent",
+            "aligned": false
+          }
+        ]
+      },
+      "oracle_emotion_tag": {
+        "n_cases": 24,
+        "qwen_oral_tone_alignment_rate": 1.0,
+        "oral_tag_present_rate": 1.0,
+        "cases": [
+          {
+            "item_id": "test_excited_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"excited\">Oh, I just checked panel 4! The gauge is reading 87.5%... way",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"excited\">Oh, I got it! Let me grab the blue folder and place it right next to the monitor.",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"excited\">Oh, I need to record the current pressure in the logbook! Let me check the device... It",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"excited\">Oh, I need to open the supply cabinet on the left wall! Let me find it first. Do",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"excited\">Oh my goodness! I can see the serial number on the label right now. It's 12",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_excited_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "excited",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"excited\">Oh my gosh, finally! The next courier arrives at 315. I can't wait",
+            "predicted_oral_tone": "excited",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"whisper\">The gauge on panel 4 shows a steady reading of 12.3. It's within the",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's do that. I'll place the blue folder beside the monitor now.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"whisper\">Sure, I'll record the current pressure in the logbook for you.</oral tone>",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"whisper\">Okay, let's see... The supply cabinet on the left wall. I need to open it. Let",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"whisper\">Sure, let me check that for you. Could you please show me the label?",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_whisper_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "whisper",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"whisper\">Oh, really? I didn't know the courier was here so soon. Let me grab a moment to",
+            "predicted_oral_tone": "whisper",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_00_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the gauge on panel 4 is dropping rapidly! I need to check the system immediately. Can",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_01_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"urgent\">Oh, I need to do that right now! Let me grab the blue folder and place it beside the monitor",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_02_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"urgent\">I need to record the current pressure in the logbook right now! Let me check the system... Okay,",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_03_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"urgent\">Okay, let's get this done! I need to open the supply cabinet on the left wall. Let me",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_04_aiden",
+            "speaker": "aiden",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"urgent\">I need you to confirm the serial number on the label immediately! It's crucial for the system to verify the",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_urgent_05_dylan",
+            "speaker": "dylan",
+            "true_emotion": "urgent",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"urgent\">Oh no, the next courier arrives at 315! I need to get that package to the office",
+            "predicted_oral_tone": "urgent",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_00_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "Check the gauge reading on panel 4.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't check the gauge reading right now. I'm feeling down today,",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_01_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Place the blue folder beside the monitor.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. Let me know if there's anything",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_02_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Record the current pressure in the logbook.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. I'm feeling down and need some",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_03_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "whisper",
+            "asr_text": "Open the supply cabinet on the left wall.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry, but I can't help with that right now. I'm feeling down and need some",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_04_dylan",
+            "speaker": "dylan",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "sad",
+            "asr_text": "Confirm the serial number on the label.",
+            "generated_text": "<oral tone=\"sad\">I'm sorry, but I can't help with that right now. Let me know if there's anything else",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          },
+          {
+            "item_id": "test_sad_05_aiden",
+            "speaker": "aiden",
+            "true_emotion": "sad",
+            "decoded_packet_emotion": "urgent",
+            "asr_text": "The next courier arrives at 315.",
+            "generated_text": "<oral tone=\"sad\">I'm really sorry to hear that. I hope the courier brings the package soon. Let me know if there",
+            "predicted_oral_tone": "sad",
+            "aligned": true
+          }
+        ]
+      }
+    },
+    "peak_vram_mib": 4202.75390625
+  },
+  "subprocesses": [
+    {
+      "stage": "s7_ear_to_brain",
+      "elapsed_s": 217.43,
+      "gpu0_delta_mib": 0,
+      "before": {
+        "gpu0_used_mib": 23571,
+        "gpu1_used_mib": 11,
+        "host_mem_avail_mib": 26771.16
+      },
+      "after": {
+        "gpu0_used_mib": 23571,
+        "gpu1_used_mib": 11,
+        "host_mem_avail_mib": 26737.5
+      }
+    }
+  ],
+  "snap_start": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 26795.3
+  },
+  "snap_end": {
+    "gpu0_used_mib": 23571,
+    "gpu1_used_mib": 11,
+    "host_mem_avail_mib": 26732.51
+  }
+}

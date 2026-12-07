@@ -1,0 +1,51 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest-cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets, certs, & logs
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.log
+*.bak*
+
+# Vendored / large model weights & audio artifacts
+vendor/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.stap
+*.wav
+*.mp3
+*.ogg
+*.flac
+
+# Internal planning notes & side experiments
+side-projects/
+OVERNIGHT_MORNING_REPORT.md
+PROJECT_ARCUATE_RESEARCH_PLAN.md
+gemini-research-brief-RTSpeech.md
+
+# Keep lightweight benchmark JSONs under results/ for paper/audit_claims.py (45/45 audit),
+# while ignoring large tensors, WAV corpora, logs, backups, and audio demos.
+results/**
+!results/
+!results/*/
+!results/*/*/
+!results/**/*.json
+results/overnight_demos/
+results/**/backups/

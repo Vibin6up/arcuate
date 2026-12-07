@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-12-07T00:03:17",
+  "model": "qwen4-35b-a3b (Strata DFlash-2 on GPU 0)",
+  "fast_mode": {
+    "mean_tok_per_s": 140.4,
+    "mean_ttft_ms": 166.17,
+    "mean_first_oral_clause_ms": 250.19,
+    "runs": [
+      {
+        "prompt": "Hey Hermes, summarize why a 512-byte Platonic Key beats text",
+        "wall_ms": 451.55,
+        "oral_chars": 207,
+        "preface_chars": 0,
+        "stats": {
+          "ttft_ms": 212.9,
+          "first_oral_clause_ms": 306.76,
+          "total_ms": 451.46,
+          "completion_tokens": 57,
+          "tok_per_s": 126.3
+        }
+      },
+      {
+        "prompt": "Give one practical tip for low-latency streaming audio.",
+        "wall_ms": 625.69,
+        "oral_chars": 377,
+        "preface_chars": 0,
+        "stats": {
+          "ttft_ms": 144.1,
+          "first_oral_clause_ms": 222.64,
+          "total_ms": 625.59,
+          "completion_tokens": 97,
+          "tok_per_s": 155.1
+        }
+      },
+      {
+        "prompt": "Say good morning and confirm both GPUs are healthy.",
+        "wall_ms": 336.16,
+        "oral_chars": 165,
+        "preface_chars": 0,
+        "stats": {
+          "ttft_ms": 141.5,
+          "first_oral_clause_ms": 221.18,
+          "total_ms": 336.08,
+          "completion_tokens": 47,
+          "tok_per_s": 139.8
+        }
+      }
+    ]
+  },
+  "deep_mode": {
+    "mean_tok_per_s": 174.9,
+    "mean_ttft_ms": 135.39,
+    "mean_first_oral_clause_ms": 1157.69,
+    "runs": [
+      {
+        "prompt": "Explain why Procrustes orthogonal alignment preserves geomet",
+        "wall_ms": 1135.04,
+        "oral_chars": 384,
+        "preface_chars": 33,
+        "stats": {
+          "ttft_ms": 135.38,
+          "first_oral_clause_ms": 903.52,
+          "total_ms": 1134.88,
+          "completion_tokens": 206,
+          "tok_per_s": 181.5
+        }
+      },
+      {
+        "prompt": "Compare WOLA chunk crossfading versus raw frame concatenatio",
+        "wall_ms": 1340.96,
+        "oral_chars": 0,
+        "preface_chars": 0,
+        "stats": {
+          "ttft_ms": 138.67,
+          "first_oral_clause_ms": 1340.84,
+          "total_ms": 1340.84,
+          "completion_tokens": 220,
+          "tok_per_s": 164.1
+        }
+      },
+      {
+        "prompt": "Why does separating <think> from <oral> reduce perceived voi",
+        "wall_ms": 1228.79,
+        "oral_chars": 0,
+        "preface_chars": 0,
+        "stats": {
+          "ttft_ms": 132.13,
+          "first_oral_clause_ms": 1228.7,
+          "total_ms": 1228.7,
+          "completion_tokens": 220,
+          "tok_per_s": 179.1
+        }
+      }
+    ]
+  }
+}
