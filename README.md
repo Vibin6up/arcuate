@@ -2,6 +2,12 @@
 
 **Sub-millisecond 512-byte Platonic Key bridges for high-fidelity, full-duplex local voice + frontier reasoning LLMs on consumer GPUs.**
 
+> **Research credit** — Arcuate builds on [*Plato's Key: The Shared Geometry of Language Models*](https://arxiv.org/abs/2612.33762) by **Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau, and Christopher Ré** (2026).
+>
+> The authors used orthogonal Procrustes alignment and a single scale factor to map hidden states between frozen language models. Arcuate adapts that approach to speech by [packing 256 components into a 512-byte key](docs/PLATO_KEY_QUICKSTART.md) for its voice pipeline.
+>
+> [Stanford Hazy Research article](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) · [Authors’ code](https://github.com/HazyResearch/platos-key)
+
 - **GPU 0 (`Strata :8010` + `DFlash-2`):** Frozen `Qwen4-35B-A3B` reasoning brain (`140.4 tok/s` fast / `174.9 tok/s` `<think>`) publishing `256`-PC `bfloat16` (`512` B + CRC-32) Layer-24 hidden keys directly from its CUDA decode graph into `/dev/shm` at **`4.12 us`** RTT (`+0 MiB` GPU 0 VRAM overhead).
 - **GPU 1 (`Arcuate :8020`):** Causal packet streaming `Qwen3-TTS-1.7B-Base` / `CustomVoice` (`14 ms` WOLA + RBJ Studio DSP), `Whisper large-v3-turbo` rolling ASR, `WavLM-base-plus` 5-class neutral-prior Ear-to-Brain + Target-Speaker Lock, and zero-VRAM CPU `Kokoro-82M ONNX` (`0.124` shootout RTF).
 

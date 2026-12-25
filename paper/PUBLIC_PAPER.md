@@ -196,7 +196,7 @@ In continuous production calls:
 1. **Banerjee, A., et al.** (2026). *Text Dominance in Paralinguistic Conflict: Tracing Suppression Through Audio LLM Circuits.* arXiv:2610.25599.
 2. **Bastani, F., & Modarressi, A.** (2026). *People Making Conversation: Measuring Pause Compliance and Recall in Full-Duplex Voice Agents.* arXiv:2610.12802.
 3. **Chen, S., et al.** (2022). *WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing.* IEEE JSTSP, 16(6), 1505–1518.
-4. **Cheng, J., Liu, D., Yau, M., & Ré, C.** (2026). *Plato's Key: Training-Free Cross-Model Activation Alignment via Orthogonal Procrustes.* Hazy Research Technical Report.
+4. **Cheng, V., Liu, J., Sul, S. H., Baig, Y., Yau, M., & Ré, C.** (2026). *Plato's Key: The Shared Geometry of Language Models*. [arXiv:2612.33762](https://arxiv.org/abs/2612.33762).
 5. **Chien, C.-M., et al.** (2026). *MoshiRAG: Asynchronous Knowledge Retrieval for Full-Duplex Speech Language Models.* ICML (PMLR v306), pp. 19522–19545. arXiv:2604.12928.
 6. **Clark, H. H., & Fox Tree, J. E.** (2002). *Using uh and um in Spontaneous Speaking.* Cognition, 84(1), 73–111.
 7. **Défossez, A., et al.** (2024). *Moshi: A Speech-Text Foundation Model for Real-Time Dialogue.* arXiv:2410.00037.
