@@ -70,9 +70,9 @@ $$W_k = \left(\Lambda_{k,1:r} + \epsilon I_r\right)^{-\alpha_w / 2} U_{k,1:r}^\t
 
 where $\Sigma_k = U_k \Lambda_k U_k^\top$. For centered source and target projections $\tilde{X} = \bar{H}_A P_A \in \mathbb{R}^{N \times r}$ and $\tilde{Y} = \bar{H}_B P_B \in \mathbb{R}^{N \times r}$ ($r=256$), thin SVD of $\tilde{X}^\top \tilde{Y} = U \Sigma V^\top$ yields the closed-form Procrustes orthogonal alignment and scalar scale:
 
-$$R_{A \to B} = U V^\top \in O(r), \qquad \alpha_{A \to B} = \frac{\operatorname{tr}(\Sigma)}{\|\tilde{X}\|_F^2}.$$
+$$R_{A \to B} = U V^\top \in O(r), \qquad \alpha_{A \to B} = \frac{\mathrm{tr}(\Sigma)}{\|\tilde{X}\|_F^2}.$$
 
-On GPU 0, `Strata` projects $z_A = \operatorname{bf16}((h_A - \mu_A) P_A) \in \mathbb{BF}16^{256}$ **inside its CUDA decode graph** via a pinned `cudaHostAllocMapped` pointer into `/dev/shm/strata_platonic_tap`. Each packet is exactly **512 bytes** ($8$ CPU cache lines) protected by CRC-32 checksums, bypassing CUDA Graph stream-capture synchronization barriers with **+0 MiB** GPU 0 VRAM delta and **4.12 µs** mean RTT (`160/160` live verified frames at `146.2 tok/s`).
+On GPU 0, `Strata` projects $z_A = \mathrm{bf16}((h_A - \mu_A) P_A) \in \mathbb{BF}16^{256}$ **inside its CUDA decode graph** via a pinned `cudaHostAllocMapped` pointer into `/dev/shm/strata_platonic_tap`. Each packet is exactly **512 bytes** ($8$ CPU cache lines) protected by CRC-32 checksums, bypassing CUDA Graph stream-capture synchronization barriers with **+0 MiB** GPU 0 VRAM delta and **4.12 µs** mean RTT (`160/160` live verified frames at `146.2 tok/s`).
 
 ### 3.2 Slot-Isolated Virtual Prefixes, Lexical Null-Space Stress & Turn-Locked Hysteresis
 
