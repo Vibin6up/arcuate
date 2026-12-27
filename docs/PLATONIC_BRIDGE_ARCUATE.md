@@ -57,9 +57,9 @@ Let $H_A \in \mathbb{R}^{N \times d_A}$ and $H_B \in \mathbb{R}^{N \times d_B}$ 
    Project anchors to 256-D reduced coordinates $\tilde{X} = (H_A - \mu_A) P_A \in \mathbb{R}^{N \times 256}$ and $\tilde{Y} = (H_B - \mu_B) P_B \in \mathbb{R}^{N \times 256}$. Solve:
    $$\min_{R \in O(256),\, \alpha > 0} \| \alpha \tilde{X} R - \tilde{Y} \|_F^2$$
    Via SVD of the cross-covariance $\tilde{X}^\top \tilde{Y} = U \Sigma V^\top$:
-   $$R_{A \to B} = U V^\top \in O(256), \qquad \alpha_{A \to B} = \frac{\operatorname{tr}(\Sigma)}{\|\tilde{X}\|_F^2}$$
+   $$R_{A \to B} = U V^\top \in O(256), \qquad \alpha_{A \to B} = \frac{\mathrm{tr}(\Sigma)}{\|\tilde{X}\|_F^2}$$
 3. **512-Byte Wire Payload & Target Injection:**
-   At inference time on GPU 0, `Strata` extracts the clause-level 20%–80% trajectory vector $h_A \in \mathbb{R}^{d_A}$, projects once via $z_A = \operatorname{bf16}((h_A - \mu_A) P_A) \in \mathbb{BF}16^{256}$ (**exactly `512` bytes**), and streams `platonic_key_bf16` over ZMQ `SpanIPCChannel` / SSE metadata alongside the UTF-8 `<oral>` clause. On GPU 1:
+   At inference time on GPU 0, `Strata` extracts the clause-level 20%–80% trajectory vector $h_A \in \mathbb{R}^{d_A}$, projects once via $z_A = \mathrm{bf16}((h_A - \mu_A) P_A) \in \mathbb{BF}16^{256}$ (**exactly `512` bytes**), and streams `platonic_key_bf16` over ZMQ `SpanIPCChannel` / SSE metadata alongside the UTF-8 `<oral>` clause. On GPU 1:
    - **To `Qwen3-TTS-1.7B` (`talker.model.layers`, `d=2048`):** Reconstruct $\Delta h_{\text{Beta}} = \alpha_{A \to \text{Beta}}\, (z_A R_{A \to \text{Beta}}) P_{\text{Beta}}^\top \in \mathbb{R}^{2048}$ and inject across mid-stack `talker.model.layers` (20%–80% depth).
    - **To `DuetaSpan-7B` (`transformer.layers`, `d=4096`):** Reconstruct $\Delta h_{\text{Alpha}} = \alpha_{A \to \text{Alpha}}\, (z_A R_{A \to \text{Alpha}}) P_{\text{Alpha}}^\top \in \mathbb{R}^{4096}$ (either directly from $A$ or chained $A \to \text{Beta} \to \text{Alpha}$ exploiting *Plato's Key*'s `99%` transitive chaining) into `transformer.layers[6..25]` (replacing Sprint 3's terminal post-`out_norm` `inject_os_maps_span` hook).
 
