@@ -914,6 +914,51 @@ class PlatonicBridgeController:
             return None
         return coords, rtt_us, True
 
+    def strata_tap_status(self) -> dict[str, Any]:
+        """Return live telemetry for C++ ``/dev/shm/strata_platonic_tap``."""
+        shm_path = Path("/dev/shm/strata_platonic_tap")
+        default_status: dict[str, Any] = {
+            "shm_name": "strata_platonic_tap",
+            "exists": False,
+            "attached": False,
+            "write_seq": 0,
+            "barge_epoch": 0,
+            "latest_crc_ok": None,
+            "latest_layer_idx": None,
+        }
+        if not shm_path.exists() or _ExternalTapRing is None:
+            return default_status
+        if self._strata_ring is None:
+            try:
+                self._strata_ring = _ExternalTapRing(name="strata_platonic_tap", create=False)
+            except Exception:
+                self._strata_ring = None
+                return {**default_status, "exists": True}
+        try:
+            write_seq, barge_epoch, _, _ = self._strata_ring._read_seq_state()
+            latest = self._strata_ring.read_latest(verify_crc=True)
+            return {
+                "shm_name": "strata_platonic_tap",
+                "exists": True,
+                "attached": True,
+                "write_seq": int(write_seq),
+                "barge_epoch": int(barge_epoch),
+                "latest_crc_ok": bool(latest.get("crc_ok", True)) if isinstance(latest, dict) else None,
+                "latest_layer_idx": (
+                    int(latest["layer_idx"])
+                    if isinstance(latest, dict) and latest.get("layer_idx") is not None
+                    else None
+                ),
+            }
+        except Exception:
+            if hasattr(self._strata_ring, "close"):
+                try:
+                    self._strata_ring.close(unlink=False)
+                except Exception:
+                    pass
+            self._strata_ring = None
+            return {**default_status, "exists": True}
+
     def _load_charts(self) -> None:
         if self.ear_chart_path is not None and self.ear_chart_path.is_file():
             try:
@@ -1318,6 +1363,7 @@ class PlatonicBridgeController:
                 round(float(self.last_tap_rtt_us), 3) if self.last_tap_rtt_us is not None else None
             ),
             "last_ear_emotion": self.last_ear_emotion,
+            "strata_platonic_tap": self.strata_tap_status(),
         }
 
     def close(self, unlink: bool = True) -> None:
@@ -2994,6 +3040,7 @@ async def handle_daemon_status(request: web.Request) -> web.Response:
         "sleep_consolidator": sleep_mgr.summary(),
         "wavlm_5class_chart_available": bool(DEFAULT_WAVLM_5CLASS_CHART_PATH.is_file()),
         "wavlm_loaded": bool(platonic_ctrl.wavlm_loaded) if platonic_ctrl is not None else False,
+        "strata_platonic_tap": platonic_ctrl.strata_tap_status() if platonic_ctrl is not None else None,
     }
     if daemon is not None and hasattr(daemon, "get_status"):
         try:
@@ -3622,6 +3669,7 @@ async def handle_health(request: web.Request) -> web.Response:
             "tap_frames_published": 0,
             "last_tap_rtt_us": None,
             "last_ear_emotion": None,
+            "strata_platonic_tap": None,
         }
     )
     return web.json_response(

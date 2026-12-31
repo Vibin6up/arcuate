@@ -45,4 +45,8 @@ if [[ ! -x "${PYTHON_BIN}" ]]; then
   PYTHON_BIN="$(command -v python3)"
 fi
 echo "Starting Project Arcuate B2-Live Voice Server at http://127.0.0.1:8020"
+# The Hermes workstation shares one voice reservation with the on-demand workers.
+if [[ "$(hostname)" == 6upFactory ]]; then
+  exec /usr/bin/python3 -B "${REPO_ROOT}/../scripts/voice_gpu.py" exec "${PYTHON_BIN}" -m arcuate.live_server "${CONFIG_ARGS[@]}" "$@"
+fi
 exec "${PYTHON_BIN}" -m arcuate.live_server "${CONFIG_ARGS[@]}" "$@"
